@@ -97,6 +97,37 @@
       gap: 10px;
     }
 
+    /* Mode Switcher (Puzzle / Score) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .mode-tab {
+      height: 32px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .mode-tab:hover:not(.is-active) { color: var(--ink); }
+    .mode-tab.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
     /* Top Bar */
     .topbar {
       display: flex;
@@ -104,6 +135,23 @@
       justify-content: space-between;
       gap: 8px;
     }
+
+    .score-bar {
+      height: 36px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .score-bar .dim { color: var(--muted); font-size: 11px; font-weight: 700; margin-right: 4px; }
+    .score-sep { width: 1px; height: 16px; background: var(--line); }
 
     .stage-picker {
       display: inline-flex;
@@ -497,15 +545,27 @@
 </head>
 <body>
   <div class="shell">
+    <!-- Mode Tabs: Puzzle / Score -->
+    <nav class="mode-tabs" role="tablist" aria-label="ゲームモード">
+      <button id="tabPuzzle" type="button" role="tab" aria-selected="true" class="press mode-tab is-active">パズル（全20面）</button>
+      <button id="tabScore" type="button" role="tab" aria-selected="false" class="press mode-tab">スコアアタック</button>
+    </nav>
+
     <!-- Compact Top Bar -->
     <header class="topbar">
-      <div class="stage-picker">
+      <div id="stagePicker" class="stage-picker">
         <button id="btnPrevStage" type="button" class="press nav-arrow" title="前のステージ" aria-label="前のステージ">◀</button>
         <button id="btnOpenStages" type="button" class="press stage-trigger" title="ステージ一覧を開く">
           <span id="stageTriggerText">STAGE 1 / 20</span>
           <span class="caret">▾</span>
         </button>
         <button id="btnNextStage" type="button" class="press nav-arrow" title="次のステージ" aria-label="次のステージ">▶</button>
+      </div>
+
+      <div id="scoreBar" class="score-bar hidden">
+        <span><span class="dim">SCORE</span><span id="scoreVal">0</span></span>
+        <span class="score-sep"></span>
+        <span><span class="dim">BEST</span><span id="bestScoreVal">0</span></span>
       </div>
 
       <div class="top-actions">
@@ -523,7 +583,7 @@
         <div class="ritz-title-row">
           <h1 id="stageTitle" class="stage-name">1. はじめての2連鎖</h1>
           <div class="mini-stats">
-            <span title="残りブロック数"><span class="dim">残り</span> <span id="targetCount">6</span></span>
+            <span id="targetStatWrap" title="残りブロック数"><span class="dim">残り</span> <span id="targetCount">6</span></span>
             <span title="最大連鎖"><span class="dim">CHAIN</span> <span id="chainReadout">0</span></span>
           </div>
         </div>
@@ -535,7 +595,7 @@
     <main class="board-wrap">
       <canvas id="gameCanvas"></canvas>
 
-      <!-- Stage Clear / Try Again Overlay -->
+      <!-- Stage Clear / Try Again / Score Result Overlay -->
       <div id="stageOverlay" class="overlay hidden">
         <div class="overlay-card pop">
           <div id="overlayEmoji" class="overlay-emoji">✨</div>
@@ -545,12 +605,12 @@
           </div>
           <div class="overlay-stats">
             <div>
-              <div class="ov-label">MAX CHAIN</div>
+              <div id="overlayStat1Label" class="ov-label">MAX CHAIN</div>
               <div id="overlayChain" class="ov-val">2 連鎖</div>
             </div>
             <div class="ov-sep"></div>
             <div>
-              <div class="ov-label">手数</div>
+              <div id="overlayStat2Label" class="ov-label">手数</div>
               <div id="overlayMoves" class="ov-val">1 / 1 手</div>
             </div>
           </div>
@@ -596,9 +656,9 @@
         <button id="btnCloseHelp" type="button" class="press modal-close" aria-label="閉じる">✕</button>
       </div>
       <ol class="help-steps">
-        <li><b>1.</b><span>横に隣り合う2マスを入れ替えます。<b>空きマスとも入れ替え可能</b>なので、ブロックを横へずらして下へ落とせます。</span></li>
+        <li><b>1.</b><span>横に隣り合う2マスを入れ替えます。<b>空きマスとも入れ替え可能</b>なので、横へずらして下へ落とせます。</span></li>
         <li><b>2.</b><span>同じ色が<b>タテかヨコに3つ以上</b>そろうと消え、上のブロックが落ちて連鎖が起きます。</span></li>
-        <li><b>3.</b><span>決められた<b>残り手数以内</b>にブロックをすべて消せばステージクリアです（石の足場は消さなくてOK）。</span></li>
+        <li><b>3.</b><span><b>パズル</b>は規定手数で全消し、<b>スコアアタック</b>は20手から始まり消すと上からランダム補充されます（3連鎖以上で残り手数+1・レベルが上がるとギミックも登場）。</span></li>
       </ol>
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding-top:4px;border-top:1px solid var(--line);">
         <span>ギミック図鑑</span>
@@ -964,6 +1024,214 @@
       }
 
       // =========================================================
+      // 2B. SCORE ATTACK MODE ENGINE (RANDOM REFILL & SCORING)
+      // =========================================================
+      const SCORE_START_MOVES = 20;
+      const SCORE_MAX_MOVES = 30;
+      const COLORS_4 = ['R', 'B', 'Y', 'G'];
+      const ICE_4 = ['r', 'b', 'y', 'g'];
+      const CHAINED_4 = ['1', '2', '3', '4'];
+
+      function calcScoreLevel(sc) {
+        if (sc >= 8000) return 4;
+        if (sc >= 4000) return 3;
+        if (sc >= 1500) return 2;
+        return 1;
+      }
+
+      function scoreLevelDesc(lv) {
+        if (lv === 1) return '4色ブロック';
+        if (lv === 2) return '氷ブロック登場';
+        if (lv === 3) return 'おじゃま石登場';
+        return '全ギミック登場';
+      }
+
+      function countSpecials(g) {
+        let ice = 0, ojama = 0, chained = 0;
+        for (let y = 0; y < g.length; y++) {
+          for (let x = 0; x < g[0].length; x++) {
+            const c = g[y][x];
+            if (THAW_MAP[c]) ice++;
+            else if (c === 'O') ojama++;
+            else if (CHAINED_SET.has(c)) chained++;
+          }
+        }
+        return { ice, ojama, chained };
+      }
+
+      function hasAnyValidSwap(g) {
+        const h = g.length, w = g[0].length;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w - 1; x++) {
+            const a = g[y][x], b = g[y][x + 1];
+            if (a !== b && isMovable(a) && isMovable(b)) return true;
+          }
+        }
+        return false;
+      }
+
+      function hasAnyMatchSwap(g) {
+        const h = g.length, w = g[0].length;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w - 1; x++) {
+            const a = g[y][x], b = g[y][x + 1];
+            if (a === b || !isMovable(a) || !isMovable(b)) continue;
+            const copy = cloneGrid(g);
+            copy[y][x] = b; copy[y][x + 1] = a;
+            if (findMatches(copy)) return true;
+          }
+        }
+        return false;
+      }
+
+      function generateRandomScoreBoard() {
+        for (let attempt = 0; attempt < 30; attempt++) {
+          const g = Array.from({ length: GRID_H }, () => Array(GRID_W).fill('.'));
+          for (let y = 0; y < GRID_H; y++) {
+            for (let x = 0; x < GRID_W; x++) {
+              const banned = new Set();
+              if (x >= 2 && g[y][x - 1] === g[y][x - 2]) banned.add(g[y][x - 1]);
+              if (y >= 2 && g[y - 1][x] === g[y - 2][x]) banned.add(g[y - 1][x]);
+              const choices = COLORS_4.filter((c) => !banned.has(c));
+              g[y][x] = choices[Math.floor(Math.random() * choices.length)];
+            }
+          }
+          if (hasAnyMatchSwap(g)) return g;
+        }
+        // Guaranteed fallback
+        const g = Array.from({ length: GRID_H }, () => Array(GRID_W).fill('R'));
+        for (let y = 0; y < GRID_H; y++)
+          for (let x = 0; x < GRID_W; x++)
+            g[y][x] = COLORS_4[(x + y * 2) % 4];
+        return g;
+      }
+
+      function refillScoreGrid(g, level) {
+        const drops = [];
+        const counts = countSpecials(g);
+        for (let x = 0; x < GRID_W; x++) {
+          let emptyCount = 0;
+          for (let y = 0; y < GRID_H; y++) {
+            if (g[y][x] === '.') emptyCount++;
+            else break;
+          }
+          if (emptyCount === 0) continue;
+          for (let y = emptyCount - 1; y >= 0; y--) {
+            let ch = COLORS_4[Math.floor(Math.random() * 4)];
+            const roll = Math.random();
+            if (level >= 4 && roll < 0.05 && counts.chained < 2) {
+              ch = CHAINED_4[Math.floor(Math.random() * 4)];
+              counts.chained++;
+            } else if (level >= 3 && roll < 0.11 && counts.ojama < 3) {
+              ch = 'O';
+              counts.ojama++;
+            } else if (level >= 2 && roll < 0.17 && counts.ice < 3) {
+              ch = ICE_4[Math.floor(Math.random() * 4)];
+              counts.ice++;
+            }
+            g[y][x] = ch;
+            drops.push({ x, fromY: y - emptyCount, toY: y, ch });
+          }
+        }
+        return drops;
+      }
+
+      function simulateScoreSwapTimeline(origGrid, x, y, startScore) {
+        const h = origGrid.length, w = origGrid[0].length;
+        if (x < 0 || x + 1 >= w || y < 0 || y >= h) return null;
+        const a = origGrid[y][x], b = origGrid[y][x + 1];
+        if (a === b || !isMovable(a) || !isMovable(b)) return null;
+
+        const g = cloneGrid(origGrid);
+        const timeline = [];
+        const beforeSwap = cloneGrid(g);
+        g[y][x] = b; g[y][x + 1] = a;
+        timeline.push({ kind: 'swap', x, y, a, b, beforeGrid: beforeSwap, afterGrid: cloneGrid(g) });
+
+        let chains = 0;
+        let runningScore = startScore;
+        let totalGained = 0;
+        let safety = 0;
+        const multTable = [0, 1, 2, 4, 7, 11, 16];
+
+        while (safety < 24) {
+          safety++;
+          const beforeFall = cloneGrid(g);
+          const gravDrops = applyGravityWithMoves(g);
+          const refillDrops = refillScoreGrid(g, calcScoreLevel(runningScore));
+          const allDrops = gravDrops.concat(refillDrops);
+          if (allDrops.length > 0) {
+            timeline.push({ kind: 'fall', drops: allDrops, beforeGrid: beforeFall, afterGrid: cloneGrid(g) });
+          }
+
+          const matched = findMatches(g);
+          if (!matched) break;
+          chains++;
+
+          const beforeMatch = cloneGrid(g);
+          const cells = [];
+          const ojamaSet = new Set();
+          const thawedSet = new Set();
+          let chainedCleared = 0;
+          for (let cy = 0; cy < h; cy++) {
+            for (let cx = 0; cx < w; cx++) {
+              if (!matched[cy][cx]) continue;
+              const ch = g[cy][cx];
+              if (CHAINED_SET.has(ch)) chainedCleared++;
+              cells.push({ x: cx, y: cy, ch, col: COLOR_OF[ch] });
+              g[cy][cx] = '.';
+              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                const nx = cx + dx, ny = cy + dy;
+                if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+                const nc = g[ny][nx];
+                if (THAW_MAP[nc]) thawedSet.add(`${nx},${ny}`);
+                else if (nc === 'O') ojamaSet.add(`${nx},${ny}`);
+              }
+            }
+          }
+          const thaws = [];
+          for (const k of thawedSet) {
+            const [tx, ty] = k.split(',').map(Number);
+            if (THAW_MAP[g[ty][tx]]) {
+              const newCh = THAW_MAP[g[ty][tx]];
+              thaws.push({ x: tx, y: ty, oldCh: g[ty][tx], newCh });
+              g[ty][tx] = newCh;
+            }
+          }
+          const brokenOjama = [];
+          for (const k of ojamaSet) {
+            const [ox, oy] = k.split(',').map(Number);
+            if (g[oy][ox] === 'O') {
+              brokenOjama.push({ x: ox, y: oy });
+              g[oy][ox] = '.';
+            }
+          }
+
+          const mult = chains < multTable.length ? multTable[chains] : chains * 3;
+          const basePts = cells.length * 100 + Math.max(0, cells.length - 3) * 50;
+          const bonusPts = thaws.length * 200 + brokenOjama.length * 250 + chainedCleared * 150;
+          const stepPoints = basePts * mult + bonusPts;
+          runningScore += stepPoints;
+          totalGained += stepPoints;
+
+          timeline.push({
+            kind: 'match',
+            chain: chains,
+            cells,
+            thaws,
+            brokenOjama,
+            points: stepPoints,
+            scoreAfter: runningScore,
+            beforeGrid: beforeMatch,
+            afterGrid: cloneGrid(g),
+          });
+        }
+
+        const bonusMoves = chains >= 5 ? 2 : chains >= 3 ? 1 : 0;
+        return { finalGrid: g, chains, totalGained, finalScore: runningScore, bonusMoves, timeline };
+      }
+
+      // =========================================================
       // 3. BULLETPROOF WEB AUDIO ENGINE (iOS/Safari/Mobile/Desktop)
       // =========================================================
       class SoundEngine {
@@ -1167,6 +1435,21 @@
           });
         }
 
+        playBonusMove() {
+          this.withCtx((ctx, out) => {
+            const now = ctx.currentTime;
+            [783.99, 1046.5, 1567.98].forEach((f, i) => {
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, now + i * 0.045);
+              g.gain.setValueAtTime(0.3, now + i * 0.045);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.28);
+              osc.connect(g); g.connect(out);
+              osc.start(now + i * 0.045); osc.stop(now + i * 0.045 + 0.3);
+            });
+          });
+        }
+
         playClear() {
           this.withCtx((ctx, out) => {
             const now = ctx.currentTime;
@@ -1209,13 +1492,19 @@
       // 4. STATE & PERSISTENCE
       // =========================================================
       const STORAGE_KEY = 'ritz_drop_chain_v1';
-      let saveData = { cleared: {}, bestChain: {}, maxStageUnlocked: 1 };
+      let saveData = { cleared: {}, bestChain: {}, maxStageUnlocked: 1, highScore: 0, bestScoreChain: 0 };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const p = JSON.parse(raw);
           if (p && typeof p === 'object') {
-            saveData = { cleared: p.cleared || {}, bestChain: p.bestChain || {}, maxStageUnlocked: p.maxStageUnlocked || 1 };
+            saveData = {
+              cleared: p.cleared || {},
+              bestChain: p.bestChain || {},
+              maxStageUnlocked: p.maxStageUnlocked || 1,
+              highScore: p.highScore || 0,
+              bestScoreChain: p.bestScoreChain || 0,
+            };
           }
         }
       } catch (_) {}
@@ -1224,11 +1513,17 @@
       }
 
       const GRID_W = 6, GRID_H = 6;
+      let gameMode = 'puzzle'; // 'puzzle' | 'score'
       let currentStageIdx = 0;
       let board = [];
       let visualGrid = [];
-      let history = []; // stack of { grid, movesUsed, maxChain }
+      let history = []; // puzzle mode undo stack
       let movesUsed = 0;
+      let score = 0;
+      let runStartHighScore = 0;
+      let scoreMovesLeft = SCORE_START_MOVES;
+      let scoreLevel = 1;
+      let scoreTurnsPlayed = 0;
       let maxChainThisRun = 0;
       let liveChain = 0;
       let mode = 'idle'; // 'idle' | 'animating' | 'celebrating' | 'result'
@@ -1266,6 +1561,13 @@
       const portraitCanvas = document.getElementById('ritzPortrait');
       const pCtx = portraitCanvas.getContext('2d');
 
+      const tabPuzzle = document.getElementById('tabPuzzle');
+      const tabScore = document.getElementById('tabScore');
+      const stagePicker = document.getElementById('stagePicker');
+      const scoreBar = document.getElementById('scoreBar');
+      const scoreValEl = document.getElementById('scoreVal');
+      const bestScoreValEl = document.getElementById('bestScoreVal');
+
       const stageTriggerText = document.getElementById('stageTriggerText');
       const btnPrevStage = document.getElementById('btnPrevStage');
       const btnNextStage = document.getElementById('btnNextStage');
@@ -1276,6 +1578,7 @@
       const btnTheme = document.getElementById('btnTheme');
 
       const stageTitleEl = document.getElementById('stageTitle');
+      const targetStatWrapEl = document.getElementById('targetStatWrap');
       const targetCountEl = document.getElementById('targetCount');
       const chainReadoutEl = document.getElementById('chainReadout');
       const ritzSpeechEl = document.getElementById('ritzSpeech');
@@ -1290,6 +1593,8 @@
       const overlayEmojiEl = document.getElementById('overlayEmoji');
       const overlayTitleEl = document.getElementById('overlayTitle');
       const overlayDescEl = document.getElementById('overlayDesc');
+      const overlayStat1Label = document.getElementById('overlayStat1Label');
+      const overlayStat2Label = document.getElementById('overlayStat2Label');
       const overlayChainEl = document.getElementById('overlayChain');
       const overlayMovesEl = document.getElementById('overlayMoves');
       const overlayNextUnlockEl = document.getElementById('overlayNextUnlock');
@@ -1362,7 +1667,7 @@
       }
 
       // =========================================================
-      // 6. STAGE LOADING & UI SYNC
+      // 6. MODE SWITCHING, STAGE LOADING & UI SYNC
       // =========================================================
       function setTip(text, isHint = false) {
         microTipEl.textContent = text;
@@ -1370,24 +1675,12 @@
       }
 
       function defaultTipText() {
-        return 'ブロックを左右にドラッグ、またはタップで隣（空きマス可）と入れ替え';
+        return gameMode === 'score'
+          ? '消すと上からランダム補充・3連鎖以上で残り手数 +1'
+          : 'ブロックを左右にドラッグ、またはタップで隣（空きマス可）と入れ替え';
       }
 
-      function loadStage(idx) {
-        currentStageIdx = Math.max(0, Math.min(STAGES.length - 1, idx));
-        const st = STAGES[currentStageIdx];
-        board = st.map.map((row) => row.split(''));
-        visualGrid = cloneGrid(board);
-        history = [];
-        movesUsed = 0;
-        maxChainThisRun = 0;
-        liveChain = 0;
-        mode = 'idle';
-        selectedCell = null;
-        hintPair = null;
-        dragState = null;
-        ritzMood = 'thinking';
-
+      function resetJuice() {
         activeTimeline = null;
         pendingResult = null;
         particles = [];
@@ -1401,6 +1694,50 @@
         hitstopTimer = 0;
         screenFlashAlpha = 0;
         comboBannerLife = 0;
+      }
+
+      function syncModeChrome() {
+        const isScore = gameMode === 'score';
+        tabPuzzle.classList.toggle('is-active', !isScore);
+        tabScore.classList.toggle('is-active', isScore);
+        tabPuzzle.setAttribute('aria-selected', String(!isScore));
+        tabScore.setAttribute('aria-selected', String(isScore));
+
+        stagePicker.classList.toggle('hidden', isScore);
+        scoreBar.classList.toggle('hidden', !isScore);
+        btnHint.classList.toggle('hidden', isScore);
+        targetStatWrapEl.classList.toggle('hidden', isScore);
+        btnUndo.classList.toggle('hidden', isScore);
+        btnReset.textContent = isScore ? '↻ 新規ゲーム' : '↻ やり直し';
+      }
+
+      function setGameMode(nextMode) {
+        if (mode === 'animating' || mode === 'celebrating') return;
+        if (nextMode === gameMode) return;
+        gameMode = nextMode;
+        syncModeChrome();
+        sound.playSelect();
+        if (gameMode === 'score') startScoreGame();
+        else loadStage(currentStageIdx);
+      }
+
+      function loadStage(idx) {
+        gameMode = 'puzzle';
+        syncModeChrome();
+        currentStageIdx = Math.max(0, Math.min(STAGES.length - 1, idx));
+        const st = STAGES[currentStageIdx];
+        board = st.map.map((row) => row.split(''));
+        visualGrid = cloneGrid(board);
+        history = [];
+        movesUsed = 0;
+        maxChainThisRun = 0;
+        liveChain = 0;
+        mode = 'idle';
+        selectedCell = null;
+        hintPair = null;
+        dragState = null;
+        ritzMood = 'thinking';
+        resetJuice();
 
         stageOverlayEl.classList.add('hidden');
         ritzSpeechEl.textContent = st.speech;
@@ -1409,7 +1746,47 @@
         resizeCanvas();
       }
 
+      function startScoreGame() {
+        gameMode = 'score';
+        syncModeChrome();
+        board = generateRandomScoreBoard();
+        visualGrid = cloneGrid(board);
+        history = [];
+        score = 0;
+        runStartHighScore = saveData.highScore || 0;
+        scoreMovesLeft = SCORE_START_MOVES;
+        scoreLevel = 1;
+        scoreTurnsPlayed = 0;
+        maxChainThisRun = 0;
+        liveChain = 0;
+        mode = 'idle';
+        selectedCell = null;
+        hintPair = null;
+        dragState = null;
+        ritzMood = 'thinking';
+        resetJuice();
+
+        stageOverlayEl.classList.add('hidden');
+        ritzSpeechEl.textContent = '20手スタート。上から落ちてくるブロックも読んで連鎖を伸ばそう。';
+        setTip(defaultTipText(), false);
+        updateHud();
+        resizeCanvas();
+      }
+
       function updateHud() {
+        if (gameMode === 'score') {
+          scoreValEl.textContent = score.toLocaleString('ja-JP');
+          bestScoreValEl.textContent = Math.max(saveData.highScore || 0, score).toLocaleString('ja-JP');
+          stageTitleEl.textContent = `スコアモード Lv.${scoreLevel}（${scoreLevelDesc(scoreLevel)}）`;
+          chainReadoutEl.textContent = String(Math.max(liveChain, maxChainThisRun));
+
+          movesLeftTextEl.textContent = `${scoreMovesLeft} 手`;
+          movesPillEl.classList.toggle('is-zero', scoreMovesLeft <= 3);
+
+          btnReset.disabled = mode === 'animating' || mode === 'celebrating';
+          return;
+        }
+
         const st = STAGES[currentStageIdx];
         const left = Math.max(0, st.par - movesUsed);
         const clearedMark = saveData.cleared[st.id] ? ' ★' : '';
@@ -1464,7 +1841,9 @@
       }
 
       function renderHelpModal() {
-        const unlockedStage = Math.max(STAGES[currentStageIdx].id, saveData.maxStageUnlocked || 1);
+        const unlockedStage = gameMode === 'score'
+          ? 20
+          : Math.max(STAGES[currentStageIdx].id, saveData.maxStageUnlocked || 1);
         let unlockedCount = 0;
         gimmickGuideListEl.innerHTML = '';
         for (const g of GIMMICK_GUIDE) {
@@ -1492,8 +1871,12 @@
 
       function executeSwap(x, y) {
         if (mode !== 'idle') return;
-        const st = STAGES[currentStageIdx];
-        if (movesUsed >= st.par) return;
+        if (gameMode === 'puzzle') {
+          const st = STAGES[currentStageIdx];
+          if (movesUsed >= st.par) return;
+        } else {
+          if (scoreMovesLeft <= 0) return;
+        }
         if (!canSwapPair(x, y)) {
           sound.playLocked();
           const a = board[y][x], b = board[y][x + 1];
@@ -1502,11 +1885,19 @@
           return;
         }
 
-        const res = simulateSwapTimeline(board, x, y);
+        const res = gameMode === 'score'
+          ? simulateScoreSwapTimeline(board, x, y, score)
+          : simulateSwapTimeline(board, x, y);
         if (!res) return;
 
-        history.push({ grid: cloneGrid(board), movesUsed, maxChain: maxChainThisRun });
-        movesUsed++;
+        if (gameMode === 'puzzle') {
+          history.push({ grid: cloneGrid(board), movesUsed, maxChain: maxChainThisRun });
+          movesUsed++;
+        } else {
+          scoreMovesLeft = Math.max(0, scoreMovesLeft - 1);
+          scoreTurnsPlayed++;
+        }
+
         selectedCell = null;
         hintPair = null;
         liveChain = 0;
@@ -1523,6 +1914,7 @@
       }
 
       function undoMove() {
+        if (gameMode !== 'puzzle') return;
         if (history.length === 0 || mode === 'animating' || mode === 'celebrating') return;
         const prev = history.pop();
         board = cloneGrid(prev.grid);
@@ -1542,6 +1934,7 @@
       }
 
       function showHint() {
+        if (gameMode !== 'puzzle') return;
         if (mode === 'animating' || mode === 'celebrating') return;
         if (mode === 'result') {
           stageOverlayEl.classList.add('hidden');
@@ -1683,7 +2076,17 @@
           }
           if (ph.cells.length > 0) {
             const avgX = sumX / ph.cells.length, avgY = sumY / ph.cells.length;
-            spawnFloatText(avgX, avgY, ph.chain >= 2 ? `${ph.chain} 連鎖!` : 'CLEAR', '#FFFFFF', ph.chain >= 2);
+            if (gameMode === 'score' && ph.points) {
+              score = ph.scoreAfter;
+              const newLv = calcScoreLevel(score);
+              if (newLv > scoreLevel) {
+                scoreLevel = newLv;
+                spawnFloatText(2.5, 1.5, `LEVEL ${scoreLevel}!`, '#FDE68A', true);
+              }
+              spawnFloatText(avgX, avgY, `+${ph.points.toLocaleString('ja-JP')}`, ph.chain >= 2 ? '#FEF08A' : '#FFFFFF', ph.chain >= 2);
+            } else {
+              spawnFloatText(avgX, avgY, ph.chain >= 2 ? `${ph.chain} 連鎖!` : 'CLEAR', '#FFFFFF', ph.chain >= 2);
+            }
           }
           if (ph.thaws.length > 0) {
             sound.playThaw();
@@ -1725,6 +2128,64 @@
           board = cloneGrid(pendingResult.finalGrid);
           visualGrid = cloneGrid(pendingResult.finalGrid);
         }
+
+        if (gameMode === 'score') {
+          if (pendingResult) {
+            score = pendingResult.finalScore;
+            scoreLevel = calcScoreLevel(score);
+            if (score > (saveData.highScore || 0)) {
+              saveData.highScore = score;
+              persistSave();
+            }
+            if (pendingResult.bonusMoves > 0) {
+              scoreMovesLeft = Math.min(SCORE_MAX_MOVES, scoreMovesLeft + pendingResult.bonusMoves);
+              sound.playBonusMove();
+              spawnFloatText(2.5, 2.5, `+${pendingResult.bonusMoves}手 BONUS!`, '#6EE7B7', true);
+            }
+          }
+
+          if (scoreMovesLeft <= 0) {
+            const isNewRecord = score > runStartHighScore;
+            if (score > (saveData.highScore || 0)) saveData.highScore = score;
+            if (maxChainThisRun > (saveData.bestScoreChain || 0)) saveData.bestScoreChain = maxChainThisRun;
+            persistSave();
+
+            mode = 'celebrating';
+            celebrateTimer = 0.55;
+            ritzMood = isNewRecord ? 'clear' : 'thinking';
+            if (isNewRecord) {
+              sound.playClear();
+              triggerFlash('#FEF9C3', 0.36);
+              spawnConfettiBurst(52);
+              ritzSpeechEl.textContent = `ハイスコア更新！ ${score.toLocaleString('ja-JP')} 点だったよ。`;
+            } else {
+              sound.playFinishScore ? sound.playFinishScore() : sound.playClear();
+              ritzSpeechEl.textContent = `お疲れさま。合計 ${score.toLocaleString('ja-JP')} 点だったよ。`;
+            }
+            pendingResult = { isNewRecord };
+            updateHud();
+            return;
+          }
+
+          // Defensive deadlock guard
+          if (!hasAnyValidSwap(board)) {
+            board = generateRandomScoreBoard();
+            visualGrid = cloneGrid(board);
+            ritzSpeechEl.textContent = '動かせる場所がなくなったから、盤面をシャッフルしたよ。';
+          } else if (pendingResult && pendingResult.bonusMoves > 0) {
+            ritzSpeechEl.textContent = `${pendingResult.chains}連鎖ボーナスで残り手数 +${pendingResult.bonusMoves}！`;
+          } else if (pendingResult && pendingResult.chains === 0) {
+            ritzSpeechEl.textContent = '仕込みの1手だね。次で大きな連鎖を狙おう。';
+          } else if (pendingResult && pendingResult.chains === 1) {
+            ritzSpeechEl.textContent = `+${pendingResult.totalGained.toLocaleString('ja-JP')} 点。次は連鎖も狙ってみよう。`;
+          }
+
+          mode = 'idle';
+          ritzMood = 'thinking';
+          updateHud();
+          return;
+        }
+
         const rem = countTargets(board);
         const st = STAGES[currentStageIdx];
 
@@ -1762,9 +2223,33 @@
         }
       }
 
-      function showOverlay({ cleared, isLast, nextStage, remaining }) {
-        const st = STAGES[currentStageIdx];
+      function showOverlay(opts) {
         stageOverlayEl.classList.remove('hidden');
+
+        if (opts.scoreFinished) {
+          overlayEmojiEl.textContent = opts.isNewRecord ? '🏆' : '✨';
+          overlayTitleEl.textContent = opts.isNewRecord ? 'NEW HIGH SCORE!' : 'FINISH!';
+          overlayDescEl.textContent = `到達 Lv.${scoreLevel}（${scoreTurnsPlayed} 手プレイ）`;
+          overlayStat1Label.textContent = 'SCORE';
+          overlayStat2Label.textContent = 'MAX CHAIN';
+          overlayChainEl.textContent = `${score.toLocaleString('ja-JP')}`;
+          overlayMovesEl.textContent = `${maxChainThisRun} 連鎖`;
+          if (opts.isNewRecord) {
+            overlayNextUnlockEl.textContent = '自己ベストを更新しました！';
+            overlayNextUnlockEl.classList.remove('hidden');
+          } else {
+            overlayNextUnlockEl.textContent = `BEST SCORE：${(saveData.highScore || 0).toLocaleString('ja-JP')}`;
+            overlayNextUnlockEl.classList.remove('hidden');
+          }
+          overlayLeftBtn.textContent = 'パズルへ';
+          overlayRightBtn.textContent = 'もう一回遊ぶ';
+          return;
+        }
+
+        const { cleared, isLast, nextStage, remaining } = opts;
+        const st = STAGES[currentStageIdx];
+        overlayStat1Label.textContent = 'MAX CHAIN';
+        overlayStat2Label.textContent = '手数';
         overlayChainEl.textContent = `${maxChainThisRun} 連鎖`;
         overlayMovesEl.textContent = `${movesUsed} / ${st.par} 手`;
 
@@ -2124,9 +2609,13 @@
           celebrateTimer -= dt;
           if (celebrateTimer <= 0) {
             mode = 'result';
-            const isLast = currentStageIdx === STAGES.length - 1;
-            const nextStage = isLast ? null : STAGES[currentStageIdx + 1];
-            showOverlay({ cleared: true, isLast, nextStage });
+            if (gameMode === 'score') {
+              showOverlay({ scoreFinished: true, isNewRecord: !!(pendingResult && pendingResult.isNewRecord) });
+            } else {
+              const isLast = currentStageIdx === STAGES.length - 1;
+              const nextStage = isLast ? null : STAGES[currentStageIdx + 1];
+              showOverlay({ cleared: true, isLast, nextStage });
+            }
           }
         }
 
@@ -2275,14 +2764,18 @@
           if (ph.b !== '.') drawBlockAt(ctx, ph.b, x1 + (x0 - x1) * ease, py, tileSize, pal, timeSec);
         }
 
-        // Draw animated falling blocks
+        // Draw animated falling blocks (clipped cleanly to board top edge for random refills)
         if (ph && ph.kind === 'fall') {
           const ease = prog * prog; // gravity acceleration
+          ctx.save();
+          drawRoundedRect(ctx, boardOffX, boardOffY, GRID_W * tileSize, GRID_H * tileSize, 12);
+          ctx.clip();
           for (const d of ph.drops) {
             const px = boardOffX + d.x * tileSize;
             const py = boardOffY + (d.fromY + (d.toY - d.fromY) * ease) * tileSize;
             drawBlockAt(ctx, d.ch, px, py, tileSize, pal, timeSec, { scaleX: 0.95, scaleY: 1.05 });
           }
+          ctx.restore();
         }
 
         // Selection ring + valid left/right swap targets
@@ -2507,6 +3000,9 @@
       canvas.addEventListener('pointerleave', () => { hoverCell = null; });
 
       // Button events
+      tabPuzzle.addEventListener('click', () => setGameMode('puzzle'));
+      tabScore.addEventListener('click', () => setGameMode('score'));
+
       btnPrevStage.addEventListener('click', () => { if (currentStageIdx > 0) loadStage(currentStageIdx - 1); });
       btnNextStage.addEventListener('click', () => { if (currentStageIdx < STAGES.length - 1) loadStage(currentStageIdx + 1); });
       btnOpenStages.addEventListener('click', () => { sound.playSelect(); renderStagesModal(); stagesModal.classList.remove('hidden'); });
@@ -2518,7 +3014,11 @@
       helpModal.addEventListener('click', (e) => { if (e.target === helpModal) helpModal.classList.add('hidden'); });
 
       btnUndo.addEventListener('click', undoMove);
-      btnReset.addEventListener('click', () => { sound.playSelect(); loadStage(currentStageIdx); });
+      btnReset.addEventListener('click', () => {
+        sound.playSelect();
+        if (gameMode === 'score') startScoreGame();
+        else loadStage(currentStageIdx);
+      });
       btnHint.addEventListener('click', showHint);
 
       btnMute.addEventListener('click', () => {
@@ -2538,6 +3038,10 @@
       });
 
       overlayLeftBtn.addEventListener('click', () => {
+        if (gameMode === 'score') {
+          setGameMode('puzzle');
+          return;
+        }
         const cleared = countTargets(board) === 0;
         if (cleared) {
           sound.playSelect();
@@ -2551,6 +3055,11 @@
       });
 
       overlayRightBtn.addEventListener('click', () => {
+        if (gameMode === 'score') {
+          sound.playSelect();
+          startScoreGame();
+          return;
+        }
         const cleared = countTargets(board) === 0;
         if (cleared) {
           sound.playSelect();
@@ -2568,8 +3077,11 @@
         }
         const k = e.key.toLowerCase();
         if (k === 'z' || e.key === 'Backspace') { e.preventDefault(); undoMove(); }
-        else if (k === 'r') { e.preventDefault(); loadStage(currentStageIdx); }
-        else if (k === 'h') { e.preventDefault(); showHint(); }
+        else if (k === 'r') {
+          e.preventDefault();
+          if (gameMode === 'score') startScoreGame();
+          else loadStage(currentStageIdx);
+        } else if (k === 'h') { e.preventDefault(); showHint(); }
         else if (selectedCell && mode === 'idle' && e.key === 'ArrowLeft') {
           e.preventDefault();
           if (selectedCell.x > 0) executeSwap(selectedCell.x - 1, selectedCell.y);
