@@ -618,8 +618,8 @@
       const AREAS = [
         { id: 1, icon: '🔷', name: '入れ替え＆落下連鎖' },
         { id: 2, icon: '❄️', name: '氷ブロック' },
-        { id: 3, icon: '🪨', name: '固定の足場' },
-        { id: 4, icon: '💥', name: '誘爆ボム' },
+        { id: 3, icon: '🧱', name: '固定の足場' },
+        { id: 4, icon: '🪨', name: 'おじゃま石' },
         { id: 5, icon: '⛓️', name: '鎖ブロック＆総仕上げ' },
       ];
 
@@ -692,27 +692,27 @@
           map: ['......','......','..R...','.R#...','.rYY..','.BYBB.'],
         },
 
-        // AREA 4: 誘爆ボム (13-16)
+        // AREA 4: おじゃま石 (13-16)
         {
-          id: 13, area: 4, par: 1, title: 'ボムでまとめて一掃',
-          newGimmick: '誘爆ボム（隣で消すと周囲3×3を爆破！）',
-          speech: 'ボムは動かせるよ。隣で3つそろえて周囲3×3を一気に消そう。',
-          map: ['......','......','.R....','.R.G..','.XRB..','.BBY..'],
+          id: 13, area: 4, par: 1, title: 'おじゃま石をくだこう',
+          newGimmick: 'おじゃま石（動かせる・隣で消すと砕ける）',
+          speech: 'ひび割れた石は色がないよ。隣で3つそろえると一緒に砕けるよ。',
+          map: ['......','......','..R...','..B...','..BO..','.BRR..'],
         },
         {
-          id: 14, area: 4, par: 1, title: 'ボムから落ちる連鎖',
-          speech: '爆発で下が空いたあと、上のブロックが落ちて3連鎖になるよ。',
-          map: ['......','......','....B.','..Y.R.','.GXYR.','.YBRB.'],
+          id: 14, area: 4, par: 1, title: '石をどかして3連鎖',
+          speech: 'おじゃま石は横に動かせるよ。どかした先でもちゃんと隣で砕けるかな。',
+          map: ['......','....B.','....Y.','..R.Y.','..BRR.','..OBY.'],
         },
         {
-          id: 15, area: 4, par: 2, title: 'ボムを運んでドカン',
-          speech: '氷もボムの爆風で解凍できるよ。2手でベストな爆発を作ろう。',
-          map: ['......','....B.','...YR.','...Br.','..XBR.','..GYR.'],
+          id: 15, area: 4, par: 2, title: 'おじゃま石を運んで',
+          speech: '2つのおじゃま石をうまく巻き込めるように、2手で形を組もう。',
+          map: ['......','.Y....','.B....','.OYR..','.YBB..','.RRO..'],
         },
         {
-          id: 16, area: 4, par: 2, title: 'ダブルボム大連鎖',
-          speech: 'Area 4 の仕上げ。2つのボムと落下の合わせ技で4連鎖を狙おう。',
-          map: ['......','......','...R..','..RBY.','.GGBR.','.YBXX.'],
+          id: 16, area: 4, par: 2, title: 'おじゃま石と氷の部屋',
+          speech: 'Area 4 の仕上げ。おじゃま石を砕きながら上の氷も溶かそう。',
+          map: ['....r.','....G.','....B.','..YRG.','.YROG.','.BBOY.'],
         },
 
         // AREA 5: 鎖ブロック＆総仕上げ (17-20)
@@ -734,16 +734,16 @@
         },
         {
           id: 20, area: 5, par: 2, title: 'リッツの詰め大連鎖',
-          speech: '最終ステージ。すべてのギミックを2手の4連鎖で解き切ろう。',
-          map: ['...G..','...RY.','...XY.','...#B.','...RY.','.1.Bb.'],
+          speech: '最終ステージ。足場・氷・おじゃま石・鎖をすべて2手で解き切ろう。',
+          map: ['......','...B..','...#..','..OY..','..YB1.','.YbRR.'],
         },
       ];
 
       const GIMMICK_GUIDE = [
         { stage: 1, icon: '🔷', name: 'カラーブロック（4色）', desc: '左右に入れ替え可能。空きマスへずらして落とし、タテ・ヨコ3つ以上で消去。' },
-        { stage: 5, icon: '❄️', name: '氷ブロック', desc: '動かせず、凍ったままでは揃わない。隣で消すかボムの爆風で解凍して通常ブロックになる。' },
-        { stage: 9, icon: '🪨', name: '石の足場', desc: '動かすことも落とすこともできない固定ブロック。クリア対象ではないので残してOK。' },
-        { stage: 13, icon: '💥', name: '誘爆ボム', desc: '左右に入れ替え・落下が可能。隣でマッチすると周囲3×3を爆発し、氷の解凍や別ボムの誘爆も起こす。' },
+        { stage: 5, icon: '❄️', name: '氷ブロック', desc: '動かせず、凍ったままでは揃わない。隣で3つそろえると解凍して通常ブロックになる。' },
+        { stage: 9, icon: '🧱', name: '石の足場', desc: '動かすことも落とすこともできない固定ブロック。クリア対象ではないので残してOK。' },
+        { stage: 13, icon: '🪨', name: 'おじゃま石', desc: '左右に入れ替え・落下ができる無色ブロック。隣で3つそろえると一緒にくだけて消える。' },
         { stage: 17, icon: '⛓️', name: '鎖ブロック', desc: '横に動かせないが重力で落下する。見た目と同じ色の通常ブロックと3つ以上そろうと消える。' },
       ];
 
@@ -755,7 +755,7 @@
       const CHAINED_SET = new Set(['1', '2', '3', '4']);
 
       function isMovable(ch) {
-        return ch === '.' || ch === 'R' || ch === 'B' || ch === 'Y' || ch === 'G' || ch === 'X';
+        return ch === '.' || ch === 'R' || ch === 'B' || ch === 'Y' || ch === 'G' || ch === 'O';
       }
       function isTarget(ch) {
         return ch !== '.' && ch !== '#';
@@ -837,7 +837,7 @@
           const matched = findMatches(g);
           if (!matched) break;
           chains++;
-          const bombs = [], thawed = new Set();
+          const ojamaToBreak = new Set(), thawed = new Set();
           for (let cy = 0; cy < h; cy++) {
             for (let cx = 0; cx < w; cx++) {
               if (!matched[cy][cx]) continue;
@@ -847,7 +847,7 @@
                 if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
                 const nc = g[ny][nx];
                 if (THAW_MAP[nc]) thawed.add(`${nx},${ny}`);
-                else if (nc === 'X') bombs.push({ x: nx, y: ny });
+                else if (nc === 'O') ojamaToBreak.add(`${nx},${ny}`);
               }
             }
           }
@@ -855,26 +855,9 @@
             const [tx, ty] = k.split(',').map(Number);
             if (THAW_MAP[g[ty][tx]]) g[ty][tx] = THAW_MAP[g[ty][tx]];
           }
-          while (bombs.length > 0) {
-            const curBombs = bombs.splice(0, bombs.length);
-            let anyExp = false;
-            for (const bm of curBombs) {
-              if (g[bm.y][bm.x] !== 'X') continue;
-              g[bm.y][bm.x] = '.';
-              anyExp = true;
-              for (let oy = -1; oy <= 1; oy++) {
-                for (let ox = -1; ox <= 1; ox++) {
-                  const tx = bm.x + ox, ty = bm.y + oy;
-                  if (tx < 0 || tx >= w || ty < 0 || ty >= h) continue;
-                  const tc = g[ty][tx];
-                  if (tc === '.' || tc === '#') continue;
-                  if (tc === 'X') bombs.push({ x: tx, y: ty });
-                  else if (THAW_MAP[tc]) g[ty][tx] = THAW_MAP[tc];
-                  else g[ty][tx] = '.';
-                }
-              }
-            }
-            if (anyExp) chains++;
+          for (const k of ojamaToBreak) {
+            const [ox, oy] = k.split(',').map(Number);
+            if (g[oy][ox] === 'O') g[oy][ox] = '.';
           }
         }
         return { grid: g, chains };
@@ -908,7 +891,7 @@
 
           const beforeMatch = cloneGrid(g);
           const cells = [];
-          const bombs = [];
+          const ojamaSet = new Set();
           const thawedSet = new Set();
           for (let cy = 0; cy < h; cy++) {
             for (let cx = 0; cx < w; cx++) {
@@ -920,7 +903,7 @@
                 if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
                 const nc = g[ny][nx];
                 if (THAW_MAP[nc]) thawedSet.add(`${nx},${ny}`);
-                else if (nc === 'X') bombs.push({ x: nx, y: ny });
+                else if (nc === 'O') ojamaSet.add(`${nx},${ny}`);
               }
             }
           }
@@ -933,56 +916,23 @@
               g[ty][tx] = newCh;
             }
           }
+          const brokenOjama = [];
+          for (const k of ojamaSet) {
+            const [ox, oy] = k.split(',').map(Number);
+            if (g[oy][ox] === 'O') {
+              brokenOjama.push({ x: ox, y: oy });
+              g[oy][ox] = '.';
+            }
+          }
           timeline.push({
             kind: 'match',
             chain: chains,
             cells,
             thaws,
+            brokenOjama,
             beforeGrid: beforeMatch,
             afterGrid: cloneGrid(g),
           });
-
-          while (bombs.length > 0) {
-            const beforeBomb = cloneGrid(g);
-            const curBombs = bombs.splice(0, bombs.length);
-            const exploded = [];
-            const blasted = [];
-            const bombThaws = [];
-            for (const bm of curBombs) {
-              if (g[bm.y][bm.x] !== 'X') continue;
-              g[bm.y][bm.x] = '.';
-              exploded.push({ x: bm.x, y: bm.y });
-              for (let oy = -1; oy <= 1; oy++) {
-                for (let ox = -1; ox <= 1; ox++) {
-                  const tx = bm.x + ox, ty = bm.y + oy;
-                  if (tx < 0 || tx >= w || ty < 0 || ty >= h) continue;
-                  const tc = g[ty][tx];
-                  if (tc === '.' || tc === '#') continue;
-                  if (tc === 'X') bombs.push({ x: tx, y: ty });
-                  else if (THAW_MAP[tc]) {
-                    const newCh = THAW_MAP[tc];
-                    g[ty][tx] = newCh;
-                    bombThaws.push({ x: tx, y: ty, oldCh: tc, newCh });
-                  } else {
-                    blasted.push({ x: tx, y: ty, ch: tc, col: COLOR_OF[tc] || 'Y' });
-                    g[ty][tx] = '.';
-                  }
-                }
-              }
-            }
-            if (exploded.length > 0) {
-              chains++;
-              timeline.push({
-                kind: 'bomb',
-                chain: chains,
-                exploded,
-                blasted,
-                thaws: bombThaws,
-                beforeGrid: beforeBomb,
-                afterGrid: cloneGrid(g),
-              });
-            }
-          }
         }
         return { finalGrid: g, chains, timeline };
       }
@@ -1190,39 +1140,30 @@
           });
         }
 
-        playBomb(chainNum) {
+        playRockBreak() {
           this.withCtx((ctx, out) => {
             const now = ctx.currentTime;
             const osc = ctx.createOscillator(), g = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(175, now);
-            osc.frequency.exponentialRampToValueAtTime(38, now + 0.28);
-            g.gain.setValueAtTime(0.6, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(110, now + 0.11);
+            g.gain.setValueAtTime(0.38, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
             osc.connect(g); g.connect(out);
-            osc.start(now); osc.stop(now + 0.31);
+            osc.start(now); osc.stop(now + 0.13);
 
             if (this.noiseBuf) {
               const ns = ctx.createBufferSource(); ns.buffer = this.noiseBuf;
               const flt = ctx.createBiquadFilter();
-              flt.type = 'lowpass';
-              flt.frequency.setValueAtTime(1500, now);
-              flt.frequency.exponentialRampToValueAtTime(180, now + 0.26);
+              flt.type = 'bandpass';
+              flt.frequency.setValueAtTime(1600, now);
+              flt.Q.value = 1.4;
               const ng = ctx.createGain();
-              ng.gain.setValueAtTime(0.46, now);
-              ng.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+              ng.gain.setValueAtTime(0.34, now);
+              ng.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
               ns.connect(flt); flt.connect(ng); ng.connect(out);
-              ns.start(now); ns.stop(now + 0.29);
+              ns.start(now); ns.stop(now + 0.1);
             }
-
-            const idx = Math.max(0, Math.min(chainNum - 1, this.scale.length - 1));
-            const ch = ctx.createOscillator(), cg = ctx.createGain();
-            ch.type = 'triangle';
-            ch.frequency.setValueAtTime(this.scale[idx], now);
-            cg.gain.setValueAtTime(0.32, now);
-            cg.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-            ch.connect(cg); cg.connect(out);
-            ch.start(now); ch.stop(now + 0.27);
           });
         }
 
@@ -1392,9 +1333,9 @@
             stoneTop: '#475569',
             stoneSide: '#1E293B',
             stoneLine: '#64748B',
-            bombBody: '#F97316',
-            bombDark: '#9A3412',
-            bombLight: '#FED7AA',
+            ojamaTop: '#C4B7A6',
+            ojamaSide: '#8C7E6D',
+            ojamaCrack: '#4A3F35',
             iceFill: 'rgba(125, 211, 252, 0.34)',
             iceStroke: '#7DD3FC',
             selectRing: '#22D3EE',
@@ -1410,9 +1351,9 @@
           stoneTop: '#64748B',
           stoneSide: '#334155',
           stoneLine: '#94A3B8',
-          bombBody: '#EA580C',
-          bombDark: '#9A3412',
-          bombLight: '#FED7AA',
+          ojamaTop: '#D4C7B4',
+          ojamaSide: '#9A8B78',
+          ojamaCrack: '#574B3E',
           iceFill: 'rgba(186, 230, 253, 0.45)',
           iceStroke: '#0284C7',
           selectRing: '#0E7490',
@@ -1628,7 +1569,6 @@
       // =========================================================
       const SWAP_DUR = 0.115;
       const MATCH_DUR = 0.21;
-      const BOMB_DUR = 0.18;
 
       function phaseDuration(ph) {
         if (ph.kind === 'swap') return SWAP_DUR;
@@ -1638,7 +1578,6 @@
           return Math.min(0.22, 0.085 + maxDist * 0.032);
         }
         if (ph.kind === 'match') return MATCH_DUR;
-        if (ph.kind === 'bomb') return BOMB_DUR;
         return 0.1;
       }
 
@@ -1712,11 +1651,7 @@
         if (ph.kind === 'swap') {
           sound.playSwap();
         } else if (ph.kind === 'match') {
-          // Glow telegraph first, pop happens on completeCurrentPhase
           if (ph.chain >= 2) ritzMood = 'excited';
-        } else if (ph.kind === 'bomb') {
-          // Arm pulse before detonation on completeCurrentPhase
-          ritzMood = 'excited';
         }
       }
 
@@ -1759,44 +1694,21 @@
               spawnFloatText(th.x, th.y, '解凍', pal.iceStroke, false);
             }
           }
+          if (ph.brokenOjama && ph.brokenOjama.length > 0) {
+            sound.playRockBreak();
+            shakeTime = Math.max(shakeTime, 0.12);
+            shakeMag = Math.max(shakeMag, 4.5);
+            for (const oj of ph.brokenOjama) {
+              spawnTileFlash(oj.x, oj.y, pal.ojamaTop, 0.28);
+              spawnParticles(oj.x, oj.y, pal.ojamaTop, 11, 3.8, 'shard', 6.8);
+              spawnParticles(oj.x, oj.y, pal.ojamaSide, 6, 3.0, 'circle', 6.2);
+              spawnRing(oj.x, oj.y, pal.ojamaTop, 1.15, 0.25);
+              spawnFloatText(oj.x, oj.y, 'BREAK', pal.ojamaTop, false);
+            }
+          }
           if (ph.chain >= 2) {
             ritzSpeechEl.textContent = ph.chain >= 3 ? `${ph.chain}連鎖、きれいにつながったね。` : `${ph.chain}連鎖。いい感じ。`;
           }
-        } else if (ph.kind === 'bomb') {
-          bumpCombo(ph.chain);
-          sound.playBomb(ph.chain);
-          hitstopTimer = 0.05;
-          shakeTime = 0.22; shakeMag = 8.5;
-          triggerFlash('#FED7AA', 0.34);
-
-          for (const bm of ph.exploded) {
-            for (let oy = -1; oy <= 1; oy++) {
-              for (let ox = -1; ox <= 1; ox++) {
-                const tx = bm.x + ox, ty = bm.y + oy;
-                if (tx >= 0 && tx < GRID_W && ty >= 0 && ty < GRID_H) {
-                  spawnTileFlash(tx, ty, ox === 0 && oy === 0 ? '#FFFFFF' : '#FB923C', 0.34);
-                }
-              }
-            }
-            spawnRing(bm.x, bm.y, pal.bombBody, 2.2, 0.36);
-            spawnRing(bm.x, bm.y, '#FEF08A', 1.5, 0.25);
-            spawnCrossFlare(bm.x, bm.y, '#FFFFFF', 0.24);
-            spawnParticles(bm.x, bm.y, pal.bombBody, 18, 4.6, 'circle', 4.5);
-            spawnParticles(bm.x, bm.y, '#FEF08A', 10, 3.6, 'star', 3.0);
-            spawnFloatText(bm.x, bm.y, `${ph.chain} 連鎖!`, '#FDE68A', true);
-          }
-          for (const bl of ph.blasted) {
-            const bc = BLOCK_COLORS[bl.col] || BLOCK_COLORS.Y;
-            spawnParticles(bl.x, bl.y, bc.main, 7, 3.2, 'shard', 6.0);
-          }
-          if (ph.thaws.length > 0) {
-            sound.playThaw();
-            for (const th of ph.thaws) {
-              spawnParticles(th.x, th.y, pal.iceStroke, 10, 3.2, 'shard', 5.5);
-              spawnRing(th.x, th.y, pal.iceStroke, 1.0, 0.22);
-            }
-          }
-          ritzSpeechEl.textContent = `ボム誘爆で ${ph.chain} 連鎖。`;
         }
 
         visualGrid = cloneGrid(ph.afterGrid);
@@ -2042,7 +1954,7 @@
 
       function drawBlockAt(c, ch, px, py, s, pal, t, opts = {}) {
         if (ch === '.') return;
-        const { matchGlow = 0, bombArm = 0, scaleX = 1, scaleY = 1 } = opts;
+        const { matchGlow = 0, ojamaCrackGlow = 0, scaleX = 1, scaleY = 1 } = opts;
         const cx = px + s / 2, cy = py + s / 2;
         const m = Math.max(3, s * 0.075);
         const bw = s - m * 2, bh = s - m * 2;
@@ -2071,27 +1983,39 @@
           return;
         }
 
-        // Movable Bomb 'X'
-        if (ch === 'X') {
-          const pulse = bombArm > 0 ? 1 + Math.sin(t * 45) * 0.14 + bombArm * 0.12 : 1 + Math.sin(t * 3.4) * 0.025;
-          const r = s * 0.34 * pulse;
-          c.fillStyle = 'rgba(0,0,0,0.18)';
-          c.beginPath(); c.ellipse(0, r * 0.88, r * 0.72, r * 0.22, 0, 0, Math.PI * 2); c.fill();
+        // Movable Ojama Cracked Stone 'O'
+        if (ch === 'O') {
+          if (ojamaCrackGlow > 0) {
+            c.translate(Math.sin(ojamaCrackGlow * 45) * 2.5, 0);
+          }
+          drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh, rad);
+          c.fillStyle = pal.ojamaSide; c.fill();
+          drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh - Math.max(3, s * 0.08), rad * 0.92);
+          c.fillStyle = pal.ojamaTop; c.fill();
+          // Subtle top highlight
+          drawRoundedRect(c, -bw / 2 + 4, -bh / 2 + 3, bw - 8, bh * 0.24, rad * 0.5);
+          c.fillStyle = 'rgba(255,255,255,0.28)'; c.fill();
+          // Distinct jagged crack lines (signals breakable by adjacent match)
+          c.strokeStyle = pal.ojamaCrack;
+          c.lineWidth = Math.max(2, s * 0.048);
+          c.lineCap = 'round';
+          c.lineJoin = 'round';
+          c.beginPath();
+          c.moveTo(-bw * 0.24, -bh * 0.32);
+          c.lineTo(-bw * 0.04, -bh * 0.08);
+          c.lineTo(-bw * 0.14, bh * 0.08);
+          c.lineTo(bw * 0.1, bh * 0.3);
+          c.moveTo(-bw * 0.04, -bh * 0.08);
+          c.lineTo(bw * 0.22, -bh * 0.16);
+          c.moveTo(-bw * 0.14, bh * 0.08);
+          c.lineTo(-bw * 0.3, bh * 0.18);
+          c.stroke();
 
-          // Fuse & spark
-          c.strokeStyle = pal.bombDark; c.lineWidth = Math.max(2, s * 0.055); c.lineCap = 'round';
-          c.beginPath(); c.moveTo(r * 0.18, -r * 0.84); c.quadraticCurveTo(r * 0.6, -r * 1.24, r * 0.82, -r * 0.92); c.stroke();
-          const spR = r * (0.28 + Math.sin(t * 18) * 0.09);
-          drawStarPath(c, r * 0.84, -r * 0.92, 4, spR, spR * 0.4); c.fillStyle = '#FEF08A'; c.fill();
-
-          // Bomb body
-          c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2);
-          c.fillStyle = bombArm > 0 ? '#FEF08A' : pal.bombBody; c.fill();
-          c.strokeStyle = pal.bombDark; c.lineWidth = Math.max(1.8, s * 0.05); c.stroke();
-          c.fillStyle = pal.bombLight;
-          c.beginPath(); c.ellipse(-r * 0.32, -r * 0.32, r * 0.25, r * 0.15, -0.6, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = bombArm > 0 ? pal.bombBody : '#FFF7ED'; c.lineWidth = Math.max(1.8, s * 0.055);
-          c.beginPath(); c.moveTo(-r * 0.28, 0); c.lineTo(r * 0.28, 0); c.moveTo(0, -r * 0.28); c.lineTo(0, r * 0.28); c.stroke();
+          if (ojamaCrackGlow > 0) {
+            drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh, rad);
+            c.fillStyle = `rgba(255, 255, 255, ${0.32 + 0.4 * ojamaCrackGlow})`;
+            c.fill();
+          }
           c.restore();
           return;
         }
@@ -2289,7 +2213,7 @@
         // Build lookup sets for currently animated cells
         const skipCells = new Set();
         const matchSet = new Set();
-        const bombSet = new Set();
+        const ojamaBreakSet = new Set();
         if (ph && ph.kind === 'swap') {
           skipCells.add(`${ph.x},${ph.y}`);
           skipCells.add(`${ph.x + 1},${ph.y}`);
@@ -2297,8 +2221,9 @@
           for (const d of ph.drops) skipCells.add(`${d.x},${d.fromY}`);
         } else if (ph && ph.kind === 'match') {
           for (const c of ph.cells) matchSet.add(`${c.x},${c.y}`);
-        } else if (ph && ph.kind === 'bomb') {
-          for (const b of ph.exploded) bombSet.add(`${b.x},${b.y}`);
+          if (ph.brokenOjama) {
+            for (const o of ph.brokenOjama) ojamaBreakSet.add(`${o.x},${o.y}`);
+          }
         }
 
         // Draw static / glowing cells
@@ -2331,12 +2256,12 @@
             }
 
             const mg = matchSet.has(key) ? prog : 0;
-            const ba = bombSet.has(key) ? prog : 0;
+            const og = ojamaBreakSet.has(key) ? prog : 0;
             if (mg > 0) {
               const pop = 1 + Math.sin(mg * Math.PI) * 0.08;
               sx *= pop; sy *= pop;
             }
-            drawBlockAt(ctx, ch, px, py, tileSize, pal, timeSec, { matchGlow: mg, bombArm: ba, scaleX: sx, scaleY: sy });
+            drawBlockAt(ctx, ch, px, py, tileSize, pal, timeSec, { matchGlow: mg, ojamaCrackGlow: og, scaleX: sx, scaleY: sy });
           }
         }
 
