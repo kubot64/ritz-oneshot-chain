@@ -276,6 +276,59 @@
       text-overflow: ellipsis;
     }
 
+    /* Puzzle Deduction Bar (Remaining Color Counts + Stage Tag) */
+    .deduce-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+      min-height: 24px;
+    }
+
+    .deduce-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .dchip {
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dchip.is-four {
+      border-color: #D97706;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+    .dchip-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .stage-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     /* Main Board */
     .board-wrap {
       position: relative;
@@ -285,7 +338,7 @@
     }
 
     #gameCanvas {
-      width: min(100%, max(280px, calc((100dvh - 252px) * 8 / 7)));
+      width: min(100%, max(280px, calc((100dvh - 306px) * 8 / 7)));
       margin: 0 auto;
       aspect-ratio: 8 / 7;
       border-radius: 18px;
@@ -592,7 +645,13 @@
       </div>
     </div>
 
-    <!-- Main 6x6 Game Board -->
+    <!-- Puzzle Deduction Bar (Color Counts + Stage Tag) -->
+    <div id="deduceBar" class="deduce-bar" aria-label="残り色の内訳">
+      <div id="deduceChips" class="deduce-chips"></div>
+      <span id="stageTag" class="stage-tag">入門・横落とし</span>
+    </div>
+
+    <!-- Main 8x7 Game Board -->
     <main class="board-wrap">
       <canvas id="gameCanvas"></canvas>
 
@@ -685,118 +744,118 @@
       ];
 
       const STAGES = [
-        // AREA 1: 基本の4方向入れ替え＆落下連鎖 (1-4)
+        // AREA 1: 4方向入れ替え＆落下 (1-4)
         {
-          id: 1, area: 1, par: 1, title: 'はじめての2連鎖',
-          speech: '上の青を右の空きマスへ落とすと、青→赤の2連鎖になるよ。',
-          map: ['........','........','........','........','.....B..','....RR..','...RBB..'],
+          id: 1, area: 1, par: 1, title: 'はじめての2連鎖', tag: '入門・横落とし',
+          speech: 'すぐ消せる手もあるけど、間の赤を右へ落とすと青→赤の2連鎖で全消しできるよ。',
+          map: ['........','........','...R....','...B....','...R....','...B....','...B.R..'],
         },
         {
-          id: 2, area: 1, par: 1, title: 'タテ入れ替えで連鎖',
-          speech: '上下のブロックも入れ替えられるよ。赤と青をタテに替えてみよう。',
-          map: ['........','........','..Y.....','..R.....','..B.....','..RYY...','..RBB...'],
+          id: 2, area: 1, par: 1, title: 'タテ入れ替えで連鎖', tag: '入門・縦入替',
+          speech: '上下のブロックも入れ替えられるよ。右の赤と黄をタテに替えてみて。',
+          map: ['........','........','........','..B.....','..B.....','..YYR...','..BRYR..'],
         },
         {
-          id: 3, area: 1, par: 1, title: '一撃3連鎖',
-          speech: 'どのブロックを横へずらすと、3色が順番につながるかな。',
-          map: ['........','........','..Y.....','..R.....','..R.....','..B.B...','..RYYB..'],
+          id: 3, area: 1, par: 2, title: '仕込んで一撃3連鎖', tag: '仕込み',
+          speech: 'ここからは2手。1手目はあえて消さずに仕込んで、2手目で3連鎖を決めよう。',
+          map: ['........','........','........','.....R..','.....Y..','...BYY..','..BRBR..'],
         },
         {
-          id: 4, area: 1, par: 2, title: '2手で組む大連鎖',
-          speech: 'ここからは2手パズル。ヨコとタテを組み合わせて3連鎖を狙おう。',
-          map: ['........','...B....','...Y....','...G....','..GR....','..RYR...','..GYBB..'],
+          id: 4, area: 1, par: 2, title: '4個まとめ消しの罠', tag: '4個消し・罠',
+          speech: '赤が4個あるね。3個だけ先に消すと1個余るから、4個まとめて消す形を作ろう。',
+          map: ['........','.....R..','.....R..','.....B..','.....Y..','...Y.B..','..YRRB..'],
         },
 
         // AREA 2: 氷ブロック (5-8)
         {
-          id: 5, area: 2, par: 1, title: '氷をとかして連鎖',
+          id: 5, area: 2, par: 1, title: '氷をとかして連鎖', tag: '氷入門',
           newGimmick: '氷ブロック（隣で消すと解凍！）',
           speech: '氷は動かせないけど、隣で3つそろえると溶けて連鎖に加わるよ。',
-          map: ['........','........','....r...','....B...','....R...','....B...','...RB...'],
+          map: ['........','........','........','........','........','...RB...','..BBRr..'],
         },
         {
-          id: 6, area: 2, par: 1, title: '氷の階段',
-          speech: '左の青を横へ逃がすと、3連鎖で氷まできれいに溶けるよ。',
-          map: ['........','........','........','........','..YR....','..BYr...','..BBYR..'],
+          id: 6, area: 2, par: 2, title: '氷の階段をくずす', tag: '仕込み',
+          speech: '1手目で上の青をずらしてから、2手目のタテ入れ替えで氷まで繋げよう。',
+          map: ['........','........','........','........','...B.B..','...RrY..','..BYYR..'],
         },
         {
-          id: 7, area: 2, par: 2, title: 'ダブル解凍チェイン',
-          speech: '氷が2つあるね。どの順番で解凍すると残らず消せるかな。',
-          map: ['........','........','........','....r...','...YR...','...YY...','..RBBb..'],
+          id: 7, area: 2, par: 2, title: 'ダブル解凍の順番', tag: '4個消し・罠',
+          speech: '黄色は4個、氷は2個。すぐ消せる罠を避けて、両方解凍できる形を組もう。',
+          map: ['........','........','........','..BY....','..RY....','..Yr....','..YRbB..'],
         },
         {
-          id: 8, area: 2, par: 2, title: '氷の塔をくずせ',
-          speech: 'Area 2 の仕上げ。タテとヨコの入れ替えで2つの氷を溶かそう。',
-          map: ['........','........','..Y.....','..G.B...','..G.B...','..RYY...','..GrbR..'],
+          id: 8, area: 2, par: 3, title: '氷の塔・3手の詰め', tag: '3手パズル',
+          speech: '初の3手パズル。最初の2手でじっくり形を整えて、3手目で一気に解凍連鎖しよう。',
+          map: ['........','........','........','....r...','....bB..','...RYY..','...RBY..'],
         },
 
         // AREA 3: 固定の足場 (9-12)
         {
-          id: 9, area: 3, par: 1, title: '空中の足場から落とす',
+          id: 9, area: 3, par: 1, title: '空中の足場から落とす', tag: '足場入門',
           newGimmick: '石の足場（落ちない・消さなくてOK）',
-          speech: '石の足場は落ちないよ。上に乗った赤を横へずらして落とそう。',
-          map: ['........','........','........','...R....','...#....','...BB...','...RRB..'],
+          speech: '石の足場は落ちないよ。上に乗った赤を横へずらして下へ落とそう。',
+          map: ['........','........','........','...R....','...##...','...BB...','...RRB..'],
         },
         {
-          id: 10, area: 3, par: 2, title: '石のすき間をぬけて',
-          speech: '2つの足場から左右どちらへ落とすかがポイントだよ。',
-          map: ['........','........','........','..R..Y..','..#..#..','...BYY..','..RRBB..'],
+          id: 10, area: 3, par: 2, title: '左右の足場ブリッジ', tag: '仕込み・罠',
+          speech: '2つの足場から左右どちらへ落とすかがポイント。順番も大事だよ。',
+          map: ['........','........','........','..R..Y..','..#.R#..','....BR..','..BBYY..'],
         },
         {
-          id: 11, area: 3, par: 2, title: '二段の足場パズル',
-          speech: '2段の足場から順番に落として、下の段と3連鎖をつなごう。',
-          map: ['........','...Y....','...#....','..R.B...','..R.#...','..B.B...','..RYY...'],
+          id: 11, area: 3, par: 2, title: '二段テラスの罠', tag: '4個消し・罠',
+          speech: '青が4個あるね。先に消せる手は罠だから、2つのテラスから外側へ落としてみよう。',
+          map: ['........','..Y.....','..#.....','.....R..','.....#..','..YYBB..','..BBRR..'],
         },
         {
-          id: 12, area: 3, par: 2, title: '石と氷の迷宮',
-          speech: 'Area 3 の仕上げ。足場の上のブロックと下の氷をうまく繋げよう。',
-          map: ['........','........','........','...R....','..R#Y...','..rBB...','..BYY...'],
+          id: 12, area: 3, par: 3, title: '石橋と氷の3手詰め', tag: '3手パズル',
+          speech: 'Area 3 の仕上げ。石橋の上の2個をどう落として下の氷を溶かすか、3手で読み切ろう。',
+          map: ['........','........','...RY...','...##...','...B....','..BRB...','..rYY...'],
         },
 
         // AREA 4: おじゃま石 (13-16)
         {
-          id: 13, area: 4, par: 1, title: 'おじゃま石をくだこう',
+          id: 13, area: 4, par: 1, title: 'おじゃま石をくだこう', tag: 'おじゃま石入門',
           newGimmick: 'おじゃま石（動かせる・隣で消すと砕ける）',
           speech: 'ひび割れた石は色がないよ。隣で3つそろえると一緒に砕けるよ。',
-          map: ['........','........','........','........','........','..ORR...','..BBRB..'],
+          map: ['........','........','........','....B...','....R...','...RO...','..RBB...'],
         },
         {
-          id: 14, area: 4, par: 1, title: '石をどかして3連鎖',
-          speech: 'おじゃま石も上下左右に動かせるよ。タテに入れ替えてみよう。',
-          map: ['........','........','........','....Y...','...YR...','...RBY..','..RBOB..'],
+          id: 14, area: 4, par: 2, title: '石を運んで一斉破砕', tag: '石移動・仕込み',
+          speech: 'おじゃま石自体も動かせるよ。1手目で位置を調整して、2個まとめて砕こう。',
+          map: ['........','........','........','....B...','...BR...','..OYYR..','..BRYO..'],
         },
         {
-          id: 15, area: 4, par: 2, title: 'おじゃま石を運んで',
-          speech: '2つのおじゃま石をうまく巻き込めるように、2手で形を組もう。',
-          map: ['........','........','........','..RB....','..YO....','..OBY...','..YRRB..'],
+          id: 15, area: 4, par: 2, title: 'おじゃま石を残すな', tag: '4個消し・罠',
+          speech: '赤4個とおじゃま石2個。すぐ消せる3つの罠を避けて、全消しルートを探そう。',
+          map: ['........','........','........','....RR..','....BO..','..ORBY..','..RBYY..'],
         },
         {
-          id: 16, area: 4, par: 2, title: 'おじゃま石と氷の部屋',
-          speech: 'Area 4 の仕上げ。おじゃま石を砕きながら上の氷も溶かそう。',
-          map: ['...Y....','...G....','...R....','...r....','...BGO..','...BGB..','..YRYO..'],
+          id: 16, area: 4, par: 3, title: '氷とおじゃまの3手詰め', tag: '3手パズル',
+          speech: 'Area 4 の仕上げ。2手で仕込んで、3手目の3連鎖で氷もおじゃま石も一掃しよう。',
+          map: ['........','........','........','...R....','...BB...','...rOY..','..YYRB..'],
         },
 
         // AREA 5: 鎖ブロック＆総仕上げ (17-20)
         {
-          id: 17, area: 5, par: 1, title: '動かせない鎖ブロック',
+          id: 17, area: 5, par: 1, title: '動かせない鎖ブロック', tag: '鎖入門',
           newGimmick: '鎖ブロック（移動不可・落下＆同じ色で消去OK）',
-          speech: '鎖つきブロックは直接動かせないけど、同じ色と3つそろうと消えるよ。',
-          map: ['........','........','..Y.....','..B.....','..Y.....','..BR....','..BY1R..'],
+          speech: '鎖ブロックは直接動かせないよ。周りのブロックを動かして3連鎖に組み込もう。',
+          map: ['........','........','........','........','..BB....','..YR1...','..BYYR..'],
         },
         {
-          id: 18, area: 5, par: 2, title: '鎖を落として合流',
-          speech: '鎖ブロック自体は動かせないから、周りのブロックで落として合わせよう。',
-          map: ['........','........','........','...R....','...1....','..RYB...','..B2YY..'],
+          id: 18, area: 5, par: 2, title: '双子の鎖と4個消し', tag: '4個消し・罠',
+          speech: '鎖が2個に黄色が4個。1手目の仕込みで、鎖が落ちた先まで計算してみよう。',
+          map: ['........','....Y...','....R...','....2...','....B...','..1.R...','..YBYY..'],
         },
         {
-          id: 19, area: 5, par: 2, title: '鎖と氷と足場',
-          speech: '足場・氷・鎖の3つが集合。手順を1つずつ読み切ろう。',
-          map: ['........','........','........','...R.b..','...#.Y..','...R.Y..','..1BYB..'],
+          id: 19, area: 5, par: 3, title: '鎖と氷と石の足場', tag: '3手複合',
+          speech: '足場・氷・鎖の3手詰め。どこへ落とせば最後の1手で全部つながるかな。',
+          map: ['........','........','...R....','...#....','....bY..','...BYY..','...B1R..'],
         },
         {
-          id: 20, area: 5, par: 2, title: 'リッツの詰め大連鎖',
-          speech: '最終ステージ。足場・氷・おじゃま石・鎖をすべて2手で解き切ろう。',
-          map: ['........','........','....Y...','....#...','..RYY...','..bBO...','..R1B...'],
+          id: 20, area: 5, par: 3, title: 'リッツの最終詰めパズル', tag: '最終3手詰め',
+          speech: '最終問題。石橋・氷・おじゃま石・鎖のすべてを、3手の仕込みと3連鎖で解き切ろう。',
+          map: ['........','........','...YO...','...##...','...RY...','...YR...','..BBb1..'],
         },
       ];
 
@@ -1008,7 +1067,7 @@
         return { finalGrid: g, chains, timeline };
       }
 
-      // Real-time BFS solver for 4-dir Hint button from ANY current board state
+      // Real-time BFS solver for 4-dir Hint button (leaf-pruned for fast 1-3 move search)
       function findWinningHint(startGrid, maxDepth) {
         if (maxDepth <= 0 || countTargets(startGrid) === 0) return null;
         const h = startGrid.length, w = startGrid[0].length;
@@ -1017,7 +1076,7 @@
         while (queue.length > 0) {
           const cur = queue.shift();
           if (cur.depth >= maxDepth) continue;
-          if (visited.size > 5000) break;
+          if (visited.size > 16000) break;
           for (let y = 0; y < h; y++) {
             for (let x = 0; x < w; x++) {
               for (const [nx, ny] of [[x + 1, y], [x, y + 1]]) {
@@ -1026,6 +1085,7 @@
                 if (!res) continue;
                 const fm = cur.firstMove || [x, y, nx, ny];
                 if (countTargets(res.grid) === 0) return fm;
+                if (cur.depth + 1 >= maxDepth) continue;
                 const k = gridKey(res.grid);
                 if (visited.has(k)) continue;
                 visited.add(k);
@@ -1035,6 +1095,31 @@
           }
         }
         return null;
+      }
+
+      // Smart failure diagnosis for Puzzle Mode
+      function diagnoseFailure(g) {
+        const colCounts = { R: 0, B: 0, Y: 0, G: 0 };
+        let ice = 0, ojama = 0, chained = 0;
+        for (let y = 0; y < g.length; y++) {
+          for (let x = 0; x < g[0].length; x++) {
+            const c = g[y][x];
+            if (THAW_MAP[c]) { ice++; colCounts[THAW_MAP[c]]++; }
+            else if (c === 'O') ojama++;
+            else if (CHAINED_SET.has(c)) { chained++; colCounts[COLOR_OF[c]]++; }
+            else if (COLOR_OF[c]) colCounts[COLOR_OF[c]]++;
+          }
+        }
+        const names = { R: '赤（♦）', B: '青（●）', Y: '黄（★）', G: '緑（▲）' };
+        for (const k of ['R', 'B', 'Y', 'G']) {
+          if (colCounts[k] === 1 || colCounts[k] === 2) {
+            return `${names[k]}が ${colCounts[k]} 個だけ余ってしまったね。まとめて消すか、消す順番を変えてみよう。`;
+          }
+        }
+        if (ice > 0) return '氷が溶けきらずに残ったね。隣で3つそろう順番を探してみよう。';
+        if (ojama > 0) return 'おじゃま石が残ったね。連鎖の隣におじゃま石が来る形を組んでみよう。';
+        if (chained > 0) return '鎖ブロックが残ったね。下を消して落として同じ色と合わせよう。';
+        return `あと ${countTargets(g)} 個残ってしまったね。1手戻すか最初の仕込みから見直してみよう。`;
       }
 
       // =========================================================
@@ -1594,6 +1679,9 @@
       const targetCountEl = document.getElementById('targetCount');
       const chainReadoutEl = document.getElementById('chainReadout');
       const ritzSpeechEl = document.getElementById('ritzSpeech');
+      const deduceBarEl = document.getElementById('deduceBar');
+      const deduceChipsEl = document.getElementById('deduceChips');
+      const stageTagEl = document.getElementById('stageTag');
 
       const movesPillEl = document.getElementById('movesPill');
       const movesLeftTextEl = document.getElementById('movesLeftText');
@@ -1719,8 +1807,44 @@
         scoreBar.classList.toggle('hidden', !isScore);
         btnHint.classList.toggle('hidden', isScore);
         targetStatWrapEl.classList.toggle('hidden', isScore);
+        deduceBarEl.classList.toggle('hidden', isScore);
         btnUndo.classList.toggle('hidden', isScore);
         btnReset.textContent = isScore ? '↻ 新規ゲーム' : '↻ やり直し';
+      }
+
+      function renderDeduceBar(g) {
+        if (gameMode !== 'puzzle') return;
+        const st = STAGES[currentStageIdx];
+        stageTagEl.textContent = st.tag || `${st.par}手パズル`;
+        const colCounts = { R: 0, B: 0, Y: 0, G: 0 };
+        let ice = 0, ojama = 0, chained = 0;
+        for (let y = 0; y < g.length; y++) {
+          for (let x = 0; x < g[0].length; x++) {
+            const c = g[y][x];
+            if (THAW_MAP[c]) { ice++; colCounts[THAW_MAP[c]]++; }
+            else if (c === 'O') ojama++;
+            else if (CHAINED_SET.has(c)) { chained++; colCounts[COLOR_OF[c]]++; }
+            else if (COLOR_OF[c]) colCounts[COLOR_OF[c]]++;
+          }
+        }
+        const meta = [
+          { k: 'R', sym: '♦', color: '#EF4444' },
+          { k: 'B', sym: '●', color: '#0EA5E9' },
+          { k: 'Y', sym: '★', color: '#F59E0B' },
+          { k: 'G', sym: '▲', color: '#10B981' },
+        ];
+        const parts = [];
+        for (const m of meta) {
+          const n = colCounts[m.k];
+          if (n <= 0) continue;
+          const isFour = n >= 4 && n !== 6;
+          const tip = isFour ? ' title="4個以上まとめて消す必要あり"' : '';
+          parts.push(`<span class="dchip${isFour ? ' is-four' : ''}"${tip}><span style="color:${m.color}">${m.sym}</span>${n}</span>`);
+        }
+        if (ice > 0) parts.push(`<span class="dchip" title="氷ブロック（色数にも含まれます）">❄️${ice}</span>`);
+        if (ojama > 0) parts.push(`<span class="dchip" title="おじゃま石">🪨${ojama}</span>`);
+        if (chained > 0) parts.push(`<span class="dchip" title="鎖ブロック（色数にも含まれます）">⛓️${chained}</span>`);
+        deduceChipsEl.innerHTML = parts.join('');
       }
 
       function setGameMode(nextMode) {
@@ -1809,6 +1933,7 @@
 
         movesLeftTextEl.textContent = `${left} 手`;
         movesPillEl.classList.toggle('is-zero', left === 0 && countTargets(visualGrid) > 0);
+        renderDeduceBar(visualGrid);
 
         btnPrevStage.disabled = currentStageIdx === 0 || mode === 'animating';
         btnNextStage.disabled = currentStageIdx === STAGES.length - 1 || mode === 'animating';
@@ -2221,8 +2346,9 @@
           mode = 'result';
           ritzMood = 'oops';
           sound.playFail();
-          ritzSpeechEl.textContent = `あと ${rem} 個残ってしまったね。1手戻すかやり直してみよう。`;
-          showOverlay({ cleared: false, remaining: rem });
+          const diag = diagnoseFailure(board);
+          ritzSpeechEl.textContent = diag;
+          showOverlay({ cleared: false, remaining: rem, diagnosis: diag });
           updateHud();
         } else {
           mode = 'idle';
@@ -2282,7 +2408,7 @@
         } else {
           overlayEmojiEl.textContent = '👓';
           overlayTitleEl.textContent = '手数オーバー';
-          overlayDescEl.textContent = `ブロックが ${remaining} 個残っています。`;
+          overlayDescEl.textContent = opts.diagnosis || `ブロックが ${remaining} 個残っています。`;
           overlayNextUnlockEl.classList.add('hidden');
           overlayLeftBtn.textContent = history.length > 0 ? '↶ 1手戻す' : '↻ やり直し';
           overlayRightBtn.textContent = '💡 ヒント';
@@ -2823,6 +2949,31 @@
             ctx.setLineDash([5, 4]);
             ctx.stroke();
             ctx.setLineDash([]);
+
+            // Gravity drop-landing preview when sliding horizontally into an empty gap!
+            if (nb.ny === y && board[nb.ny][nb.nx] === '.') {
+              let landY = nb.ny;
+              while (landY + 1 < GRID_H && board[landY + 1][nb.nx] === '.') landY++;
+              if (landY > nb.ny) {
+                const cxLine = tx + tileSize / 2;
+                const ly = boardOffY + landY * tileSize;
+                ctx.save();
+                ctx.strokeStyle = pal.selectRing;
+                ctx.globalAlpha = 0.5;
+                ctx.lineWidth = 2;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(cxLine, ty + tileSize - 4);
+                ctx.lineTo(cxLine, ly + 4);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                drawRoundedRect(ctx, tx + 5, ly + 5, tileSize - 10, tileSize - 10, Math.max(7, tileSize * 0.16));
+                ctx.fillStyle = 'rgba(14, 165, 183, 0.14)';
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
 
             const midX = (sx + tx + tileSize) / 2;
             const midY = (sy + ty + tileSize) / 2;
