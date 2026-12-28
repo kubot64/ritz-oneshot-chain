@@ -87,14 +87,14 @@
     }
     .pop { animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Clean Single-Column Centered Shell */
+    /* Clean Single-Column Centered Shell (Wider 8x7 Board) */
     .shell {
       width: 100%;
-      max-width: 496px;
-      padding: 12px 14px 20px;
+      max-width: 600px;
+      padding: 10px 14px 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     /* Mode Switcher (Puzzle / Score) */
@@ -285,8 +285,9 @@
     }
 
     #gameCanvas {
-      width: 100%;
-      aspect-ratio: 1 / 1;
+      width: min(100%, max(280px, calc((100dvh - 252px) * 8 / 7)));
+      margin: 0 auto;
+      aspect-ratio: 8 / 7;
       border-radius: 18px;
       display: block;
       cursor: pointer;
@@ -634,7 +635,7 @@
     </div>
 
     <!-- Single-line dynamic tip / hint bar -->
-    <div id="microTip" class="micro-tip">ブロックを左右にドラッグ、またはタップで隣（空きマス可）と入れ替え</div>
+    <div id="microTip" class="micro-tip">ブロックを上下左右にドラッグ、またはタップで隣と入れ替え</div>
   </div>
 
   <!-- Modal: Stage Selector -->
@@ -656,7 +657,7 @@
         <button id="btnCloseHelp" type="button" class="press modal-close" aria-label="閉じる">✕</button>
       </div>
       <ol class="help-steps">
-        <li><b>1.</b><span>横に隣り合う2マスを入れ替えます。<b>空きマスとも入れ替え可能</b>なので、横へずらして下へ落とせます。</span></li>
+        <li><b>1.</b><span><b>上下左右に隣り合う2マス</b>を入れ替えます（横は空きマスとも入れ替えできるので、ブロックを落として連鎖を組めます）。</span></li>
         <li><b>2.</b><span>同じ色が<b>タテかヨコに3つ以上</b>そろうと消え、上のブロックが落ちて連鎖が起きます。</span></li>
         <li><b>3.</b><span><b>パズル</b>は規定手数で全消し、<b>スコアアタック</b>は20手から始まり消すと上からランダム補充されます（3連鎖以上で残り手数+1・レベルが上がるとギミックも登場）。</span></li>
       </ol>
@@ -673,10 +674,10 @@
       'use strict';
 
       // =========================================================
-      // 1. AREAS & 20 BFS-VERIFIED DROP-CHAIN STAGES
+      // 1. AREAS & 20 BFS-VERIFIED 8x7 4-DIRECTION STAGES
       // =========================================================
       const AREAS = [
-        { id: 1, icon: '🔷', name: '入れ替え＆落下連鎖' },
+        { id: 1, icon: '🔷', name: '4方向入れ替え＆落下' },
         { id: 2, icon: '❄️', name: '氷ブロック' },
         { id: 3, icon: '🧱', name: '固定の足場' },
         { id: 4, icon: '🪨', name: 'おじゃま石' },
@@ -684,26 +685,26 @@
       ];
 
       const STAGES = [
-        // AREA 1: 基本の入れ替え＆落下連鎖 (1-4)
+        // AREA 1: 基本の4方向入れ替え＆落下連鎖 (1-4)
         {
           id: 1, area: 1, par: 1, title: 'はじめての2連鎖',
-          speech: '上の赤を左の空きマスへ落とすと、赤→青の2連鎖になるよ。',
-          map: ['......','......','......','..R...','..BB..','..RRB.'],
+          speech: '上の青を右の空きマスへ落とすと、青→赤の2連鎖になるよ。',
+          map: ['........','........','........','........','.....B..','....RR..','...RBB..'],
         },
         {
-          id: 2, area: 1, par: 1, title: '3色つみき落とし',
-          speech: 'いちばん下の段を入れ替えるだけで、3色が順番に消えるよ。',
-          map: ['......','......','......','..RR..','.RYY..','.BBYB.'],
+          id: 2, area: 1, par: 1, title: 'タテ入れ替えで連鎖',
+          speech: '上下のブロックも入れ替えられるよ。赤と青をタテに替えてみよう。',
+          map: ['........','........','..Y.....','..R.....','..B.....','..RYY...','..RBB...'],
         },
         {
           id: 3, area: 1, par: 1, title: '一撃3連鎖',
-          speech: 'どのブロックを横へ逃がすと、3色がきれいに噛み合うかな。',
-          map: ['......','......','......','...YY.','..YRB.','.RRBB.'],
+          speech: 'どのブロックを横へずらすと、3色が順番につながるかな。',
+          map: ['........','........','..Y.....','..R.....','..R.....','..B.B...','..RYYB..'],
         },
         {
           id: 4, area: 1, par: 2, title: '2手で組む大連鎖',
-          speech: 'ここからは2手パズル。1手目で形を整えて、2手目で一気に落とそう。',
-          map: ['......','.R....','.BR...','.GGR..','.YYG..','.YBB..'],
+          speech: 'ここからは2手パズル。ヨコとタテを組み合わせて3連鎖を狙おう。',
+          map: ['........','...B....','...Y....','...G....','..GR....','..RYR...','..GYBB..'],
         },
 
         // AREA 2: 氷ブロック (5-8)
@@ -711,22 +712,22 @@
           id: 5, area: 2, par: 1, title: '氷をとかして連鎖',
           newGimmick: '氷ブロック（隣で消すと解凍！）',
           speech: '氷は動かせないけど、隣で3つそろえると溶けて連鎖に加わるよ。',
-          map: ['......','......','......','.rB...','.BR...','.RB...'],
+          map: ['........','........','....r...','....B...','....R...','....B...','...RB...'],
         },
         {
           id: 6, area: 2, par: 1, title: '氷の階段',
-          speech: 'まずは黄色をそろえて氷を溶かすルートを探してみよう。',
-          map: ['......','......','......','...BY.','..BRB.','.RrYY.'],
+          speech: '左の青を横へ逃がすと、3連鎖で氷まできれいに溶けるよ。',
+          map: ['........','........','........','........','..YR....','..BYr...','..BBYR..'],
         },
         {
           id: 7, area: 2, par: 2, title: 'ダブル解凍チェイン',
           speech: '氷が2つあるね。どの順番で解凍すると残らず消せるかな。',
-          map: ['......','..b...','..Y...','..R...','.RYB..','.rYB..'],
+          map: ['........','........','........','....r...','...YR...','...YY...','..RBBb..'],
         },
         {
           id: 8, area: 2, par: 2, title: '氷の塔をくずせ',
-          speech: 'Area 2 の仕上げ。高い塔を崩しながら氷を順番に溶かそう。',
-          map: ['......','..G.r.','..R.Y.','..B.Y.','..B.G.','.GRbY.'],
+          speech: 'Area 2 の仕上げ。タテとヨコの入れ替えで2つの氷を溶かそう。',
+          map: ['........','........','..Y.....','..G.B...','..G.B...','..RYY...','..GrbR..'],
         },
 
         // AREA 3: 固定の足場 (9-12)
@@ -734,22 +735,22 @@
           id: 9, area: 3, par: 1, title: '空中の足場から落とす',
           newGimmick: '石の足場（落ちない・消さなくてOK）',
           speech: '石の足場は落ちないよ。上に乗った赤を横へずらして落とそう。',
-          map: ['......','......','..R...','..#...','..BB..','..RRB.'],
+          map: ['........','........','........','...R....','...#....','...BB...','...RRB..'],
         },
         {
           id: 10, area: 3, par: 2, title: '石のすき間をぬけて',
           speech: '2つの足場から左右どちらへ落とすかがポイントだよ。',
-          map: ['......','......','.R..Y.','.#.R#.','...BR.','.BBYY.'],
+          map: ['........','........','........','..R..Y..','..#..#..','...BYY..','..RRBB..'],
         },
         {
           id: 11, area: 3, par: 2, title: '二段の足場パズル',
-          speech: '上の足場から落とした先で、下の段とつながる形を作ろう。',
-          map: ['......','..Y...','.R#...','.Y....','.RB#..','.RYBB.'],
+          speech: '2段の足場から順番に落として、下の段と3連鎖をつなごう。',
+          map: ['........','...Y....','...#....','..R.B...','..R.#...','..B.B...','..RYY...'],
         },
         {
           id: 12, area: 3, par: 2, title: '石と氷の迷宮',
           speech: 'Area 3 の仕上げ。足場の上のブロックと下の氷をうまく繋げよう。',
-          map: ['......','......','..R...','.R#...','.rYY..','.BYBB.'],
+          map: ['........','........','........','...R....','..R#Y...','..rBB...','..BYY...'],
         },
 
         // AREA 4: おじゃま石 (13-16)
@@ -757,58 +758,58 @@
           id: 13, area: 4, par: 1, title: 'おじゃま石をくだこう',
           newGimmick: 'おじゃま石（動かせる・隣で消すと砕ける）',
           speech: 'ひび割れた石は色がないよ。隣で3つそろえると一緒に砕けるよ。',
-          map: ['......','......','..R...','..B...','..BO..','.BRR..'],
+          map: ['........','........','........','........','........','..ORR...','..BBRB..'],
         },
         {
           id: 14, area: 4, par: 1, title: '石をどかして3連鎖',
-          speech: 'おじゃま石は横に動かせるよ。どかした先でもちゃんと隣で砕けるかな。',
-          map: ['......','....B.','....Y.','..R.Y.','..BRR.','..OBY.'],
+          speech: 'おじゃま石も上下左右に動かせるよ。タテに入れ替えてみよう。',
+          map: ['........','........','........','....Y...','...YR...','...RBY..','..RBOB..'],
         },
         {
           id: 15, area: 4, par: 2, title: 'おじゃま石を運んで',
           speech: '2つのおじゃま石をうまく巻き込めるように、2手で形を組もう。',
-          map: ['......','.Y....','.B....','.OYR..','.YBB..','.RRO..'],
+          map: ['........','........','........','..RB....','..YO....','..OBY...','..YRRB..'],
         },
         {
           id: 16, area: 4, par: 2, title: 'おじゃま石と氷の部屋',
           speech: 'Area 4 の仕上げ。おじゃま石を砕きながら上の氷も溶かそう。',
-          map: ['....r.','....G.','....B.','..YRG.','.YROG.','.BBOY.'],
+          map: ['...Y....','...G....','...R....','...r....','...BGO..','...BGB..','..YRYO..'],
         },
 
         // AREA 5: 鎖ブロック＆総仕上げ (17-20)
         {
           id: 17, area: 5, par: 1, title: '動かせない鎖ブロック',
-          newGimmick: '鎖ブロック（横移動不可・落下＆同じ色で消去OK）',
-          speech: '鎖つきブロックは横に動かせないけど、同じ色と3つそろうと消えるよ。',
-          map: ['......','......','......','..B...','.YRBB.','.YYR1.'],
+          newGimmick: '鎖ブロック（移動不可・落下＆同じ色で消去OK）',
+          speech: '鎖つきブロックは直接動かせないけど、同じ色と3つそろうと消えるよ。',
+          map: ['........','........','..Y.....','..B.....','..Y.....','..BR....','..BY1R..'],
         },
         {
           id: 18, area: 5, par: 2, title: '鎖を落として合流',
-          speech: '鎖ブロック自体は動かせないから、下を消して落とすのがコツだよ。',
-          map: ['......','......','......','.Y....','.2YR1.','.BBYR.'],
+          speech: '鎖ブロック自体は動かせないから、周りのブロックで落として合わせよう。',
+          map: ['........','........','........','...R....','...1....','..RYB...','..B2YY..'],
         },
         {
           id: 19, area: 5, par: 2, title: '鎖と氷と足場',
           speech: '足場・氷・鎖の3つが集合。手順を1つずつ読み切ろう。',
-          map: ['......','....Y.','..R.Y.','..#.B.','....Y.','.1RBb.'],
+          map: ['........','........','........','...R.b..','...#.Y..','...R.Y..','..1BYB..'],
         },
         {
           id: 20, area: 5, par: 2, title: 'リッツの詰め大連鎖',
           speech: '最終ステージ。足場・氷・おじゃま石・鎖をすべて2手で解き切ろう。',
-          map: ['......','...B..','...#..','..OY..','..YB1.','.YbRR.'],
+          map: ['........','........','....Y...','....#...','..RYY...','..bBO...','..R1B...'],
         },
       ];
 
       const GIMMICK_GUIDE = [
-        { stage: 1, icon: '🔷', name: 'カラーブロック（4色）', desc: '左右に入れ替え可能。空きマスへずらして落とし、タテ・ヨコ3つ以上で消去。' },
+        { stage: 1, icon: '🔷', name: 'カラーブロック（4色）', desc: '上下左右に入れ替え可能（横は空きマスとも可）。タテ・ヨコ3つ以上で消去。' },
         { stage: 5, icon: '❄️', name: '氷ブロック', desc: '動かせず、凍ったままでは揃わない。隣で3つそろえると解凍して通常ブロックになる。' },
         { stage: 9, icon: '🧱', name: '石の足場', desc: '動かすことも落とすこともできない固定ブロック。クリア対象ではないので残してOK。' },
-        { stage: 13, icon: '🪨', name: 'おじゃま石', desc: '左右に入れ替え・落下ができる無色ブロック。隣で3つそろえると一緒にくだけて消える。' },
-        { stage: 17, icon: '⛓️', name: '鎖ブロック', desc: '横に動かせないが重力で落下する。見た目と同じ色の通常ブロックと3つ以上そろうと消える。' },
+        { stage: 13, icon: '🪨', name: 'おじゃま石', desc: '上下左右に入れ替え・落下ができる無色ブロック。隣で3つそろえると一緒にくだけて消える。' },
+        { stage: 17, icon: '⛓️', name: '鎖ブロック', desc: '直接動かせないが重力で落下する。見た目と同じ色の通常ブロックと3つ以上そろうと消える。' },
       ];
 
       // =========================================================
-      // 2. CORE DROP-CHAIN SIMULATION & REAL-TIME BFS SOLVER
+      // 2. CORE DROP-CHAIN SIMULATION & REAL-TIME BFS SOLVER (4-DIR)
       // =========================================================
       const COLOR_OF = { R: 'R', '1': 'R', B: 'B', '2': 'B', Y: 'Y', '3': 'Y', G: 'G', '4': 'G' };
       const THAW_MAP = { r: 'R', b: 'B', y: 'Y', g: 'G' };
@@ -816,6 +817,9 @@
 
       function isMovable(ch) {
         return ch === '.' || ch === 'R' || ch === 'B' || ch === 'Y' || ch === 'G' || ch === 'O';
+      }
+      function isMovableBlock(ch) {
+        return ch === 'R' || ch === 'B' || ch === 'Y' || ch === 'G' || ch === 'O';
       }
       function isTarget(ch) {
         return ch !== '.' && ch !== '#';
@@ -828,6 +832,17 @@
           for (let x = 0; x < g[0].length; x++)
             if (isTarget(g[y][x])) n++;
         return n;
+      }
+
+      function canSwapCells(g, x1, y1, x2, y2) {
+        const h = g.length, w = g[0].length;
+        if (x1 < 0 || x1 >= w || y1 < 0 || y1 >= h) return false;
+        if (x2 < 0 || x2 >= w || y2 < 0 || y2 >= h) return false;
+        if (Math.abs(x1 - x2) + Math.abs(y1 - y2) !== 1) return false;
+        const a = g[y1][x1], b = g[y2][x2];
+        if (a === b) return false;
+        if (y1 === y2) return isMovable(a) && isMovable(b);
+        return isMovableBlock(a) && isMovableBlock(b);
       }
 
       function applyGravityWithMoves(g) {
@@ -881,15 +896,13 @@
         return any ? matched : null;
       }
 
-      // Fast deterministic simulation (used by real-time BFS hint solver)
-      function simulateSwapFast(origGrid, x, y) {
+      // Fast deterministic 4-dir simulation (used by real-time BFS hint solver)
+      function simulateSwapFast(origGrid, x1, y1, x2, y2) {
+        if (!canSwapCells(origGrid, x1, y1, x2, y2)) return null;
         const h = origGrid.length, w = origGrid[0].length;
-        if (x < 0 || x + 1 >= w || y < 0 || y >= h) return null;
-        const a = origGrid[y][x], b = origGrid[y][x + 1];
-        if (a === b || !isMovable(a) || !isMovable(b)) return null;
-
         const g = cloneGrid(origGrid);
-        g[y][x] = b; g[y][x + 1] = a;
+        const tmp = g[y1][x1]; g[y1][x1] = g[y2][x2]; g[y2][x2] = tmp;
+
         let chains = 0, safety = 0;
         while (safety < 30) {
           safety++;
@@ -923,18 +936,16 @@
         return { grid: g, chains };
       }
 
-      // Rich timeline simulation for smooth animation
-      function simulateSwapTimeline(origGrid, x, y) {
+      // Rich timeline simulation for smooth 4-dir animation
+      function simulateSwapTimeline(origGrid, x1, y1, x2, y2) {
+        if (!canSwapCells(origGrid, x1, y1, x2, y2)) return null;
         const h = origGrid.length, w = origGrid[0].length;
-        if (x < 0 || x + 1 >= w || y < 0 || y >= h) return null;
-        const a = origGrid[y][x], b = origGrid[y][x + 1];
-        if (a === b || !isMovable(a) || !isMovable(b)) return null;
-
+        const a = origGrid[y1][x1], b = origGrid[y2][x2];
         const g = cloneGrid(origGrid);
         const timeline = [];
         const beforeSwap = cloneGrid(g);
-        g[y][x] = b; g[y][x + 1] = a;
-        timeline.push({ kind: 'swap', x, y, a, b, beforeGrid: beforeSwap, afterGrid: cloneGrid(g) });
+        g[y1][x1] = b; g[y2][x2] = a;
+        timeline.push({ kind: 'swap', x1, y1, x2, y2, a, b, beforeGrid: beforeSwap, afterGrid: cloneGrid(g) });
 
         let chains = 0, safety = 0;
         while (safety < 30) {
@@ -997,7 +1008,7 @@
         return { finalGrid: g, chains, timeline };
       }
 
-      // Real-time BFS solver for Hint button from ANY current board state
+      // Real-time BFS solver for 4-dir Hint button from ANY current board state
       function findWinningHint(startGrid, maxDepth) {
         if (maxDepth <= 0 || countTargets(startGrid) === 0) return null;
         const h = startGrid.length, w = startGrid[0].length;
@@ -1006,17 +1017,20 @@
         while (queue.length > 0) {
           const cur = queue.shift();
           if (cur.depth >= maxDepth) continue;
-          if (visited.size > 3500) break;
+          if (visited.size > 5000) break;
           for (let y = 0; y < h; y++) {
-            for (let x = 0; x < w - 1; x++) {
-              const res = simulateSwapFast(cur.grid, x, y);
-              if (!res) continue;
-              const fm = cur.firstMove || [x, y];
-              if (countTargets(res.grid) === 0) return fm;
-              const k = gridKey(res.grid);
-              if (visited.has(k)) continue;
-              visited.add(k);
-              queue.push({ grid: res.grid, firstMove: fm, depth: cur.depth + 1 });
+            for (let x = 0; x < w; x++) {
+              for (const [nx, ny] of [[x + 1, y], [x, y + 1]]) {
+                if (nx >= w || ny >= h) continue;
+                const res = simulateSwapFast(cur.grid, x, y, nx, ny);
+                if (!res) continue;
+                const fm = cur.firstMove || [x, y, nx, ny];
+                if (countTargets(res.grid) === 0) return fm;
+                const k = gridKey(res.grid);
+                if (visited.has(k)) continue;
+                visited.add(k);
+                queue.push({ grid: res.grid, firstMove: fm, depth: cur.depth + 1 });
+              }
             }
           }
         }
@@ -1024,7 +1038,7 @@
       }
 
       // =========================================================
-      // 2B. SCORE ATTACK MODE ENGINE (RANDOM REFILL & SCORING)
+      // 2B. SCORE ATTACK MODE ENGINE (8x7, 4-DIR, RANDOM REFILL)
       // =========================================================
       const SCORE_START_MOVES = 20;
       const SCORE_MAX_MOVES = 30;
@@ -1062,9 +1076,9 @@
       function hasAnyValidSwap(g) {
         const h = g.length, w = g[0].length;
         for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w - 1; x++) {
-            const a = g[y][x], b = g[y][x + 1];
-            if (a !== b && isMovable(a) && isMovable(b)) return true;
+          for (let x = 0; x < w; x++) {
+            if (x + 1 < w && canSwapCells(g, x, y, x + 1, y)) return true;
+            if (y + 1 < h && canSwapCells(g, x, y, x, y + 1)) return true;
           }
         }
         return false;
@@ -1073,12 +1087,13 @@
       function hasAnyMatchSwap(g) {
         const h = g.length, w = g[0].length;
         for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w - 1; x++) {
-            const a = g[y][x], b = g[y][x + 1];
-            if (a === b || !isMovable(a) || !isMovable(b)) continue;
-            const copy = cloneGrid(g);
-            copy[y][x] = b; copy[y][x + 1] = a;
-            if (findMatches(copy)) return true;
+          for (let x = 0; x < w; x++) {
+            for (const [nx, ny] of [[x + 1, y], [x, y + 1]]) {
+              if (nx >= w || ny >= h || !canSwapCells(g, x, y, nx, ny)) continue;
+              const copy = cloneGrid(g);
+              const tmp = copy[y][x]; copy[y][x] = copy[ny][nx]; copy[ny][nx] = tmp;
+              if (findMatches(copy)) return true;
+            }
           }
         }
         return false;
@@ -1098,7 +1113,6 @@
           }
           if (hasAnyMatchSwap(g)) return g;
         }
-        // Guaranteed fallback
         const g = Array.from({ length: GRID_H }, () => Array(GRID_W).fill('R'));
         for (let y = 0; y < GRID_H; y++)
           for (let x = 0; x < GRID_W; x++)
@@ -1119,13 +1133,13 @@
           for (let y = emptyCount - 1; y >= 0; y--) {
             let ch = COLORS_4[Math.floor(Math.random() * 4)];
             const roll = Math.random();
-            if (level >= 4 && roll < 0.05 && counts.chained < 2) {
+            if (level >= 4 && roll < 0.05 && counts.chained < 3) {
               ch = CHAINED_4[Math.floor(Math.random() * 4)];
               counts.chained++;
-            } else if (level >= 3 && roll < 0.11 && counts.ojama < 3) {
+            } else if (level >= 3 && roll < 0.11 && counts.ojama < 4) {
               ch = 'O';
               counts.ojama++;
-            } else if (level >= 2 && roll < 0.17 && counts.ice < 3) {
+            } else if (level >= 2 && roll < 0.17 && counts.ice < 4) {
               ch = ICE_4[Math.floor(Math.random() * 4)];
               counts.ice++;
             }
@@ -1136,17 +1150,15 @@
         return drops;
       }
 
-      function simulateScoreSwapTimeline(origGrid, x, y, startScore) {
+      function simulateScoreSwapTimeline(origGrid, x1, y1, x2, y2, startScore) {
+        if (!canSwapCells(origGrid, x1, y1, x2, y2)) return null;
         const h = origGrid.length, w = origGrid[0].length;
-        if (x < 0 || x + 1 >= w || y < 0 || y >= h) return null;
-        const a = origGrid[y][x], b = origGrid[y][x + 1];
-        if (a === b || !isMovable(a) || !isMovable(b)) return null;
-
+        const a = origGrid[y1][x1], b = origGrid[y2][x2];
         const g = cloneGrid(origGrid);
         const timeline = [];
         const beforeSwap = cloneGrid(g);
-        g[y][x] = b; g[y][x + 1] = a;
-        timeline.push({ kind: 'swap', x, y, a, b, beforeGrid: beforeSwap, afterGrid: cloneGrid(g) });
+        g[y1][x1] = b; g[y2][x2] = a;
+        timeline.push({ kind: 'swap', x1, y1, x2, y2, a, b, beforeGrid: beforeSwap, afterGrid: cloneGrid(g) });
 
         let chains = 0;
         let runningScore = startScore;
@@ -1512,7 +1524,7 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData)); } catch (_) {}
       }
 
-      const GRID_W = 6, GRID_H = 6;
+      const GRID_W = 8, GRID_H = 7;
       let gameMode = 'puzzle'; // 'puzzle' | 'score'
       let currentStageIdx = 0;
       let board = [];
@@ -1676,8 +1688,8 @@
 
       function defaultTipText() {
         return gameMode === 'score'
-          ? '消すと上からランダム補充・3連鎖以上で残り手数 +1'
-          : 'ブロックを左右にドラッグ、またはタップで隣（空きマス可）と入れ替え';
+          ? '上下左右に入れ替え・消すと上からランダム補充・3連鎖以上で残り手数 +1'
+          : 'ブロックを上下左右にドラッグ、またはタップで隣と入れ替え';
       }
 
       function resetJuice() {
@@ -1862,14 +1874,11 @@
       // =========================================================
       // 7. PLAYER ACTIONS (SWAP, UNDO, RESET, HINT)
       // =========================================================
-      function canSwapPair(x, y) {
-        if (x < 0 || x + 1 >= GRID_W || y < 0 || y >= GRID_H) return false;
-        const a = board[y][x], b = board[y][x + 1];
-        if (a === b) return false;
-        return isMovable(a) && isMovable(b);
+      function canSwapPair(x1, y1, x2, y2) {
+        return canSwapCells(board, x1, y1, x2, y2);
       }
 
-      function executeSwap(x, y) {
+      function executeSwap(x1, y1, x2, y2) {
         if (mode !== 'idle') return;
         if (gameMode === 'puzzle') {
           const st = STAGES[currentStageIdx];
@@ -1877,17 +1886,17 @@
         } else {
           if (scoreMovesLeft <= 0) return;
         }
-        if (!canSwapPair(x, y)) {
+        if (!canSwapPair(x1, y1, x2, y2)) {
           sound.playLocked();
-          const a = board[y][x], b = board[y][x + 1];
-          const badX = !isMovable(a) ? x : x + 1;
-          lockedBounce = { x: badX, y, life: 0.24 };
+          const a = board[y1][x1];
+          const bad = !isMovable(a) || (x1 === x2 && a === '.') ? { x: x1, y: y1 } : { x: x2, y: y2 };
+          lockedBounce = { x: bad.x, y: bad.y, life: 0.24 };
           return;
         }
 
         const res = gameMode === 'score'
-          ? simulateScoreSwapTimeline(board, x, y, score)
-          : simulateSwapTimeline(board, x, y);
+          ? simulateScoreSwapTimeline(board, x1, y1, x2, y2, score)
+          : simulateSwapTimeline(board, x1, y1, x2, y2);
         if (!res) return;
 
         if (gameMode === 'puzzle') {
@@ -1944,11 +1953,12 @@
         const left = st.par - movesUsed;
         const move = findWinningHint(board, left);
         if (move) {
-          hintPair = { x: move[0], y: move[1] };
+          hintPair = { x1: move[0], y1: move[1], x2: move[2], y2: move[3] };
           selectedCell = null;
           sound.playSelect();
-          ritzSpeechEl.textContent = '光っている2マスを入れ替えてみて。';
-          setTip('💡 点滅している2マスを左右に入れ替えるとクリアにつながります', true);
+          const isVert = move[0] === move[2];
+          ritzSpeechEl.textContent = isVert ? '光っている2マスを上下に入れ替えてみて。' : '光っている2マスを左右に入れ替えてみて。';
+          setTip(isVert ? '💡 点滅している2マスを上下に入れ替えるとクリアにつながります' : '💡 点滅している2マスを左右に入れ替えるとクリアにつながります', true);
         } else {
           hintPair = null;
           sound.playLocked();
@@ -2282,21 +2292,23 @@
       // =========================================================
       // 9. CANVAS RENDERING
       // =========================================================
-      let tileSize = 64, boardOffX = 0, boardOffY = 0;
+      let tileSize = 64, boardOffX = 0, boardOffY = 0, canvasCssW = 560, canvasCssH = 490;
 
       function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
-        const cssW = Math.max(260, Math.round(rect.width || 440));
+        const cssW = Math.max(280, Math.round(rect.width || 560));
+        const cssH = Math.max(245, Math.round(rect.height || cssW * (GRID_H / GRID_W)));
+        canvasCssW = cssW;
+        canvasCssH = cssH;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(cssW * dpr);
-        canvas.height = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const pad = 12;
-        const avail = cssW - pad * 2;
-        tileSize = Math.floor(avail / GRID_W);
+        const pad = 10;
+        tileSize = Math.floor(Math.min((cssW - pad * 2) / GRID_W, (cssH - pad * 2) / GRID_H));
         boardOffX = Math.floor((cssW - tileSize * GRID_W) / 2);
-        boardOffY = Math.floor((cssW - tileSize * GRID_H) / 2);
+        boardOffY = Math.floor((cssH - tileSize * GRID_H) / 2);
 
         const pdpr = Math.min(window.devicePixelRatio || 1, 2);
         portraitCanvas.width = 42 * pdpr;
@@ -2601,7 +2613,8 @@
 
       function renderAll(dt) {
         timeSec += dt;
-        const cssW = canvas.clientWidth || 440;
+        const cssW = canvasCssW || canvas.clientWidth || 560;
+        const cssH = canvasCssH || canvas.clientHeight || Math.round(cssW * (GRID_H / GRID_W));
         const pal = getPalette();
 
         // Update celebration timer
@@ -2661,18 +2674,18 @@
         }
 
         // Draw Board
-        ctx.clearRect(0, 0, cssW, cssW);
+        ctx.clearRect(0, 0, cssW, cssH);
         ctx.save();
         if (shakeTime > 0) {
           const decay = Math.min(1, shakeTime * 5);
           ctx.translate((Math.random() - 0.5) * shakeMag * 2 * decay, (Math.random() - 0.5) * shakeMag * 2 * decay);
         }
 
-        drawRoundedRect(ctx, 0, 0, cssW, cssW, 18);
+        drawRoundedRect(ctx, 0, 0, cssW, cssH, 18);
         ctx.fillStyle = pal.boardBg; ctx.fill();
         ctx.strokeStyle = pal.boardStroke; ctx.lineWidth = 1.5; ctx.stroke();
 
-        // 6x6 Checkerboard Cells
+        // 8x7 Checkerboard Cells
         for (let y = 0; y < GRID_H; y++) {
           for (let x = 0; x < GRID_W; x++) {
             const cx = boardOffX + x * tileSize, cy = boardOffY + y * tileSize;
@@ -2704,8 +2717,8 @@
         const matchSet = new Set();
         const ojamaBreakSet = new Set();
         if (ph && ph.kind === 'swap') {
-          skipCells.add(`${ph.x},${ph.y}`);
-          skipCells.add(`${ph.x + 1},${ph.y}`);
+          skipCells.add(`${ph.x1},${ph.y1}`);
+          skipCells.add(`${ph.x2},${ph.y2}`);
         } else if (ph && ph.kind === 'fall') {
           for (const d of ph.drops) skipCells.add(`${d.x},${d.fromY}`);
         } else if (ph && ph.kind === 'match') {
@@ -2727,9 +2740,14 @@
             let py = boardOffY + y * tileSize;
             let sx = 1, sy = 1;
 
-            // Subtle drag offset feedback
+            // Subtle 4-dir drag offset feedback
             if (dragState && !dragState.fired && dragState.x === x && dragState.y === y) {
-              px += Math.max(-tileSize * 0.35, Math.min(tileSize * 0.35, dragState.offsetX));
+              const lim = tileSize * 0.35;
+              if (Math.abs(dragState.offsetX) >= Math.abs(dragState.offsetY)) {
+                px += Math.max(-lim, Math.min(lim, dragState.offsetX));
+              } else {
+                py += Math.max(-lim, Math.min(lim, dragState.offsetY));
+              }
             }
             // Locked shake feedback
             if (lockedBounce && lockedBounce.x === x && lockedBounce.y === y) {
@@ -2754,14 +2772,13 @@
           }
         }
 
-        // Draw animated swapping pair
+        // Draw animated swapping pair (4-direction!)
         if (ph && ph.kind === 'swap') {
           const ease = 1 - Math.pow(1 - prog, 3);
-          const x0 = boardOffX + ph.x * tileSize;
-          const x1 = boardOffX + (ph.x + 1) * tileSize;
-          const py = boardOffY + ph.y * tileSize;
-          if (ph.a !== '.') drawBlockAt(ctx, ph.a, x0 + (x1 - x0) * ease, py, tileSize, pal, timeSec);
-          if (ph.b !== '.') drawBlockAt(ctx, ph.b, x1 + (x0 - x1) * ease, py, tileSize, pal, timeSec);
+          const x0 = boardOffX + ph.x1 * tileSize, y0 = boardOffY + ph.y1 * tileSize;
+          const x1 = boardOffX + ph.x2 * tileSize, y1 = boardOffY + ph.y2 * tileSize;
+          if (ph.a !== '.') drawBlockAt(ctx, ph.a, x0 + (x1 - x0) * ease, y0 + (y1 - y0) * ease, tileSize, pal, timeSec);
+          if (ph.b !== '.') drawBlockAt(ctx, ph.b, x1 + (x0 - x1) * ease, y1 + (y0 - y1) * ease, tileSize, pal, timeSec);
         }
 
         // Draw animated falling blocks (clipped cleanly to board top edge for random refills)
@@ -2778,7 +2795,7 @@
           ctx.restore();
         }
 
-        // Selection ring + valid left/right swap targets
+        // Selection ring + valid 4-direction swap targets (◀ ▶ ▲ ▼)
         if (mode === 'idle' && selectedCell) {
           const { x, y } = selectedCell;
           const sx = boardOffX + x * tileSize, sy = boardOffY + y * tileSize;
@@ -2788,14 +2805,17 @@
           ctx.lineWidth = 3;
           ctx.stroke();
 
-          // Highlight valid horizontal neighbors (including empty cells!)
-          for (const dir of [-1, 1]) {
-            const nx = x + dir;
-            const swapX = dir === -1 ? nx : x;
-            if (!canSwapPair(swapX, y)) continue;
-            const tx = boardOffX + nx * tileSize;
-            const pulse = 0.55 + 0.35 * Math.sin(timeSec * 6.5);
-            drawRoundedRect(ctx, tx + 3, sy + 3, tileSize - 6, tileSize - 6, Math.max(8, tileSize * 0.18));
+          const neighbors = [
+            { nx: x - 1, ny: y, arrow: '◀' },
+            { nx: x + 1, ny: y, arrow: '▶' },
+            { nx: x, ny: y - 1, arrow: '▲' },
+            { nx: x, ny: y + 1, arrow: '▼' },
+          ];
+          const pulse = 0.55 + 0.35 * Math.sin(timeSec * 6.5);
+          for (const nb of neighbors) {
+            if (!canSwapPair(x, y, nb.nx, nb.ny)) continue;
+            const tx = boardOffX + nb.nx * tileSize, ty = boardOffY + nb.ny * tileSize;
+            drawRoundedRect(ctx, tx + 3, ty + 3, tileSize - 6, tileSize - 6, Math.max(8, tileSize * 0.18));
             ctx.fillStyle = `rgba(14, 165, 183, ${0.12 + pulse * 0.12})`;
             ctx.fill();
             ctx.strokeStyle = pal.selectRing;
@@ -2804,15 +2824,14 @@
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // Direction arrow badge between the two cells
-            const midX = boardOffX + (swapX + 1) * tileSize;
-            const midY = sy + tileSize / 2;
+            const midX = (sx + tx + tileSize) / 2;
+            const midY = (sy + ty + tileSize) / 2;
             ctx.fillStyle = pal.selectRing;
-            ctx.beginPath(); ctx.arc(midX, midY, 10, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(midX, midY, 9.5, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = '800 11px sans-serif';
+            ctx.font = '800 10px sans-serif';
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText(dir === -1 ? '◀' : '▶', midX, midY + 0.5);
+            ctx.fillText(nb.arrow, midX, midY + 0.5);
           }
           ctx.restore();
         }
@@ -2831,26 +2850,30 @@
           }
         }
 
-        // Real-time BFS Hint Pair Highlight
+        // Real-time BFS Hint Pair Highlight (Horizontal or Vertical!)
         if (mode === 'idle' && hintPair) {
           const pulse = 0.65 + 0.35 * Math.sin(timeSec * 7.5);
-          const hx = boardOffX + hintPair.x * tileSize + 2;
-          const hy = boardOffY + hintPair.y * tileSize + 2;
+          const minX = Math.min(hintPair.x1, hintPair.x2);
+          const minY = Math.min(hintPair.y1, hintPair.y2);
+          const isVert = hintPair.x1 === hintPair.x2;
+          const hx = boardOffX + minX * tileSize + 2;
+          const hy = boardOffY + minY * tileSize + 2;
+          const hw = (isVert ? tileSize : tileSize * 2) - 4;
+          const hh = (isVert ? tileSize * 2 : tileSize) - 4;
           ctx.save();
-          drawRoundedRect(ctx, hx, hy, tileSize * 2 - 4, tileSize - 4, Math.max(10, tileSize * 0.2));
+          drawRoundedRect(ctx, hx, hy, hw, hh, Math.max(10, tileSize * 0.2));
           ctx.fillStyle = `rgba(245, 158, 11, ${0.14 * pulse})`; ctx.fill();
           ctx.strokeStyle = pal.hintStroke; ctx.lineWidth = 3; ctx.setLineDash([7, 4]); ctx.stroke();
           ctx.setLineDash([]);
 
-          // Center swap icon
-          const midX = boardOffX + (hintPair.x + 1) * tileSize;
-          const midY = boardOffY + (hintPair.y + 0.5) * tileSize;
+          const midX = hx + hw / 2;
+          const midY = hy + hh / 2;
           ctx.fillStyle = pal.hintStroke;
           ctx.beginPath(); ctx.arc(midX, midY, 12, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#FFFFFF';
           ctx.font = '800 13px sans-serif';
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('⇄', midX, midY + 0.5);
+          ctx.fillText(isVert ? '⇅' : '⇄', midX, midY + 0.5);
           ctx.restore();
         }
 
@@ -2906,7 +2929,7 @@
         // Screen flash
         if (screenFlashAlpha > 0.005) {
           ctx.save(); ctx.globalAlpha = screenFlashAlpha;
-          drawRoundedRect(ctx, 0, 0, cssW, cssW, 18); ctx.fillStyle = screenFlashColor; ctx.fill(); ctx.restore();
+          drawRoundedRect(ctx, 0, 0, cssW, cssH, 18); ctx.fillStyle = screenFlashColor; ctx.fill(); ctx.restore();
         }
 
         ctx.restore();
@@ -2937,7 +2960,7 @@
         dragState = {
           x: cell.x, y: cell.y,
           startX: e.clientX, startY: e.clientY,
-          offsetX: 0, fired: false,
+          offsetX: 0, offsetY: 0, fired: false,
         };
       });
 
@@ -2951,14 +2974,16 @@
         const ch = board[dragState.y][dragState.x];
         if (ch !== '.' && isMovable(ch)) {
           dragState.offsetX = dx;
+          dragState.offsetY = dy;
         }
         const thresh = Math.max(16, tileSize * 0.28);
-        if (Math.abs(dx) >= thresh && Math.abs(dx) > Math.abs(dy) * 0.85) {
+        if (Math.hypot(dx, dy) >= thresh) {
           dragState.fired = true;
-          const dir = dx > 0 ? 1 : -1;
-          const swapX = dir === 1 ? dragState.x : dragState.x - 1;
-          if (swapX >= 0 && swapX + 1 < GRID_W) {
-            executeSwap(swapX, dragState.y);
+          let nx = dragState.x, ny = dragState.y;
+          if (Math.abs(dx) >= Math.abs(dy)) nx += dx > 0 ? 1 : -1;
+          else ny += dy > 0 ? 1 : -1;
+          if (nx >= 0 && nx < GRID_W && ny >= 0 && ny < GRID_H) {
+            executeSwap(dragState.x, dragState.y, nx, ny);
           }
           dragState = null;
         }
@@ -2971,14 +2996,14 @@
         dragState = null;
         if (wasFired || mode !== 'idle') return;
 
-        // Tap / Click interaction
+        // Tap / Click 4-direction interaction
         if (selectedCell) {
           if (selectedCell.x === x && selectedCell.y === y) {
             selectedCell = null;
             return;
           }
-          if (selectedCell.y === y && Math.abs(selectedCell.x - x) === 1) {
-            executeSwap(Math.min(selectedCell.x, x), y);
+          if (Math.abs(selectedCell.x - x) + Math.abs(selectedCell.y - y) === 1) {
+            executeSwap(selectedCell.x, selectedCell.y, x, y);
             return;
           }
         }
@@ -3082,12 +3107,12 @@
           if (gameMode === 'score') startScoreGame();
           else loadStage(currentStageIdx);
         } else if (k === 'h') { e.preventDefault(); showHint(); }
-        else if (selectedCell && mode === 'idle' && e.key === 'ArrowLeft') {
-          e.preventDefault();
-          if (selectedCell.x > 0) executeSwap(selectedCell.x - 1, selectedCell.y);
-        } else if (selectedCell && mode === 'idle' && e.key === 'ArrowRight') {
-          e.preventDefault();
-          if (selectedCell.x + 1 < GRID_W) executeSwap(selectedCell.x, selectedCell.y);
+        else if (selectedCell && mode === 'idle') {
+          const { x, y } = selectedCell;
+          if (e.key === 'ArrowLeft' && x > 0) { e.preventDefault(); executeSwap(x, y, x - 1, y); }
+          else if (e.key === 'ArrowRight' && x + 1 < GRID_W) { e.preventDefault(); executeSwap(x, y, x + 1, y); }
+          else if (e.key === 'ArrowUp' && y > 0) { e.preventDefault(); executeSwap(x, y, x, y - 1); }
+          else if (e.key === 'ArrowDown' && y + 1 < GRID_H) { e.preventDefault(); executeSwap(x, y, x, y + 1); }
         }
       });
 
