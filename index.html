@@ -971,7 +971,7 @@
       'use strict';
 
       // =========================================================
-      // 1. AREAS & STAGE DEFINITIONS (5 Areas x 4 Stages = 20 verified!)
+      // 1. AREAS & STAGE DEFINITIONS (5 Areas x 4 Stages = 20 high-chain stages!)
       // =========================================================
       const AREAS = [
         { id: 1, icon: '🪞', name: '反射ミラー', short: 'Area 1' },
@@ -990,26 +990,26 @@
             title: '基本ルール：ミラーを仕込んで発射！',
             desc: '空きマスをタップして反射ミラーを置き、「▶ 発射！」を押してみよう！置いたミラーをもう一度タップすると向き（/ ⇄ \\）が回転します。',
           },
-          speech: '角のマスにミラーを仕込んで、上へ曲がってみようっ！',
+          speech: '角にミラーを仕込んで、7個の宝石を一気に駆け抜けようっ！',
           map: [
-            '#######',
-            '#....C#',
-            '#....C#',
-            '#R.C..#',
-            '#.....#',
-            '#.....#',
-            '#######',
+            '########',
+            '#.....C#',
+            '#.....C#',
+            '#.....C#',
+            '#RCCCC.#',
+            '#......#',
+            '########',
           ],
-          solution: [{ x: 5, y: 3, type: '/' }],
+          solution: [{ x: 6, y: 4, type: '/' }],
         },
         {
           id: 2, area: 1, title: 'コの字ターン', fireDir: 'RIGHT', tools: { mirror: 2 },
-          speech: 'ミラー2枚の向き（/ と \\）をうまく繋げて折り返そう！',
+          speech: 'ミラー2枚で折り返して、10連撃を一気に決めようっ！',
           map: [
             '########',
-            '#.C.C..#',
+            '#CCCCC.#',
             '#...#.C#',
-            '#R.C...#',
+            '#RCCCC.#',
             '#..#...#',
             '#......#',
             '########',
@@ -1018,12 +1018,12 @@
         },
         {
           id: 3, area: 1, title: '壁をくぐりぬけろ', fireDir: 'RIGHT', tools: { mirror: 3 },
-          speech: '壁をうまくよけて、ミラー3枚でジグザグに全部とろう！',
+          speech: '壁をうまくよけて、ミラー3枚でジグザグに全部砕こう！',
           map: [
             '########',
-            '#..C...#',
-            '#..#.C.#',
-            '#R.C...#',
+            '#..CC..#',
+            '#.C#.C.#',
+            '#RCCC..#',
             '#.C.#..#',
             '#.C....#',
             '########',
@@ -1032,14 +1032,14 @@
         },
         {
           id: 4, area: 1, title: 'ぐるっと一筆書き', fireDir: 'RIGHT', tools: { mirror: 4 },
-          speech: 'Area 1 の総仕上げ！ミラー4枚で盤面をぐるっと一周っ！',
+          speech: 'Area 1 の総仕上げ！ミラー4枚で盤面ぐるっと14連撃っ！',
           map: [
             '########',
-            '#..C.C.#',
+            '#..CCCC#',
             '#.C..#.#',
-            '#R.C...#',
-            '#..#..C#',
-            '#..C.C.#',
+            '#RCCCC.#',
+            '#.C#..C#',
+            '#..CCC.#',
             '########',
           ],
           solution: [
@@ -1058,27 +1058,27 @@
             title: '新ギミック：誘爆ボム',
             desc: 'オレンジのボムを仕掛けると、触れた瞬間に周囲 3×3 マスが一気に爆発！全部の宝石を巻き込めるど真ん中に置こう。',
           },
-          speech: '3×3 の爆発枠を見ながら、ベストな1マスに仕掛けてね！',
+          speech: '3×3 の爆発枠を見ながら、ベストな1マスに仕掛けてドカンっ！',
           map: [
-            '#######',
-            '#.....#',
-            '#..CCC#',
-            '#R.C.C#',
-            '#..CCC#',
-            '#.....#',
-            '#######',
+            '########',
+            '#......#',
+            '#...CCC#',
+            '#RCCC.C#',
+            '#...CCC#',
+            '#......#',
+            '########',
           ],
-          solution: [{ x: 4, y: 3, type: 'B' }],
+          solution: [{ x: 5, y: 3, type: 'B' }],
         },
         {
           id: 6, area: 2, title: 'ふたつの爆発', fireDir: 'RIGHT', tools: { bomb: 2 },
-          speech: 'ボム2個をいい間隔で仕掛けると、8個の宝石が一気に弾けるよ！',
+          speech: 'ボム2個を気持ちよく並べて、16連鎖で一気に吹き飛ばそう！',
           map: [
             '#########',
             '#.......#',
-            '#.C.C.CC#',
-            '#R......#',
-            '#.C.C.CC#',
+            '#.CCC.CC#',
+            '#RC.CC.C#',
+            '#.CCC.CC#',
             '#.......#',
             '#########',
           ],
@@ -1088,15 +1088,15 @@
           id: 7, area: 2, title: '連鎖の導火線', fireDir: 'RIGHT', tools: { mirror: 1, bomb: 1 },
           intro: {
             icon: '🔥',
-            title: 'テクニック：ボム同士の連鎖誘爆',
-            desc: 'ボムの爆風がとなりのボムに届くと連鎖爆発！上は誘爆、下はミラーで曲がって一掃しよう。',
+            title: 'テクニック：ボム同士のドミノ連鎖',
+            desc: 'ボムの爆風がとなりのボムに届くとド・ド・ド・ドカーンと連鎖爆発！上は誘爆、下はミラーで駆け抜けよう。',
           },
-          speech: '上はボムの誘爆、下はミラーで曲がって一網打尽っ！',
+          speech: '上はドミノ誘爆、下はミラーで曲がって19連鎖の大爆発っ！',
           map: [
             '########',
-            '#..CBC.#',
-            '#..CB..#',
-            '#R.C...#',
+            '#CBBCBC#',
+            '#CCBBC.#',
+            '#RCCC..#',
             '#..#.CC#',
             '#....CB#',
             '########',
@@ -1105,15 +1105,15 @@
         },
         {
           id: 8, area: 2, title: 'ドミノ大爆発', fireDir: 'RIGHT', tools: { mirror: 2, bomb: 2 },
-          speech: 'Area 2 の総仕上げ！ボムをドミノみたいにつなげて14連鎖っ！',
+          speech: 'Area 2 の総仕上げ！盤面まるごと31連鎖の超ドミノ大爆発っ！！',
           map: [
             '#########',
-            '#.CBC...#',
-            '#..CB...#',
-            '#R......#',
-            '#...##C.#',
-            '#CB.B...#',
-            '#.C.C.C.#',
+            '#CBBBBC.#',
+            '#CCBCCC.#',
+            '#RCC.CC.#',
+            '#...##CC#',
+            '#CBBB.C.#',
+            '#CCCCCC.#',
             '#########',
           ],
           solution: [{ x: 4, y: 3, type: 'B' }, { x: 7, y: 3, type: '\\' }, { x: 7, y: 5, type: '/' }, { x: 5, y: 5, type: 'B' }],
@@ -1127,26 +1127,26 @@
             title: '新ギミック：玉突きストーン',
             desc: 'リッツが琥珀のストーンにぶつかると手前で止まり、代わりにストーンが勢いよく発射！飛んだストーンもミラーで反射します。',
           },
-          speech: 'ストーンを弾いて、ミラー1枚で上へ曲げてみようっ！',
+          speech: 'バチンッとストーンを弾いて、ミラー1枚で上へ駆け抜けよう！',
           map: [
             '########',
-            '#....C.#',
-            '#....C.#',
-            '#R.O...#',
+            '#.....C#',
+            '#.....C#',
+            '#.....C#',
+            '#R.OCC.#',
             '#...#..#',
-            '#......#',
             '########',
           ],
-          solution: [{ x: 5, y: 3, type: '/' }],
+          solution: [{ x: 6, y: 4, type: '/' }],
         },
         {
           id: 10, area: 3, title: '角を曲がる玉突き', fireDir: 'RIGHT', tools: { mirror: 2 },
-          speech: '弾き飛ばしたストーンをミラー2枚で奥のボムへ届けよう！',
+          speech: '弾き飛ばしたストーンをミラー2枚で奥のボム群へドカン！',
           map: [
             '########',
-            '#.CB...#',
-            '#.C.C..#',
-            '#R.O...#',
+            '#CBBCC.#',
+            '#CCBC.C#',
+            '#R.OCC.#',
             '#...#..#',
             '#......#',
             '########',
@@ -1155,12 +1155,12 @@
         },
         {
           id: 11, area: 3, title: 'ビリヤード・ボム', fireDir: 'RIGHT', tools: { mirror: 1, bomb: 1 },
-          speech: 'ストーンの通り道にボムとミラーを仕込むと上下同時ドカン！',
+          speech: 'ストーンの通り道にボムとミラーを仕込んで上下同時ドカン！',
           map: [
             '########',
             '#..#CBC#',
-            '#..#.B.#',
-            '#R.O...#',
+            '#..#CBC#',
+            '#R.OC..#',
             '#..#.CC#',
             '#....CB#',
             '########',
@@ -1169,14 +1169,14 @@
         },
         {
           id: 12, area: 3, title: 'ダブル玉突き連鎖', fireDir: 'RIGHT', tools: { mirror: 2, bomb: 1 },
-          speech: 'Area 3 の総仕上げ！1個目のストーンで2個目のストーンを弾き飛ばそう！',
+          speech: 'Area 3 の総仕上げ！ストーンからストーンへ繋いで15連鎖っ！',
           map: [
             '#########',
-            '#....#C.#',
+            '#....#CC#',
             '#....#BC#',
-            '#R.O....#',
+            '#R.OC..C#',
             '#CC..#..#',
-            '#B.O....#',
+            '#BCOCC..#',
             '#CC..#..#',
             '#########',
           ],
@@ -1191,61 +1191,61 @@
             title: '新ギミック：光プリズム',
             desc: 'プリズムに触れると上下左右の4方向へ光の弾を一斉発射！壁のすき間を抜けて四方のボムを同時起爆できるマスを探そう。',
           },
-          speech: '4方向の光が全部ボムに届く、運命の交差点を見つけて！',
+          speech: '運命の交差点に仕掛ければ…26連鎖の四方フルバーストっ！！',
           map: [
             '#########',
-            '#..CBC..#',
-            '#...C...#',
-            '#.#...#.#',
-            '#RC...CB#',
-            '#.#...#.#',
-            '#...C...#',
-            '#..CBC..#',
+            '#CBBBBC.#',
+            '#..CCC..#',
+            '#.#.C.#.#',
+            '#RCC.CCB#',
+            '#.#.C.#.#',
+            '#..CCC..#',
+            '#CBBBBC.#',
             '#########',
           ],
           solution: [{ x: 4, y: 4, type: 'P' }],
         },
         {
           id: 14, area: 4, title: 'プリズムと反射', fireDir: 'RIGHT', tools: { prism: 1, mirror: 1 },
-          speech: 'プリズムから出た光弾もミラーで曲がるよ！下のボムを狙おう！',
+          speech: 'プリズムの光弾をミラーで曲げて、19連鎖で全爆破しよう！',
           map: [
             '#########',
             '#.CBC...#',
-            '#....#..#',
-            '#R....CB#',
-            '#....#..#',
-            '#.....BC#',
-            '#....C.C#',
+            '#..CC#..#',
+            '#RC.CCCB#',
+            '#..C.#..#',
+            '#...CCBC#',
+            '#....CCC#',
             '#########',
           ],
           solution: [{ x: 3, y: 3, type: 'P' }, { x: 3, y: 5, type: '\\' }],
         },
         {
           id: 15, area: 4, title: 'プリズム交響曲', fireDir: 'RIGHT', tools: { prism: 1, mirror: 2 },
-          speech: 'プリズムの光がミラーで曲がって、ストーンもボムも同時起動！',
+          speech: '光弾×ミラー×玉突きストーン×ボムの24連鎖シンフォニーっ！',
           map: [
             '#########',
-            '#...O.BC#',
-            '#...#..C#',
-            '#R....CB#',
-            '#..##...#',
-            '#.....BC#',
-            '#....C.C#',
+            '#..COBBC#',
+            '#.C.#CCC#',
+            '#R.CCCCB#',
+            '#.C##...#',
+            '#..CCBBC#',
+            '#...CCCC#',
             '#########',
           ],
           solution: [{ x: 2, y: 3, type: 'P' }, { x: 2, y: 1, type: '/' }, { x: 2, y: 5, type: '\\' }],
         },
         {
           id: 16, area: 4, title: 'ダブル・プリズム', fireDir: 'RIGHT', tools: { prism: 2, mirror: 1 },
-          speech: 'Area 4 の総仕上げ！プリズムの光で2個目のプリズムを連鎖起動っ！',
+          speech: 'Area 4 の総仕上げ！プリズムからプリズムへ23連鎖の光網っ！',
           map: [
             '#########',
             '#..CBCBC#',
-            '#..#.#.C#',
-            '#R......#',
-            '#..#.#..#',
-            '#C.....C#',
-            '#BC...CB#',
+            '#..#C#.C#',
+            '#RCC.CC.#',
+            '#..#C#..#',
+            '#CC...CC#',
+            '#BCC.CCB#',
             '#########',
           ],
           solution: [{ x: 4, y: 3, type: 'P' }, { x: 4, y: 6, type: 'P' }, { x: 7, y: 3, type: '/' }],
@@ -1257,15 +1257,15 @@
           intro: {
             icon: '❄️',
             title: '新ギミック：氷の鎧クリスタル',
-            desc: '氷に包まれた宝石は2回当てると割れます！通過でヒビを入れてから、すぐ隣のボムの爆風で2ヒット目を砕こう。',
+            desc: '氷に包まれた宝石は2回当てると割れます！通過でヒビを入れてから、すぐ隣のボムの爆風で2ヒット目を粉砕しよう。',
           },
           speech: 'まずは氷の鎧だけ！通り抜けてヒビ→ボム爆風で粉砕っ！',
           map: [
             '########',
             '#......#',
-            '#..#C..#',
-            '#R.I...#',
-            '#..#.I.#',
+            '#..#CC.#',
+            '#RCI...#',
+            '#..#CI.#',
             '#...CBC#',
             '########',
           ],
@@ -1278,27 +1278,27 @@
             title: '新ギミック：星門ポータル',
             desc: '青い星門リングに入ると、もう片方の星門から同じ向きでワープして飛び出します！',
           },
-          speech: '星門をくぐって反対側へワープ！出た先をミラーで繋ごう！',
+          speech: '星門をくぐって反対側へワープ！そのまま15連撃で一掃っ！',
           map: [
             '#########',
-            '#1.C.C..#',
-            '#..#.#..#',
-            '#R.C...1#',
-            '#..#.#..#',
-            '#..C.C..#',
+            '#1CCCC..#',
+            '#..#.#C.#',
+            '#RCCCC.1#',
+            '#..#.#C.#',
+            '#CCCCC..#',
             '#########',
           ],
           solution: [{ x: 6, y: 1, type: '\\' }, { x: 6, y: 5, type: '/' }],
         },
         {
           id: 19, area: 5, title: '星門ワープ＆氷の鎧', fireDir: 'RIGHT', tools: { mirror: 1, bomb: 1 },
-          speech: '星門ワープと氷の鎧の合わせ技！冷静に組み立てようっ',
+          speech: '星門ワープと氷の鎧の合わせ技！18連鎖を決めようっ！',
           map: [
             '#########',
-            '#1.I.C..#',
-            '#..#..C.#',
-            '#R.C...1#',
-            '#..#..I.#',
+            '#1CI.C..#',
+            '#..#CCC.#',
+            '#RCCCC.1#',
+            '#..#.CI.#',
             '#....CBC#',
             '#########',
           ],
@@ -1306,15 +1306,15 @@
         },
         {
           id: 20, area: 5, title: 'リッツのグランドフィナーレ', fireDir: 'RIGHT', tools: { mirror: 2, bomb: 1, prism: 1 },
-          speech: '最終ステージ！全ギミックを1本の連鎖につないでフィナーレを決めよう！',
+          speech: '最終ステージ！全ギミックを1本の23連鎖につなぐグランドフィナーレ！！',
           map: [
             '#########',
-            '#1.I..BC#',
-            '#..#C..C#',
-            '#R.O...1#',
-            '#B.##...#',
-            '#CC.#...#',
-            '#..C....#',
+            '#1CI.CBC#',
+            '#..#CCCC#',
+            '#R.OC.C1#',
+            '#BC##C..#',
+            '#CC.#C..#',
+            '#.CCC...#',
             '#########',
           ],
           solution: [
@@ -1351,13 +1351,19 @@
       const ALL_DIRS = [DIRS_MAP.UP, DIRS_MAP.DOWN, DIRS_MAP.LEFT, DIRS_MAP.RIGHT];
 
       // =========================================================
-      // 2. WEB AUDIO PROCEDURAL SOUND ENGINE
+      // 2. PUNCHY WEB AUDIO SOUND ENGINE (With Noise Bursts & Harmonics!)
       // =========================================================
       class SoundEngine {
         constructor() {
           this.ctx = null;
+          this.noiseBuf = null;
           this.muted = false;
-          this.scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51, 1567.98, 1760.0, 2093.0];
+          // Extended bright major pentatonic scale spanning 2.5 octaves (C5 -> G7)
+          this.scale = [
+            523.25, 587.33, 659.25, 783.99, 880.0,
+            1046.5, 1174.66, 1318.51, 1567.98, 1760.0,
+            2093.0, 2349.32, 2637.02, 3135.96
+          ];
         }
         ensure() {
           if (this.muted) return null;
@@ -1365,6 +1371,11 @@
             const AC = window.AudioContext || window.webkitAudioContext;
             if (!AC) return null;
             this.ctx = new AC();
+            // Pre-generate white noise buffer for punchy bomb & impact sounds
+            const sr = this.ctx.sampleRate;
+            this.noiseBuf = this.ctx.createBuffer(1, Math.floor(sr * 0.45), sr);
+            const data = this.noiseBuf.getChannelData(0);
+            for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
           }
           if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
           return this.ctx;
@@ -1374,9 +1385,9 @@
           const now = ctx.currentTime;
           const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(360, now);
-          osc.frequency.exponentialRampToValueAtTime(540, now + 0.065);
-          g.gain.setValueAtTime(0.12, now);
+          osc.frequency.setValueAtTime(380, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.06);
+          g.gain.setValueAtTime(0.14, now);
           g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
           osc.connect(g); g.connect(ctx.destination);
           osc.start(now); osc.stop(now + 0.085);
@@ -1386,21 +1397,21 @@
           const now = ctx.currentTime;
           const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(660, now);
-          osc.frequency.exponentialRampToValueAtTime(880, now + 0.05);
-          g.gain.setValueAtTime(0.1, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.frequency.setValueAtTime(720, now);
+          osc.frequency.exponentialRampToValueAtTime(1080, now + 0.05);
+          g.gain.setValueAtTime(0.12, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
           osc.connect(g); g.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.075);
+          osc.start(now); osc.stop(now + 0.08);
         }
         playRemove() {
           const ctx = this.ensure(); if (!ctx) return;
           const now = ctx.currentTime;
           const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(420, now);
-          osc.frequency.exponentialRampToValueAtTime(240, now + 0.07);
-          g.gain.setValueAtTime(0.1, now);
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.07);
+          g.gain.setValueAtTime(0.11, now);
           g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
           osc.connect(g); g.connect(ctx.destination);
           osc.start(now); osc.stop(now + 0.085);
@@ -1410,108 +1421,171 @@
           const now = ctx.currentTime;
           const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(290, now);
-          osc.frequency.exponentialRampToValueAtTime(560, now + 0.09);
-          g.gain.setValueAtTime(0.12, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.frequency.setValueAtTime(310, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
+          g.gain.setValueAtTime(0.15, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
           osc.connect(g); g.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.11);
+          osc.start(now); osc.stop(now + 0.12);
         }
         playCrystal(chainIdx, isIceCrack = false) {
           const ctx = this.ensure(); if (!ctx) return;
           const now = ctx.currentTime;
-          const freq = this.scale[Math.min(chainIdx, this.scale.length - 1)];
-          const osc = ctx.createOscillator(), osc2 = ctx.createOscillator(), g = ctx.createGain();
+          const idx = Math.max(0, Math.min(chainIdx, this.scale.length - 1));
+          const freq = this.scale[idx];
+
+          // Main sparkling bell
+          const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = isIceCrack ? 'triangle' : 'sine';
-          osc2.type = 'triangle';
           osc.frequency.setValueAtTime(freq, now);
-          osc2.frequency.setValueAtTime(freq * (isIceCrack ? 1.5 : 2), now);
-          g.gain.setValueAtTime(0.14, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + (isIceCrack ? 0.14 : 0.24));
-          osc.connect(g); osc2.connect(g); g.connect(ctx.destination);
-          osc.start(now); osc2.start(now);
-          osc.stop(now + 0.25); osc2.stop(now + 0.25);
+          g.gain.setValueAtTime(0.18, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + (isIceCrack ? 0.15 : 0.28));
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.29);
+
+          // High shimmer overtone
+          const ov = ctx.createOscillator(), og = ctx.createGain();
+          ov.type = 'triangle';
+          ov.frequency.setValueAtTime(freq * (isIceCrack ? 1.5 : 2.0), now);
+          og.gain.setValueAtTime(0.09, now);
+          og.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          ov.connect(og); og.connect(ctx.destination);
+          ov.start(now); ov.stop(now + 0.17);
+
+          // Extra chord richness on high chains (8+ CHAIN!)
+          if (chainIdx >= 7 && !isIceCrack) {
+            const h = ctx.createOscillator(), hg = ctx.createGain();
+            h.type = 'sine';
+            h.frequency.setValueAtTime(freq * 1.25, now + 0.015);
+            hg.gain.setValueAtTime(0.08, now + 0.015);
+            hg.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            h.connect(hg); hg.connect(ctx.destination);
+            h.start(now + 0.015); h.stop(now + 0.25);
+          }
         }
         playStoneHit() {
           const ctx = this.ensure(); if (!ctx) return;
           const now = ctx.currentTime;
+          // Solid billiard clack + short noise snap
           const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(240, now);
-          osc.frequency.exponentialRampToValueAtTime(110, now + 0.09);
-          g.gain.setValueAtTime(0.18, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.085);
+          g.gain.setValueAtTime(0.24, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
           osc.connect(g); g.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.11);
+          osc.start(now); osc.stop(now + 0.1);
+
+          if (this.noiseBuf) {
+            const ns = ctx.createBufferSource(); ns.buffer = this.noiseBuf;
+            const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 1800;
+            const ng = ctx.createGain();
+            ng.gain.setValueAtTime(0.16, now);
+            ng.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+            ns.connect(flt); flt.connect(ng); ng.connect(ctx.destination);
+            ns.start(now); ns.stop(now + 0.05);
+          }
         }
         playMirror() {
           const ctx = this.ensure(); if (!ctx) return;
           const now = ctx.currentTime;
-          const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(1240, now);
-          osc.frequency.exponentialRampToValueAtTime(1760, now + 0.08);
-          g.gain.setValueAtTime(0.1, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.13);
+          [1396.91, 2093.0].forEach((f, i) => {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            osc.frequency.exponentialRampToValueAtTime(f * 1.18, now + 0.07);
+            g.gain.setValueAtTime(i === 0 ? 0.14 : 0.08, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.15);
+          });
         }
         playPortal() {
           const ctx = this.ensure(); if (!ctx) return;
           const now = ctx.currentTime;
           const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(420, now);
-          osc.frequency.exponentialRampToValueAtTime(980, now + 0.12);
-          g.gain.setValueAtTime(0.11, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.frequency.setValueAtTime(380, now);
+          osc.frequency.exponentialRampToValueAtTime(1180, now + 0.13);
+          g.gain.setValueAtTime(0.14, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
           osc.connect(g); g.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.15);
+          osc.start(now); osc.stop(now + 0.16);
         }
         playPrism() {
           const ctx = this.ensure(); if (!ctx) return;
           const now = ctx.currentTime;
-          [659.25, 880, 1174.66, 1567.98].forEach((f, i) => {
+          [783.99, 1046.5, 1318.51, 1567.98, 2093.0].forEach((f, i) => {
             const osc = ctx.createOscillator(), g = ctx.createGain();
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(f, now + i * 0.025);
-            g.gain.setValueAtTime(0.09, now + i * 0.025);
-            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.025 + 0.24);
+            osc.frequency.setValueAtTime(f, now + i * 0.02);
+            g.gain.setValueAtTime(0.11, now + i * 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.02 + 0.28);
             osc.connect(g); g.connect(ctx.destination);
-            osc.start(now + i * 0.025); osc.stop(now + i * 0.025 + 0.25);
+            osc.start(now + i * 0.02); osc.stop(now + i * 0.02 + 0.29);
           });
         }
         playBomb(chainIdx) {
           const ctx = this.ensure(); if (!ctx) return;
           const now = ctx.currentTime;
+          // 1) Deep sub-bass punch
           const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(145, now);
-          osc.frequency.exponentialRampToValueAtTime(38, now + 0.24);
-          g.gain.setValueAtTime(0.24, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.frequency.setValueAtTime(170, now);
+          osc.frequency.exponentialRampToValueAtTime(36, now + 0.28);
+          g.gain.setValueAtTime(0.32, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
           osc.connect(g); g.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.27);
+          osc.start(now); osc.stop(now + 0.31);
 
+          // 2) Filtered explosion noise burst!
+          if (this.noiseBuf) {
+            const ns = ctx.createBufferSource(); ns.buffer = this.noiseBuf;
+            const flt = ctx.createBiquadFilter();
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(1400, now);
+            flt.frequency.exponentialRampToValueAtTime(180, now + 0.26);
+            const ng = ctx.createGain();
+            ng.gain.setValueAtTime(0.24, now);
+            ng.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            ns.connect(flt); flt.connect(ng); ng.connect(ctx.destination);
+            ns.start(now); ns.stop(now + 0.29);
+          }
+
+          // 3) Rising chain chime on top!
           const ch = ctx.createOscillator(), cg = ctx.createGain();
           ch.type = 'triangle';
           ch.frequency.setValueAtTime(this.scale[Math.min(chainIdx, this.scale.length - 1)], now);
-          cg.gain.setValueAtTime(0.1, now);
-          cg.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          cg.gain.setValueAtTime(0.13, now);
+          cg.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
           ch.connect(cg); cg.connect(ctx.destination);
-          ch.start(now); ch.stop(now + 0.23);
+          ch.start(now); ch.stop(now + 0.26);
+        }
+        playFinishSparkle() {
+          const ctx = this.ensure(); if (!ctx) return;
+          const now = ctx.currentTime;
+          [1046.5, 1318.51, 1567.98, 2093.0].forEach((f, i) => {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + i * 0.03);
+            g.gain.setValueAtTime(0.12, now + i * 0.03);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.03 + 0.45);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now + i * 0.03); osc.stop(now + i * 0.03 + 0.46);
+          });
         }
         playClear() {
           const ctx = this.ensure(); if (!ctx) return;
           const now = ctx.currentTime;
-          [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+          notes.forEach((f, i) => {
             const osc = ctx.createOscillator(), g = ctx.createGain();
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(f, now + i * 0.07);
-            g.gain.setValueAtTime(0.13, now + i * 0.07);
-            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.38);
+            osc.frequency.setValueAtTime(f, now + i * 0.06);
+            g.gain.setValueAtTime(0.15, now + i * 0.06);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.42);
             osc.connect(g); g.connect(ctx.destination);
-            osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.4);
+            osc.start(now + i * 0.06); osc.stop(now + i * 0.06 + 0.44);
           });
         }
         playFail() {
@@ -1521,7 +1595,7 @@
             const osc = ctx.createOscillator(), g = ctx.createGain();
             osc.type = 'sine';
             osc.frequency.setValueAtTime(f, now + i * 0.11);
-            g.gain.setValueAtTime(0.1, now + i * 0.11);
+            g.gain.setValueAtTime(0.11, now + i * 0.11);
             g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.2);
             osc.connect(g); g.connect(ctx.destination);
             osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.21);
@@ -1531,7 +1605,7 @@
       const sound = new SoundEngine();
 
       // =========================================================
-      // 3. DETERMINISTIC SIMULATION ENGINE
+      // 3. DETERMINISTIC SIMULATION ENGINE (With Staggered Domino Bombs!)
       // =========================================================
       function reflectDir(type, dx, dy) {
         if (type === '/') return { dx: -dy, dy: -dx };
@@ -1541,8 +1615,7 @@
 
       function parseBaseStage(stage) {
         const rows = stage.map;
-        const h = rows.length;
-        const w = rows[0].length;
+        const h = rows.length, w = rows[0].length;
         const grid = Array.from({ length: h }, () => Array(w).fill('.'));
         let ritz = { x: 1, y: 1 };
         const portals = {};
@@ -1576,8 +1649,7 @@
 
       function simulateFireWithTimeline(initialState, dirName) {
         const s = {
-          w: initialState.w,
-          h: initialState.h,
+          w: initialState.w, h: initialState.h,
           grid: initialState.grid.map((r) => r.slice()),
           ritz: { ...initialState.ritz },
           portals: initialState.portals,
@@ -1603,14 +1675,14 @@
         }
 
         let safety = 0;
-        while ((movers.length > 0 || triggeredBombs.size > 0 || triggeredPrisms.size > 0) && safety < 250) {
+        while ((movers.length > 0 || triggeredBombs.size > 0 || triggeredPrisms.size > 0) && safety < 350) {
           safety++;
           if (movers.length > 0) {
             const nextMovers = [];
             const segs = [];
             const events = [];
             for (const m of movers) {
-              if (m.steps >= 45) {
+              if (m.steps >= 60) {
                 if (m.type === 'ritz') s.ritz = { x: m.x, y: m.y };
                 if (m.type === 'stone') s.grid[m.y][m.x] = 'O';
                 events.push({ type: 'stop', moverType: m.type, x: m.x, y: m.y });
@@ -1678,16 +1750,23 @@
             }
             timeline.push({ kind: 'prism', items });
           } else if (triggeredBombs.size > 0) {
-            const list = Array.from(triggeredBombs); triggeredBombs.clear();
-            const items = [], events = [];
-            for (const k of list) {
-              const [bx, by] = k.split(',').map(Number); chain++;
-              items.push({ x: bx, y: by, chain });
+            // Stagger each bomb in the wave into crisp rapid domino beats (boom -> boom -> BOOM!)
+            const list = Array.from(triggeredBombs);
+            triggeredBombs.clear();
+            for (let bi = 0; bi < list.length; bi++) {
+              const [bx, by] = list[bi].split(',').map(Number);
+              chain++;
+              const events = [];
               for (let oy = -1; oy <= 1; oy++)
                 for (let ox = -1; ox <= 1; ox++)
                   if (ox !== 0 || oy !== 0) triggerCell(bx + ox, by + oy, events);
+              timeline.push({
+                kind: 'bomb',
+                items: [{ x: bx, y: by, chain }],
+                events,
+                fastBeat: bi > 0 || list.length > 1,
+              });
             }
-            timeline.push({ kind: 'bomb', items, events });
           }
         }
         return { state: s, chain, timeline };
@@ -1713,16 +1792,16 @@
 
       let currentStageIdx = 0;
       let baseStage = null;
-      let placedMap = new Map(); // "x,y" -> { toolKey: 'mirror'|'bomb'|'prism', char: '/'|'\\'|'B'|'P' }
-      let selectedTool = null;   // 'mirror' | 'bomb' | 'prism' | null
-      let mode = 'edit';         // 'edit' | 'running' | 'result'
+      let placedMap = new Map();
+      let selectedTool = null;
+      let mode = 'edit'; // 'edit' | 'running' | 'celebrating' | 'result'
       let visualGrid = null;
       let visualRitz = { x: 1, y: 1, facingDx: 1, facingDy: 0 };
       let armedBombs = new Set();
       let armedPrisms = new Set();
       let currentChain = 0;
 
-      // Animation state
+      // Animation & Juice state
       let activeTimeline = null;
       let timelineIdx = 0;
       let phaseElapsed = 0;
@@ -1732,12 +1811,22 @@
       let rings = [];
       let floatTexts = [];
       let bounceFlashes = [];
+      let trails = [];      // { fx, fy, tx, ty, color, width, life, maxLife }
+      let tileFlashes = []; // { x, y, color, life, maxLife }
+      let crossFlares = []; // { x, y, color, life, maxLife }
+      let confetti = [];    // Celebration screen-wide star confetti!
+      let hitstopTimer = 0;
+      let screenFlashAlpha = 0;
+      let screenFlashColor = '#FFFFFF';
+      let comboPopScale = 1;
+      let comboBannerLife = 0;
+      let celebrateTimer = 0;
       let shakeTime = 0;
       let shakeMag = 0;
 
       // Interaction state
-      let hoverCell = null; // { x, y }
-      let activeHint = null; // { x, y, type }
+      let hoverCell = null;
+      let activeHint = null;
       let ritzMood = 'thinking';
       let timeSec = 0;
 
@@ -1779,7 +1868,7 @@
       const overlayNextBtn = document.getElementById('overlayNextBtn');
 
       // =========================================================
-      // 5. PALETTE (Light & Dark adaptive, no purple-on-dark!)
+      // 5. PALETTE (Light & Dark adaptive, vibrant crafted tones)
       // =========================================================
       function getPalette() {
         const isLight = document.documentElement.classList.contains('light') ||
@@ -1793,8 +1882,8 @@
             tileA: '#F7F2E8',
             tileB: '#EFE8DA',
             tileStroke: 'rgba(120, 102, 78, 0.14)',
-            placedTileBg: 'rgba(14, 165, 183, 0.13)',
-            placedTileStroke: 'rgba(14, 165, 183, 0.65)',
+            placedTileBg: 'rgba(14, 165, 183, 0.14)',
+            placedTileStroke: 'rgba(14, 165, 183, 0.72)',
             wallTop: '#5E6B73',
             wallSide: '#445057',
             wallHighlight: '#768690',
@@ -1818,18 +1907,20 @@
             portalOuter: '#0284C7',
             portalInner: '#7DD3FC',
             sparkColor: '#F59E0B',
+            ritzTrail: '#06B6D4',
+            stoneTrail: '#F59E0B',
             textFloat: '#1E293B',
             textFloatStroke: '#FFFFFF',
           };
         }
         return {
           isLight: false,
-          boardBg: '#162028',
-          tileA: '#1D2A34',
-          tileB: '#19252E',
+          boardBg: '#151F27',
+          tileA: '#1D2B36',
+          tileB: '#18242E',
           tileStroke: 'rgba(148, 179, 196, 0.10)',
-          placedTileBg: 'rgba(56, 189, 248, 0.14)',
-          placedTileStroke: 'rgba(56, 189, 248, 0.72)',
+          placedTileBg: 'rgba(56, 189, 248, 0.15)',
+          placedTileStroke: 'rgba(56, 189, 248, 0.76)',
           wallTop: '#334654',
           wallSide: '#22303B',
           wallHighlight: '#475E6E',
@@ -1853,6 +1944,8 @@
           portalOuter: '#38BDF8',
           portalInner: '#BAE6FD',
           sparkColor: '#FBBF24',
+          ritzTrail: '#22D3EE',
+          stoneTrail: '#FBBF24',
           textFloat: '#FFFBEB',
           textFloatStroke: '#0F172A',
         };
@@ -1893,6 +1986,11 @@
         armedBombs.clear();
         armedPrisms.clear();
         activeMoversVisual = [];
+        trails = [];
+        tileFlashes = [];
+        crossFlares = [];
+        confetti = [];
+        comboBannerLife = 0;
         currentChain = 0;
       }
 
@@ -1908,6 +2006,9 @@
         rings = [];
         floatTexts = [];
         bounceFlashes = [];
+        hitstopTimer = 0;
+        screenFlashAlpha = 0;
+        celebrateTimer = 0;
         hoverCell = null;
         activeHint = null;
         ritzMood = 'thinking';
@@ -1916,7 +2017,7 @@
 
         stageOverlayEl.classList.add('hidden');
         hintToastEl.classList.add('hidden');
-        ritzSpeechEl.textContent = st.speech || '道具を仕込んで、発射ボタンで一撃クリアしようっ！';
+        ritzSpeechEl.textContent = st.speech || '道具を仕込んで、発射ボタンで一撃大連鎖しようっ！';
 
         if (st.intro) {
           gimmickBannerEl.classList.remove('hidden');
@@ -1938,6 +2039,7 @@
         mode = 'edit';
         activeTimeline = null;
         pendingFinalState = null;
+        celebrateTimer = 0;
         if (!keepHint) {
           activeHint = null;
           hintToastEl.classList.add('hidden');
@@ -1959,16 +2061,16 @@
         chainReadoutEl.textContent = String(currentChain);
 
         btnClearTools.disabled = mode !== 'edit' || placedMap.size === 0;
-        btnHint.disabled = mode === 'running';
+        btnHint.disabled = mode === 'running' || mode === 'celebrating';
 
         if (mode === 'edit') {
           btnFire.disabled = false;
           btnFireIcon.textContent = '▶';
           btnFireLabel.textContent = '発射！(Space)';
-        } else if (mode === 'running') {
+        } else if (mode === 'running' || mode === 'celebrating') {
           btnFire.disabled = true;
           btnFireIcon.textContent = '⚡';
-          btnFireLabel.textContent = '連鎖中…';
+          btnFireLabel.textContent = '大連鎖中…';
         } else {
           btnFire.disabled = false;
           btnFireIcon.textContent = '✎';
@@ -1980,7 +2082,6 @@
         const curStage = STAGES[currentStageIdx];
         const curAreaId = curStage.area;
 
-        // Render Area Tabs
         areaListEl.innerHTML = '';
         AREAS.forEach((area) => {
           const areaStages = STAGES.filter((s) => s.area === area.id);
@@ -2002,7 +2103,6 @@
           areaListEl.appendChild(btn);
         });
 
-        // Update Area Label & Render the 4 stages of current Area
         const areaObj = AREAS.find((a) => a.id === curAreaId);
         areaLabelEl.textContent = `${areaObj.short}：${areaObj.name}`;
 
@@ -2072,11 +2172,10 @@
         if (mode !== 'edit') return;
         if (gx < 0 || gx >= baseStage.w || gy < 0 || gy >= baseStage.h) return;
         if (gx === baseStage.ritz.x && gy === baseStage.ritz.y) {
-          // Clicking Ritz triggers Fire!
           fireRitz();
           return;
         }
-        if (baseStage.grid[gy][gx] !== '.') return; // fixed tile cannot be overwritten
+        if (baseStage.grid[gy][gx] !== '.') return;
 
         sound.ensure();
         const key = `${gx},${gy}`;
@@ -2087,6 +2186,7 @@
             if (existing.char === '/') {
               existing.char = '\\';
               sound.playRotate();
+              spawnRing(gx, gy, getPalette().mirrorShine, 0.55, 0.18);
               ritzSpeechEl.textContent = 'カチャッ！ミラーの向きを「\\」に変えたよ！';
             } else {
               placedMap.delete(key);
@@ -2106,7 +2206,6 @@
           return;
         }
 
-        // Empty cell -> place selected tool (or auto-pick an available tool)
         let toolToPlace = selectedTool;
         if (!toolToPlace || getRemainingToolCount(toolToPlace) <= 0) {
           toolToPlace = pickDefaultTool();
@@ -2135,7 +2234,7 @@
             selectedTool = nextAvail;
             ritzSpeechEl.textContent = `次は「${TOOL_META[nextAvail].label}」を仕込んでみよう！`;
           } else {
-            ritzSpeechEl.textContent = '仕込み完了っ！「▶ 発射！」ボタンで試してみよう！';
+            ritzSpeechEl.textContent = '仕込み完了っ！「▶ 発射！」ボタンで大連鎖させよう！！';
           }
         } else {
           ritzSpeechEl.textContent = `${meta.label}を配置したよ！`;
@@ -2160,6 +2259,12 @@
 
         mode = 'running';
         currentChain = 0;
+        comboPopScale = 1;
+        comboBannerLife = 0;
+        trails = [];
+        tileFlashes = [];
+        crossFlares = [];
+        confetti = [];
         activeHint = null;
         hintToastEl.classList.add('hidden');
         ritzMood = 'dash';
@@ -2176,11 +2281,10 @@
       }
 
       function showStepHint() {
-        if (mode === 'running') return;
+        if (mode === 'running' || mode === 'celebrating') return;
         if (mode === 'result') returnToEdit(true);
 
         const st = STAGES[currentStageIdx];
-        // Find the first solution item not yet matching in placedMap
         let target = null;
         for (const sol of st.solution) {
           const cur = placedMap.get(`${sol.x},${sol.y}`);
@@ -2210,35 +2314,79 @@
       }
 
       // =========================================================
-      // 8. ANIMATION TIMELINE PLAYER & PARTICLES
+      // 8. JUICY ANIMATION TIMELINE PLAYER & FX GENERATORS
       // =========================================================
-      const STEP_DUR = 0.062;
-      const PRISM_DUR = 0.14;
-      const BOMB_DUR = 0.17;
+      const STEP_DUR = 0.052;      // Snappier high-energy dash speed!
+      const PRISM_DUR = 0.13;
+      const BOMB_DUR = 0.125;
+      const BOMB_FAST_DUR = 0.095; // Crisp domino-beat rhythm!
 
-      function spawnParticles(gx, gy, color, count, speed = 2.6, shape = 'shard') {
+      function bumpCombo(newChain) {
+        if (newChain > currentChain) {
+          currentChain = newChain;
+          comboPopScale = Math.min(1.65, 1.32 + Math.min(newChain, 20) * 0.015);
+          comboBannerLife = 1.4;
+        }
+      }
+
+      function spawnParticles(gx, gy, color, count, speed = 3.2, shape = 'shard', gravity = 5.5) {
         for (let i = 0; i < count; i++) {
-          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-          const spd = speed * (0.45 + Math.random() * 0.85);
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.55;
+          const spd = speed * (0.45 + Math.random() * 0.9);
           particles.push({
             x: gx + 0.5, y: gy + 0.5,
-            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
-            size: 0.08 + Math.random() * 0.11,
-            color, life: 0.32 + Math.random() * 0.28, maxLife: 0.6,
-            rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 10, shape,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - (gravity > 0 ? 1.1 : 0),
+            g: gravity,
+            size: 0.09 + Math.random() * 0.13,
+            color, life: 0.36 + Math.random() * 0.34, maxLife: 0.7,
+            rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 14, shape,
           });
         }
       }
 
-      function spawnRing(gx, gy, color, maxR = 1.6, dur = 0.32) {
+      function spawnRing(gx, gy, color, maxR = 1.8, dur = 0.34) {
         rings.push({ x: gx + 0.5, y: gy + 0.5, color, maxR, life: dur, maxLife: dur });
       }
 
       function spawnFloatText(gx, gy, text, color = null, big = false) {
         floatTexts.push({
-          x: gx + 0.5, y: gy + 0.3, text, color, big,
-          life: big ? 0.95 : 0.72, maxLife: big ? 0.95 : 0.72,
+          x: gx + 0.5, y: gy + 0.28, text, color, big,
+          life: big ? 0.92 : 0.65, maxLife: big ? 0.92 : 0.65,
         });
+      }
+
+      function spawnTileFlash(gx, gy, color, dur = 0.34) {
+        tileFlashes.push({ x: gx, y: gy, color, life: dur, maxLife: dur });
+      }
+
+      function spawnCrossFlare(gx, gy, color, dur = 0.24) {
+        crossFlares.push({ x: gx + 0.5, y: gy + 0.5, color, life: dur, maxLife: dur });
+      }
+
+      function spawnConfettiBurst(count = 46) {
+        const colors = ['#22D3EE', '#FBBF24', '#F97316', '#34D399', '#F43F5E', '#FFFFFF'];
+        const cssW = canvas.clientWidth || 400;
+        for (let i = 0; i < count; i++) {
+          confetti.push({
+            x: cssW * (0.15 + Math.random() * 0.7),
+            y: cssW * (0.2 + Math.random() * 0.35),
+            vx: (Math.random() - 0.5) * 290,
+            vy: -120 - Math.random() * 210,
+            size: 5 + Math.random() * 6,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 12,
+            color: colors[i % colors.length],
+            life: 0.9 + Math.random() * 0.7,
+            maxLife: 1.6,
+            star: i % 2 === 0,
+          });
+        }
+      }
+
+      function triggerFlash(color, alpha) {
+        screenFlashColor = color;
+        screenFlashAlpha = Math.max(screenFlashAlpha, alpha);
       }
 
       function prepareCurrentPhase() {
@@ -2258,51 +2406,66 @@
               if (ev.pusherType === 'ritz') { visualRitz.x = ev.stopX; visualRitz.y = ev.stopY; }
               else if (ev.pusherType === 'stone') { visualGrid[ev.stopY][ev.stopX] = 'O'; }
               sound.playStoneHit();
-              spawnParticles(ev.x, ev.y, pal.stoneLight, 7, 2.2, 'circle');
-              spawnRing(ev.x, ev.y, pal.stoneMain, 0.75, 0.2);
-              shakeTime = 0.09; shakeMag = 3;
+              hitstopTimer = 0.038;
+              shakeTime = 0.14; shakeMag = 5.5;
+              spawnCrossFlare(ev.x, ev.y, '#FEF3C7', 0.22);
+              spawnParticles(ev.x, ev.y, pal.stoneLight, 12, 3.6, 'star', 4);
+              spawnRing(ev.x, ev.y, pal.stoneMain, 1.15, 0.24);
             }
           }
         } else if (ph.kind === 'prism') {
           sound.playPrism();
-          shakeTime = 0.14; shakeMag = 4.5;
+          hitstopTimer = 0.055;
+          triggerFlash('#D1FAE5', 0.35);
+          shakeTime = 0.18; shakeMag = 6.5;
           for (const item of ph.items) {
             armedPrisms.delete(`${item.x},${item.y}`);
             visualGrid[item.y][item.x] = '.';
-            currentChain = Math.max(currentChain, item.chain);
-            spawnRing(item.x, item.y, pal.prismCore, 1.5, 0.32);
-            spawnParticles(item.x, item.y, pal.prismLight, 14, 3.6, 'star');
-            spawnFloatText(item.x, item.y, `${item.chain} CHAIN!`, pal.prismMain, item.chain >= 5);
+            bumpCombo(item.chain);
+            spawnTileFlash(item.x, item.y, '#FFFFFF', 0.34);
+            spawnCrossFlare(item.x, item.y, '#FEF08A', 0.32);
+            spawnRing(item.x, item.y, pal.prismCore, 2.1, 0.36);
+            spawnRing(item.x, item.y, pal.prismMain, 1.5, 0.28);
+            spawnParticles(item.x, item.y, pal.prismLight, 20, 4.4, 'star', 2.5);
+            spawnFloatText(item.x, item.y, 'BURST!', pal.prismMain, true);
           }
           if (currentChain >= 4) {
             ritzMood = 'excited';
-            ritzSpeechEl.textContent = `わあっ！${currentChain}連鎖！！すごいっ！`;
+            ritzSpeechEl.textContent = `光のフルバースト！！${currentChain}連鎖っ！！`;
           }
           updateHud();
         } else if (ph.kind === 'bomb') {
-          let maxC = currentChain;
+          hitstopTimer = ph.fastBeat ? 0.028 : 0.045;
+          triggerFlash('#FED7AA', ph.fastBeat ? 0.24 : 0.36);
           for (const item of ph.items) {
             armedBombs.delete(`${item.x},${item.y}`);
             visualGrid[item.y][item.x] = '.';
-            maxC = Math.max(maxC, item.chain);
+            bumpCombo(item.chain);
             sound.playBomb(item.chain);
-            spawnRing(item.x, item.y, pal.bombBody, 2.05, 0.36);
-            spawnRing(item.x, item.y, pal.bombLight, 1.45, 0.25);
-            spawnParticles(item.x, item.y, pal.bombBody, 16, 4.2, 'circle');
-            spawnParticles(item.x, item.y, pal.bombLight, 10, 3.0, 'star');
+
+            // Light up all 9 tiles of the 3x3 blast zone!
+            for (let oy = -1; oy <= 1; oy++) {
+              for (let ox = -1; ox <= 1; ox++) {
+                const tx = item.x + ox, ty = item.y + oy;
+                if (tx >= 0 && tx < baseStage.w && ty >= 0 && ty < baseStage.h && baseStage.grid[ty][tx] !== '#') {
+                  spawnTileFlash(tx, ty, ox === 0 && oy === 0 ? '#FFFFFF' : '#FB923C', 0.36);
+                }
+              }
+            }
+            spawnRing(item.x, item.y, pal.bombBody, 2.35, 0.38);
+            spawnRing(item.x, item.y, '#FEF08A', 1.65, 0.26);
+            spawnCrossFlare(item.x, item.y, '#FFFFFF', 0.22);
+            spawnParticles(item.x, item.y, pal.bombBody, 18, 4.8, 'circle', 4.5);
+            spawnParticles(item.x, item.y, '#FEF08A', 12, 3.8, 'star', 3.0);
           }
           for (const ev of ph.events) {
             applyVisualEvent(ev);
-            if (ev.chain) maxC = Math.max(maxC, ev.chain);
           }
-          currentChain = maxC;
-          shakeTime = 0.2;
-          shakeMag = Math.min(9, 4.5 + ph.items.length * 1.5);
-          const anchor = ph.items[0];
-          if (anchor) spawnFloatText(anchor.x, anchor.y, `${currentChain} CHAIN!`, pal.bombBody, currentChain >= 5);
-          if (currentChain >= 5) {
+          shakeTime = 0.22;
+          shakeMag = Math.min(12, 6 + Math.min(currentChain, 20) * 0.25);
+          if (currentChain >= 8) {
             ritzMood = 'excited';
-            ritzSpeechEl.textContent = `ドドーン！${currentChain}連鎖の大爆発っ！`;
+            ritzSpeechEl.textContent = `ドドドーン！！${currentChain}連鎖の大爆発っ！！`;
           }
           updateHud();
         }
@@ -2312,47 +2475,67 @@
         const pal = getPalette();
         if (ev.type === 'crystal_break') {
           visualGrid[ev.y][ev.x] = '.';
-          currentChain = Math.max(currentChain, ev.chain);
+          bumpCombo(ev.chain);
           sound.playCrystal(ev.chain - 1, false);
-          spawnParticles(ev.x, ev.y, pal.crystalMain, 10, 3.0, 'shard');
-          spawnParticles(ev.x, ev.y, pal.crystalLight, 6, 2.1, 'star');
-          spawnRing(ev.x, ev.y, pal.crystalLight, 0.9, 0.22);
-          spawnFloatText(ev.x, ev.y, ev.chain >= 2 ? `${ev.chain} CHAIN!` : '+1', pal.crystalMain, ev.chain >= 6);
+          spawnTileFlash(ev.x, ev.y, pal.crystalLight, 0.24);
+          spawnParticles(ev.x, ev.y, pal.crystalMain, 12, 3.4, 'shard', 5.8);
+          spawnParticles(ev.x, ev.y, '#FFFFFF', 6, 2.5, 'star', 2.5);
+          spawnRing(ev.x, ev.y, pal.crystalLight, 1.05, 0.22);
+          if (ev.chain >= 6) {
+            shakeTime = Math.max(shakeTime, 0.08);
+            shakeMag = Math.max(shakeMag, 3.2);
+          }
+          spawnFloatText(ev.x, ev.y, ev.chain >= 3 ? `${ev.chain}!` : '+1', pal.crystalMain, ev.chain >= 10);
         } else if (ev.type === 'ice_crack') {
           visualGrid[ev.y][ev.x] = 'C';
-          currentChain = Math.max(currentChain, ev.chain);
+          bumpCombo(ev.chain);
           sound.playCrystal(ev.chain - 1, true);
-          spawnParticles(ev.x, ev.y, pal.iceOuter, 12, 3.2, 'shard');
-          spawnRing(ev.x, ev.y, pal.iceStroke, 0.95, 0.24);
+          spawnTileFlash(ev.x, ev.y, '#E0F2FE', 0.24);
+          spawnParticles(ev.x, ev.y, pal.iceOuter, 14, 3.6, 'shard', 6.0);
+          spawnRing(ev.x, ev.y, pal.iceStroke, 1.1, 0.24);
           spawnFloatText(ev.x, ev.y, 'CRACK!', pal.iceStroke, false);
         } else if (ev.type === 'bomb_arm') {
           armedBombs.add(`${ev.x},${ev.y}`);
-          spawnRing(ev.x, ev.y, pal.bombLight, 0.7, 0.16);
+          spawnRing(ev.x, ev.y, '#FEF08A', 0.85, 0.16);
         } else if (ev.type === 'prism_arm') {
           armedPrisms.add(`${ev.x},${ev.y}`);
-          spawnRing(ev.x, ev.y, pal.prismLight, 0.85, 0.18);
+          spawnRing(ev.x, ev.y, pal.prismLight, 0.95, 0.18);
         } else if (ev.type === 'mirror_bounce') {
           sound.playMirror();
-          bounceFlashes.push({ x: ev.x, y: ev.y, life: 0.22, maxLife: 0.22 });
-          spawnParticles(ev.x, ev.y, pal.mirrorShine, 7, 2.5, 'star');
+          hitstopTimer = Math.max(hitstopTimer, 0.022);
+          bounceFlashes.push({ x: ev.x, y: ev.y, life: 0.26, maxLife: 0.26 });
+          spawnCrossFlare(ev.x, ev.y, '#FFFFFF', 0.24);
+          spawnParticles(ev.x, ev.y, '#FEF08A', 10, 3.0, 'star', 2.0);
+          spawnRing(ev.x, ev.y, pal.mirrorShine, 0.9, 0.2);
         } else if (ev.type === 'portal_warp') {
           sound.playPortal();
-          spawnRing(ev.fromX, ev.fromY, pal.portalOuter, 0.95, 0.28);
-          spawnRing(ev.toX, ev.toY, pal.portalInner, 1.05, 0.3);
-          spawnParticles(ev.toX, ev.toY, pal.portalInner, 8, 2.4, 'circle');
+          spawnRing(ev.fromX, ev.fromY, pal.portalOuter, 1.15, 0.3);
+          spawnRing(ev.toX, ev.toY, pal.portalInner, 1.25, 0.32);
+          spawnCrossFlare(ev.toX, ev.toY, pal.portalInner, 0.24);
+          spawnParticles(ev.toX, ev.toY, pal.portalInner, 12, 3.0, 'star', 2.0);
         } else if (ev.type === 'stop') {
           if (ev.moverType === 'ritz') { visualRitz.x = ev.x; visualRitz.y = ev.y; }
           else if (ev.moverType === 'stone') {
             visualGrid[ev.y][ev.x] = 'O';
-            if (ev.hitWall) { sound.playStoneHit(); spawnParticles(ev.x, ev.y, pal.stoneLight, 4, 1.5, 'circle'); }
+            if (ev.hitWall) { sound.playStoneHit(); spawnParticles(ev.x, ev.y, pal.stoneLight, 5, 1.8, 'circle', 4); }
           }
         }
       }
 
       function completeCurrentPhase() {
         const ph = activeTimeline[timelineIdx];
+        const pal = getPalette();
         if (ph.kind === 'step') {
           for (const seg of ph.segs) {
+            // Leave glowing ribbon trail along traversed segment!
+            const tColor = seg.type === 'ritz' ? pal.ritzTrail : seg.type === 'stone' ? pal.stoneTrail : pal.sparkColor;
+            trails.push({
+              fx: seg.fx + 0.5, fy: seg.fy + 0.5,
+              tx: seg.tx + 0.5, ty: seg.ty + 0.5,
+              color: tColor,
+              width: seg.type === 'spark' ? 0.22 : 0.3,
+              life: 0.42, maxLife: 0.42,
+            });
             if (seg.type === 'ritz') {
               visualRitz.x = seg.warpTo ? seg.warpTo.x : seg.tx;
               visualRitz.y = seg.warpTo ? seg.warpTo.y : seg.ty;
@@ -2371,7 +2554,6 @@
       }
 
       function finishFireAnimation() {
-        mode = 'result';
         activeTimeline = null;
         activeMoversVisual = [];
         armedBombs.clear();
@@ -2385,8 +2567,17 @@
         const st = STAGES[currentStageIdx];
 
         if (rem === 0) {
+          // Juicy celebration beat BEFORE opening modal so player savors the finale!
+          mode = 'celebrating';
+          celebrateTimer = 0.55;
           ritzMood = 'clear';
-          sound.playClear();
+          sound.playFinishSparkle();
+          triggerFlash('#FEF9C3', 0.42);
+          spawnConfettiBurst(52);
+          spawnRing(visualRitz.x, visualRitz.y, '#FBBF24', 2.4, 0.48);
+          spawnParticles(visualRitz.x, visualRitz.y, '#67E8F9', 18, 4.4, 'star', 3.0);
+          spawnParticles(visualRitz.x, visualRitz.y, '#FBBF24', 16, 3.8, 'star', 3.0);
+
           saveData.cleared[st.id] = true;
           saveData.bestChain[st.id] = Math.max(saveData.bestChain[st.id] || 0, currentChain);
           saveData.maxStageUnlocked = Math.max(saveData.maxStageUnlocked || 1, Math.min(STAGES.length, st.id + 1));
@@ -2394,25 +2585,21 @@
           renderStagePills();
           renderGimmickGuide();
 
-          const pal = getPalette();
-          spawnParticles(visualRitz.x, visualRitz.y, pal.crystalLight, 14, 3.8, 'star');
-          spawnParticles(visualRitz.x, visualRitz.y, pal.sparkColor, 12, 3.2, 'star');
-
           const isLast = currentStageIdx === STAGES.length - 1;
           ritzSpeechEl.textContent = isLast
-            ? '全20ステージ完全制覇！！メガネがピカーン！'
-            : currentChain >= 8
-            ? `完璧っ！${currentChain}連鎖で一撃クリアだよ！！`
-            : 'やったね！狙い通りに全部つながったよ！';
-
-          showOverlay({ cleared: true, isLast, nextStage: !isLast ? STAGES[currentStageIdx + 1] : null });
+            ? '全20ステージ完全制覇！！メガネがピカーン！！'
+            : currentChain >= 15
+            ? `超爽快っ！！${currentChain}連鎖フィーバーで一撃クリア！！`
+            : `やったね！${currentChain}連鎖でキモチよく全部割れたよ！`;
+          updateHud();
         } else {
+          mode = 'result';
           ritzMood = 'oops';
           sound.playFail();
           ritzSpeechEl.textContent = `むむっ…宝石があと${rem}個！配置をちょこっと直そう！`;
           showOverlay({ cleared: false, remaining: rem });
+          updateHud();
         }
-        updateHud();
       }
 
       function showOverlay({ cleared, isLast, nextStage, remaining }) {
@@ -2423,7 +2610,7 @@
 
         if (cleared) {
           const areaClear = nextStage && nextStage.area !== st.area;
-          overlayEmojiEl.textContent = isLast ? '🏆' : areaClear ? '🎉' : currentChain >= 9 ? '🌟' : '✨';
+          overlayEmojiEl.textContent = isLast ? '🏆' : areaClear ? '🎉' : currentChain >= 15 ? '🌟' : '✨';
           overlayTitleEl.textContent = isLast
             ? 'ALL 20 STAGES CLEAR!'
             : areaClear
@@ -2431,7 +2618,7 @@
             : `STAGE ${st.id} CLEAR!`;
           overlayDescEl.textContent = isLast
             ? 'リッツと一緒に全20ステージの仕込み大連鎖を完全制覇しました！'
-            : `「${st.title}」を一撃で連鎖クリア！`;
+            : `「${st.title}」を ${currentChain} 連鎖で一撃クリア！`;
 
           if (nextStage && nextStage.intro && nextStage.intro.title.startsWith('新ギミック：')) {
             overlayNextUnlockEl.textContent = `NEW! 次エリアで「${nextStage.intro.title.replace('新ギミック：', '')}」が登場！`;
@@ -2458,7 +2645,7 @@
       }
 
       // =========================================================
-      // 9. CANVAS RENDERING (Little Glasses Girl Ritz + Previews)
+      // 9. CANVAS RENDERING (Trails, Flashes, Live Combo, Confetti, Ritz!)
       // =========================================================
       let tileSize = 52;
       let boardOffX = 0;
@@ -2466,7 +2653,7 @@
 
       function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
-        const cssW = Math.max(260, Math.round(rect.width || 420));
+        const cssW = Math.max(260, Math.round(rect.width || 400));
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(cssW * dpr);
         canvas.height = Math.round(cssW * dpr);
@@ -2510,8 +2697,15 @@
         c.save();
         c.translate(cx, cy);
         const bob = isDashing ? 0 : Math.sin(t * 4.2) * (size * 0.032);
-        const jump = mood === 'clear' ? -Math.abs(Math.sin(t * 7.5)) * (size * 0.12) : 0;
+        const jump = mood === 'clear' ? -Math.abs(Math.sin(t * 9.0)) * (size * 0.16) : 0;
         c.translate(0, bob + jump);
+
+        // Subtle squash & stretch while dashing for snappy velocity feel!
+        if (isDashing) {
+          if (Math.abs(dx) > 0) c.scale(1.14, 0.88);
+          else if (Math.abs(dy) > 0) c.scale(0.88, 1.14);
+        }
+
         const r = size * 0.42;
 
         if (!isPortrait) {
@@ -2523,16 +2717,13 @@
 
         // Red scarf
         c.fillStyle = '#E11D48';
-        c.beginPath();
-        c.ellipse(0, r * 0.62, r * 0.56, r * 0.34, 0, 0, Math.PI * 2);
-        c.fill();
+        c.beginPath(); c.ellipse(0, r * 0.62, r * 0.56, r * 0.34, 0, 0, Math.PI * 2); c.fill();
         const tailDir = dx !== 0 ? -Math.sign(dx) : -1;
         c.beginPath();
         c.moveTo(tailDir * r * 0.22, r * 0.56);
-        c.quadraticCurveTo(tailDir * r * 0.78, r * (0.48 + Math.sin(t * 10) * 0.08), tailDir * r * (isDashing ? 1.1 : 0.84), r * 0.74);
+        c.quadraticCurveTo(tailDir * r * 0.78, r * (0.48 + Math.sin(t * 12) * 0.1), tailDir * r * (isDashing ? 1.2 : 0.84), r * 0.74);
         c.lineTo(tailDir * r * 0.35, r * 0.82);
-        c.closePath();
-        c.fill();
+        c.closePath(); c.fill();
 
         // Bob hair
         c.fillStyle = '#6B3E2E';
@@ -2549,7 +2740,7 @@
         c.beginPath(); c.arc(lookX * 0.5, r * 0.02 + lookY * 0.4, r * 0.66, 0, Math.PI * 2); c.fill();
 
         // Cheeks
-        c.fillStyle = 'rgba(244, 114, 134, 0.38)';
+        c.fillStyle = 'rgba(244, 114, 134, 0.42)';
         c.beginPath();
         c.ellipse(-r * 0.38 + lookX * 0.6, r * 0.24 + lookY * 0.5, r * 0.14, r * 0.08, 0, 0, Math.PI * 2);
         c.ellipse(r * 0.38 + lookX * 0.6, r * 0.24 + lookY * 0.5, r * 0.14, r * 0.08, 0, 0, Math.PI * 2);
@@ -2563,7 +2754,6 @@
         c.lineTo(-r * 0.08, -r * 0.32); c.lineTo(-r * 0.34, -r * 0.12); c.lineTo(-r * 0.58, -r * 0.22);
         c.closePath(); c.fill();
 
-        // Hair highlight
         c.strokeStyle = 'rgba(255, 224, 196, 0.32)';
         c.lineWidth = Math.max(1.5, r * 0.09); c.lineCap = 'round';
         c.beginPath(); c.arc(0, -r * 0.14, r * 0.62, Math.PI * 1.22, Math.PI * 1.72); c.stroke();
@@ -2603,9 +2793,9 @@
         c.strokeStyle = '#9F3A3A'; c.lineWidth = Math.max(1.2, r * 0.07);
         c.beginPath();
         if (mood === 'clear' || mood === 'excited') {
-          c.fillStyle = '#F43F5E'; c.arc(lookX * 0.7, mouthY - r * 0.02, r * 0.12, 0, Math.PI); c.fill();
+          c.fillStyle = '#F43F5E'; c.arc(lookX * 0.7, mouthY - r * 0.02, r * 0.13, 0, Math.PI); c.fill();
         } else if (mood === 'dash') {
-          c.arc(lookX * 0.7, mouthY, r * 0.07, 0, Math.PI * 2); c.stroke();
+          c.arc(lookX * 0.7, mouthY, r * 0.075, 0, Math.PI * 2); c.stroke();
         } else if (mood === 'oops') {
           c.arc(lookX * 0.7, mouthY + r * 0.07, r * 0.09, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
         } else {
@@ -2614,12 +2804,11 @@
 
         // Signature big round glasses!
         const lensR = r * 0.255;
-        const leftLX = -eyeSep + lookX;
-        const rightLX = eyeSep + lookX;
-        c.fillStyle = mood === 'clear' || mood === 'excited' ? 'rgba(254, 249, 195, 0.36)' : 'rgba(224, 242, 254, 0.28)';
+        const leftLX = -eyeSep + lookX, rightLX = eyeSep + lookX;
+        c.fillStyle = mood === 'clear' || mood === 'excited' ? 'rgba(254, 249, 195, 0.42)' : 'rgba(224, 242, 254, 0.28)';
         c.beginPath(); c.arc(leftLX, eyeY, lensR, 0, Math.PI * 2); c.arc(rightLX, eyeY, lensR, 0, Math.PI * 2); c.fill();
 
-        c.strokeStyle = 'rgba(255, 255, 255, 0.82)'; c.lineWidth = Math.max(1.2, r * 0.065);
+        c.strokeStyle = 'rgba(255, 255, 255, 0.86)'; c.lineWidth = Math.max(1.2, r * 0.065);
         for (const lx of [leftLX, rightLX]) {
           c.beginPath(); c.moveTo(lx - lensR * 0.45, eyeY - lensR * 0.15); c.lineTo(lx - lensR * 0.1, eyeY - lensR * 0.5); c.stroke();
         }
@@ -2629,19 +2818,17 @@
         c.beginPath(); c.moveTo(leftLX + lensR, eyeY); c.lineTo(rightLX - lensR, eyeY); c.stroke();
 
         if (mood === 'clear' || mood === 'excited') {
-          const gs = 0.7 + 0.3 * Math.sin(t * 12);
+          const gs = 0.75 + 0.35 * Math.sin(t * 14);
           c.save(); c.translate(rightLX + lensR * 0.55, eyeY - lensR * 0.55);
-          drawStarPath(c, 0, 0, 4, r * 0.22 * gs, r * 0.06 * gs);
+          drawStarPath(c, 0, 0, 4, r * 0.26 * gs, r * 0.07 * gs);
           c.fillStyle = '#FFFFFF'; c.fill(); c.restore();
         }
         c.restore();
       }
 
       function drawCellObject(c, ch, gx, gy, pal, t, ghostAlpha = 1) {
-        const x = boardOffX + gx * tileSize;
-        const y = boardOffY + gy * tileSize;
-        const cx = x + tileSize / 2;
-        const cy = y + tileSize / 2;
+        const x = boardOffX + gx * tileSize, y = boardOffY + gy * tileSize;
+        const cx = x + tileSize / 2, cy = y + tileSize / 2;
         const s = tileSize;
 
         c.save();
@@ -2659,25 +2846,23 @@
         }
 
         if (ch === 'C' || ch === 'I') {
-          const pulse = 1 + Math.sin(t * 3.6 + gx * 0.9 + gy * 1.1) * 0.04;
-          const r = s * 0.32 * pulse;
+          const pulse = 1 + Math.sin(t * 3.8 + gx * 0.9 + gy * 1.1) * 0.05;
+          const r = s * 0.33 * pulse;
           c.translate(cx, cy);
           c.fillStyle = 'rgba(0,0,0,0.16)';
           c.beginPath(); c.ellipse(0, r * 0.85, r * 0.72, r * 0.25, 0, 0, Math.PI * 2); c.fill();
 
           c.beginPath(); c.moveTo(0, -r * 1.12); c.lineTo(r * 0.86, 0); c.lineTo(0, r * 1.02); c.lineTo(-r * 0.86, 0); c.closePath();
           c.fillStyle = pal.crystalMain; c.fill();
-
           c.beginPath(); c.moveTo(0, -r * 1.12); c.lineTo(r * 0.44, -r * 0.1); c.lineTo(0, r * 0.12); c.lineTo(-r * 0.44, -r * 0.1); c.closePath();
           c.fillStyle = pal.crystalLight; c.fill();
-
           c.beginPath(); c.moveTo(0, r * 0.12); c.lineTo(r * 0.86, 0); c.lineTo(0, r * 1.02); c.closePath();
           c.fillStyle = pal.crystalDark; c.globalAlpha = 0.45 * ghostAlpha; c.fill(); c.globalAlpha = ghostAlpha;
 
           if (ch === 'I') {
             const ir = s * 0.39;
             drawRoundedRect(c, -ir, -ir, ir * 2, ir * 2, s * 0.15);
-            c.fillStyle = 'rgba(186, 230, 253, 0.36)'; c.fill();
+            c.fillStyle = 'rgba(186, 230, 253, 0.38)'; c.fill();
             c.strokeStyle = pal.iceStroke; c.lineWidth = Math.max(2, s * 0.06); c.stroke();
             c.strokeStyle = '#FFFFFF'; c.lineWidth = 1.5;
             c.beginPath();
@@ -2690,22 +2875,21 @@
 
         if (ch === 'B') {
           const isArmed = armedBombs.has(`${gx},${gy}`);
-          const pulse = isArmed ? 1 + Math.sin(t * 36) * 0.14 : 1 + Math.sin(t * 3 + gx) * 0.03;
-          const r = s * 0.31 * pulse;
+          const pulse = isArmed ? 1 + Math.sin(t * 42) * 0.18 : 1 + Math.sin(t * 3.5 + gx) * 0.04;
+          const r = s * 0.32 * pulse;
           c.translate(cx, cy);
           c.fillStyle = 'rgba(0,0,0,0.2)';
           c.beginPath(); c.ellipse(0, r * 0.9, r * 0.75, r * 0.25, 0, 0, Math.PI * 2); c.fill();
 
           c.strokeStyle = pal.bombDark; c.lineWidth = Math.max(2, s * 0.055); c.lineCap = 'round';
           c.beginPath(); c.moveTo(r * 0.2, -r * 0.85); c.quadraticCurveTo(r * 0.65, -r * 1.25, r * 0.85, -r * 0.92); c.stroke();
-          const spR = r * (0.24 + Math.sin(t * 16 + gy) * 0.08);
+          const spR = r * (0.28 + Math.sin(t * 18 + gy) * 0.1);
           drawStarPath(c, r * 0.88, -r * 0.92, 4, spR, spR * 0.4);
           c.fillStyle = '#FEF08A'; c.fill();
 
           c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2);
           c.fillStyle = isArmed ? '#FEF08A' : pal.bombBody; c.fill();
           c.strokeStyle = pal.bombDark; c.lineWidth = Math.max(1.5, s * 0.05); c.stroke();
-
           c.fillStyle = pal.bombLight;
           c.beginPath(); c.ellipse(-r * 0.32, -r * 0.32, r * 0.26, r * 0.16, -0.6, 0, Math.PI * 2); c.fill();
           c.strokeStyle = isArmed ? pal.bombBody : '#FFF7ED'; c.lineWidth = Math.max(1.5, s * 0.055);
@@ -2713,14 +2897,11 @@
           c.restore(); return;
         }
 
-        if (ch === 'O') {
-          drawStone(c, cx, cy, s, pal);
-          c.restore(); return;
-        }
+        if (ch === 'O') { drawStone(c, cx, cy, s, pal); c.restore(); return; }
 
         if (ch === '/' || ch === '\\') {
           const flash = bounceFlashes.find((b) => b.x === gx && b.y === gy);
-          const scale = flash ? 1 + (flash.life / flash.maxLife) * 0.18 : 1;
+          const scale = flash ? 1 + (flash.life / flash.maxLife) * 0.24 : 1;
           c.translate(cx, cy); c.scale(scale, scale);
           c.rotate(ch === '/' ? -Math.PI / 4 : Math.PI / 4);
           const len = s * 0.78, thick = Math.max(7, s * 0.17);
@@ -2735,8 +2916,8 @@
 
         if (ch === 'P') {
           const isArmed = armedPrisms.has(`${gx},${gy}`);
-          const r = s * (isArmed ? 0.42 : 0.34);
-          c.translate(cx, cy); c.rotate(t * (isArmed ? 6 : 1.1));
+          const r = s * (isArmed ? 0.46 : 0.35);
+          c.translate(cx, cy); c.rotate(t * (isArmed ? 9 : 1.3));
           drawStarPath(c, 0, 0, 4, r, r * 0.42);
           c.fillStyle = isArmed ? '#FFFFFF' : pal.prismMain; c.fill();
           c.strokeStyle = pal.prismLight; c.lineWidth = Math.max(1.5, s * 0.05); c.stroke();
@@ -2751,7 +2932,7 @@
           c.strokeStyle = pal.portalOuter; c.lineWidth = Math.max(3, s * 0.09);
           c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke();
           c.strokeStyle = pal.portalInner; c.lineWidth = Math.max(2, s * 0.055);
-          c.setLineDash([r * 0.85, r * 0.55]); c.rotate(t * 2.4);
+          c.setLineDash([r * 0.85, r * 0.55]); c.rotate(t * 2.6);
           c.beginPath(); c.arc(0, 0, r * 0.66, 0, Math.PI * 2); c.stroke();
           c.setLineDash([]);
           c.fillStyle = 'rgba(125, 211, 252, 0.28)';
@@ -2760,9 +2941,11 @@
         c.restore();
       }
 
-      function drawStone(c, cx, cy, s, pal) {
+      function drawStone(c, cx, cy, s, pal, dx = 0, dy = 0) {
         const r = s * 0.34;
         c.save(); c.translate(cx, cy);
+        if (Math.abs(dx) > 0) c.scale(1.12, 0.9);
+        else if (Math.abs(dy) > 0) c.scale(0.9, 1.12);
         c.fillStyle = 'rgba(0,0,0,0.22)';
         c.beginPath(); c.ellipse(0, r * 0.88, r * 0.78, r * 0.25, 0, 0, Math.PI * 2); c.fill();
         c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2);
@@ -2770,19 +2953,20 @@
         c.strokeStyle = pal.stoneDark; c.lineWidth = Math.max(2, s * 0.055); c.stroke();
         c.strokeStyle = pal.stoneLight; c.lineWidth = Math.max(1.5, s * 0.045);
         c.beginPath(); c.arc(0, 0, r * 0.56, 0, Math.PI * 2); c.stroke();
-        c.fillStyle = 'rgba(255, 255, 255, 0.68)';
+        c.fillStyle = 'rgba(255, 255, 255, 0.72)';
         c.beginPath(); c.ellipse(-r * 0.3, -r * 0.3, r * 0.22, r * 0.13, -0.7, 0, Math.PI * 2); c.fill();
         c.restore();
       }
 
       function drawSpark(c, cx, cy, s, pal, dx, dy) {
         c.save(); c.translate(cx, cy); c.rotate(Math.atan2(dy, dx));
-        const grad = c.createLinearGradient(-s * 0.45, 0, s * 0.2, 0);
+        const grad = c.createLinearGradient(-s * 0.65, 0, s * 0.22, 0);
         grad.addColorStop(0, 'rgba(251, 191, 36, 0)');
-        grad.addColorStop(1, pal.sparkColor);
-        c.strokeStyle = grad; c.lineWidth = Math.max(5, s * 0.16); c.lineCap = 'round';
-        c.beginPath(); c.moveTo(-s * 0.42, 0); c.lineTo(s * 0.12, 0); c.stroke();
-        drawStarPath(c, s * 0.12, 0, 4, s * 0.24, s * 0.09);
+        grad.addColorStop(0.55, pal.sparkColor);
+        grad.addColorStop(1, '#FFFFFF');
+        c.strokeStyle = grad; c.lineWidth = Math.max(6, s * 0.2); c.lineCap = 'round';
+        c.beginPath(); c.moveTo(-s * 0.6, 0); c.lineTo(s * 0.14, 0); c.stroke();
+        drawStarPath(c, s * 0.14, 0, 4, s * 0.28, s * 0.1);
         c.fillStyle = '#FFFFFF'; c.fill();
         c.restore();
       }
@@ -2790,30 +2974,21 @@
       function drawBombPreviewZone(c, gx, gy) {
         const x0 = Math.max(0, gx - 1), y0 = Math.max(0, gy - 1);
         const x1 = Math.min(baseStage.w - 1, gx + 1), y1 = Math.min(baseStage.h - 1, gy + 1);
-        const rx = boardOffX + x0 * tileSize + 2;
-        const ry = boardOffY + y0 * tileSize + 2;
-        const rw = (x1 - x0 + 1) * tileSize - 4;
-        const rh = (y1 - y0 + 1) * tileSize - 4;
+        const rx = boardOffX + x0 * tileSize + 2, ry = boardOffY + y0 * tileSize + 2;
+        const rw = (x1 - x0 + 1) * tileSize - 4, rh = (y1 - y0 + 1) * tileSize - 4;
         c.save();
         drawRoundedRect(c, rx, ry, rw, rh, 10);
-        c.fillStyle = 'rgba(249, 115, 22, 0.13)';
-        c.fill();
-        c.strokeStyle = 'rgba(249, 115, 22, 0.78)';
-        c.lineWidth = 2;
-        c.setLineDash([6, 4]);
-        c.stroke();
-        c.setLineDash([]);
-        c.restore();
+        c.fillStyle = 'rgba(249, 115, 22, 0.14)'; c.fill();
+        c.strokeStyle = 'rgba(249, 115, 22, 0.78)'; c.lineWidth = 2; c.setLineDash([6, 4]); c.stroke();
+        c.setLineDash([]); c.restore();
       }
 
       function drawPrismPreviewLines(c, gx, gy) {
         c.save();
-        c.strokeStyle = 'rgba(16, 185, 129, 0.65)';
+        c.strokeStyle = 'rgba(16, 185, 129, 0.68)';
         c.lineWidth = Math.max(2.5, tileSize * 0.07);
-        c.setLineDash([5, 5]);
-        c.lineDashOffset = -timeSec * 30;
-        const sx = boardOffX + (gx + 0.5) * tileSize;
-        const sy = boardOffY + (gy + 0.5) * tileSize;
+        c.setLineDash([5, 5]); c.lineDashOffset = -timeSec * 32;
+        const sx = boardOffX + (gx + 0.5) * tileSize, sy = boardOffY + (gy + 0.5) * tileSize;
         for (const d of ALL_DIRS) {
           let tx = gx, ty = gy;
           for (let step = 0; step < 12; step++) {
@@ -2822,14 +2997,12 @@
             tx = nx; ty = ny;
           }
           if (tx !== gx || ty !== gy) {
-            c.beginPath();
-            c.moveTo(sx, sy);
+            c.beginPath(); c.moveTo(sx, sy);
             c.lineTo(boardOffX + (tx + 0.5) * tileSize, boardOffY + (ty + 0.5) * tileSize);
             c.stroke();
           }
         }
-        c.setLineDash([]);
-        c.restore();
+        c.setLineDash([]); c.restore();
       }
 
       function drawRitzLaunchArrow(c) {
@@ -2839,53 +3012,108 @@
         const ax = boardOffX + (visualRitz.x + 0.5) * tileSize + d0.dx * (tileSize * 0.68 + pulse);
         const ay = boardOffY + (visualRitz.y + 0.5) * tileSize + d0.dy * (tileSize * 0.68 + pulse);
         const rad = tileSize * 0.16;
+        c.save();
+        c.translate(ax, ay); c.rotate(Math.atan2(d0.dy, d0.dx));
+        c.fillStyle = '#0EA5B7'; c.strokeStyle = '#FFFFFF'; c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(rad * 1.1, 0); c.lineTo(-rad * 0.7, -rad * 0.85);
+        c.lineTo(-rad * 0.35, 0); c.lineTo(-rad * 0.7, rad * 0.85);
+        c.closePath(); c.fill(); c.stroke();
+        c.restore();
+      }
+
+      function drawLiveComboBanner(c, cssW) {
+        if (currentChain < 2 || comboBannerLife <= 0) return;
+        const alpha = Math.min(1, comboBannerLife * 2.2);
+        const scale = comboPopScale;
+        let tierLabel = 'CHAIN!';
+        let fillCol = '#22D3EE';
+        if (currentChain >= 20) { tierLabel = 'FEVER!!!'; fillCol = '#F43F5E'; }
+        else if (currentChain >= 14) { tierLabel = 'AMAZING!!'; fillCol = '#F97316'; }
+        else if (currentChain >= 8) { tierLabel = 'GREAT!'; fillCol = '#FBBF24'; }
+        else if (currentChain >= 5) { tierLabel = 'NICE!'; fillCol = '#34D399'; }
 
         c.save();
-        c.translate(ax, ay);
-        c.rotate(Math.atan2(d0.dy, d0.dx));
-        c.fillStyle = '#0EA5B7';
-        c.strokeStyle = '#FFFFFF';
-        c.lineWidth = 2;
-        c.beginPath();
-        c.moveTo(rad * 1.1, 0);
-        c.lineTo(-rad * 0.7, -rad * 0.85);
-        c.lineTo(-rad * 0.35, 0);
-        c.lineTo(-rad * 0.7, rad * 0.85);
-        c.closePath();
-        c.fill();
-        c.stroke();
+        c.globalAlpha = alpha;
+        c.translate(cssW / 2, 30);
+        c.scale(scale, scale);
+
+        const text = `${currentChain} ${tierLabel}`;
+        c.font = '900 22px system-ui, -apple-system, sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.lineWidth = 5;
+        c.strokeStyle = 'rgba(15, 23, 42, 0.9)';
+        c.strokeText(text, 0, 0);
+        c.fillStyle = fillCol;
+        c.fillText(text, 0, 0);
         c.restore();
       }
 
       function renderFrame(dt) {
         timeSec += dt;
 
-        if (mode === 'running' && activeTimeline && timelineIdx < activeTimeline.length) {
+        // Hitstop freezes timeline progression momentarily while keeping sparks & shake alive!
+        if (hitstopTimer > 0) {
+          hitstopTimer = Math.max(0, hitstopTimer - dt);
+        } else if (mode === 'running' && activeTimeline && timelineIdx < activeTimeline.length) {
           const ph = activeTimeline[timelineIdx];
-          const dur = ph.kind === 'step' ? STEP_DUR : ph.kind === 'prism' ? PRISM_DUR : BOMB_DUR;
+          const dur = ph.kind === 'step' ? STEP_DUR : ph.kind === 'prism' ? PRISM_DUR : ph.fastBeat ? BOMB_FAST_DUR : BOMB_DUR;
           phaseElapsed += dt;
           if (phaseElapsed >= dur) completeCurrentPhase();
+        } else if (mode === 'celebrating') {
+          celebrateTimer -= dt;
+          if (celebrateTimer <= 0) {
+            mode = 'result';
+            sound.playClear();
+            const isLast = currentStageIdx === STAGES.length - 1;
+            showOverlay({ cleared: true, isLast, nextStage: !isLast ? STAGES[currentStageIdx + 1] : null });
+            updateHud();
+          }
         }
 
+        // Decay juice effects
         if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+        if (screenFlashAlpha > 0) screenFlashAlpha = Math.max(0, screenFlashAlpha - dt * 2.1);
+        if (comboPopScale > 1) comboPopScale = Math.max(1, comboPopScale - dt * 3.4);
+        if (comboBannerLife > 0 && mode !== 'running') comboBannerLife = Math.max(0, comboBannerLife - dt);
+
+        for (let i = trails.length - 1; i >= 0; i--) {
+          trails[i].life -= dt; if (trails[i].life <= 0) trails.splice(i, 1);
+        }
+        for (let i = tileFlashes.length - 1; i >= 0; i--) {
+          tileFlashes[i].life -= dt; if (tileFlashes[i].life <= 0) tileFlashes.splice(i, 1);
+        }
+        for (let i = crossFlares.length - 1; i >= 0; i--) {
+          crossFlares[i].life -= dt; if (crossFlares[i].life <= 0) crossFlares.splice(i, 1);
+        }
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i]; p.life -= dt;
           if (p.life <= 0) { particles.splice(i, 1); continue; }
-          p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.94; p.vy *= 0.94; p.rot += p.vrot * dt;
+          p.vy += (p.g || 0) * dt;
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          p.vx *= 0.95; p.rot += p.vrot * dt;
         }
         for (let i = rings.length - 1; i >= 0; i--) {
           rings[i].life -= dt; if (rings[i].life <= 0) rings.splice(i, 1);
         }
         for (let i = floatTexts.length - 1; i >= 0; i--) {
-          floatTexts[i].life -= dt; floatTexts[i].y -= dt * 0.85;
+          floatTexts[i].life -= dt; floatTexts[i].y -= dt * 0.95;
           if (floatTexts[i].life <= 0) floatTexts.splice(i, 1);
         }
         for (let i = bounceFlashes.length - 1; i >= 0; i--) {
           bounceFlashes[i].life -= dt; if (bounceFlashes[i].life <= 0) bounceFlashes.splice(i, 1);
         }
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const cf = confetti[i]; cf.life -= dt;
+          if (cf.life <= 0) { confetti.splice(i, 1); continue; }
+          cf.vy += 420 * dt;
+          cf.x += cf.vx * dt; cf.y += cf.vy * dt;
+          cf.vx *= 0.985; cf.rot += cf.vrot * dt;
+        }
 
         const pal = getPalette();
-        const cssW = canvas.clientWidth || 420;
+        const cssW = canvas.clientWidth || 400;
         ctx.clearRect(0, 0, cssW, cssW);
 
         drawRoundedRect(ctx, 0, 0, cssW, cssW, 14);
@@ -2896,43 +3124,44 @@
 
         ctx.save();
         if (shakeTime > 0) {
-          const k = shakeTime / 0.2;
+          const k = Math.min(1, shakeTime / 0.18);
           ctx.translate((Math.random() - 0.5) * shakeMag * k, (Math.random() - 0.5) * shakeMag * k);
         }
 
         // Floor tiles
         for (let y = 0; y < baseStage.h; y++) {
           for (let x = 0; x < baseStage.w; x++) {
-            const tx = boardOffX + x * tileSize;
-            const ty = boardOffY + y * tileSize;
+            const tx = boardOffX + x * tileSize, ty = boardOffY + y * tileSize;
             ctx.fillStyle = (x + y) % 2 === 0 ? pal.tileA : pal.tileB;
             ctx.fillRect(tx, ty, tileSize, tileSize);
-            ctx.strokeStyle = pal.tileStroke;
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = pal.tileStroke; ctx.lineWidth = 1;
             ctx.strokeRect(tx + 0.5, ty + 0.5, tileSize - 1, tileSize - 1);
           }
         }
 
-        // Highlight player-placed cells in edit mode + bomb/prism range previews
+        // Glowing 3x3 blast & hit tile flashes
+        for (const tf of tileFlashes) {
+          const a = Math.max(0, tf.life / tf.maxLife);
+          ctx.save();
+          ctx.globalAlpha = a * 0.72;
+          ctx.fillStyle = tf.color;
+          drawRoundedRect(ctx, boardOffX + tf.x * tileSize + 2, boardOffY + tf.y * tileSize + 2, tileSize - 4, tileSize - 4, 6);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Player-placed highlights + previews in edit mode
         if (mode === 'edit') {
           for (const [key, item] of placedMap.entries()) {
             const [px, py] = key.split(',').map(Number);
-            const tx = boardOffX + px * tileSize + 2;
-            const ty = boardOffY + py * tileSize + 2;
-            drawRoundedRect(ctx, tx, ty, tileSize - 4, tileSize - 4, 8);
-            ctx.fillStyle = pal.placedTileBg;
-            ctx.fill();
-            ctx.strokeStyle = pal.placedTileStroke;
-            ctx.lineWidth = 1.8;
-            ctx.setLineDash([4, 3]);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
+            drawRoundedRect(ctx, boardOffX + px * tileSize + 2, boardOffY + py * tileSize + 2, tileSize - 4, tileSize - 4, 8);
+            ctx.fillStyle = pal.placedTileBg; ctx.fill();
+            ctx.strokeStyle = pal.placedTileStroke; ctx.lineWidth = 1.8;
+            ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
             if (item.toolKey === 'bomb') drawBombPreviewZone(ctx, px, py);
             if (item.toolKey === 'prism') drawPrismPreviewLines(ctx, px, py);
           }
 
-          // Hover ghost preview on empty cells
           if (hoverCell) {
             const { x: hx, y: hy } = hoverCell;
             const isFree =
@@ -2951,23 +3180,38 @@
             }
           }
 
-          // Hint highlight cell!
           if (activeHint) {
-            const tx = boardOffX + activeHint.x * tileSize + 2;
-            const ty = boardOffY + activeHint.y * tileSize + 2;
+            const tx = boardOffX + activeHint.x * tileSize + 2, ty = boardOffY + activeHint.y * tileSize + 2;
             const pulse = 0.55 + 0.35 * Math.sin(timeSec * 7);
             ctx.save();
             drawRoundedRect(ctx, tx, ty, tileSize - 4, tileSize - 4, 9);
-            ctx.fillStyle = `rgba(249, 115, 22, ${0.18 * pulse})`;
-            ctx.fill();
-            ctx.strokeStyle = `rgba(234, 88, 12, ${0.5 + 0.5 * pulse})`;
-            ctx.lineWidth = 2.6;
-            ctx.stroke();
+            ctx.fillStyle = `rgba(249, 115, 22, ${0.18 * pulse})`; ctx.fill();
+            ctx.strokeStyle = `rgba(234, 88, 12, ${0.5 + 0.5 * pulse})`; ctx.lineWidth = 2.6; ctx.stroke();
             ctx.restore();
             if (!placedMap.has(`${activeHint.x},${activeHint.y}`)) {
               drawCellObject(ctx, activeHint.type, activeHint.x, activeHint.y, pal, timeSec, 0.36);
             }
           }
+        }
+
+        // Glowing ribbon trails left by Ritz, Stones, and Prism Sparks!
+        for (const tr of trails) {
+          const a = Math.max(0, tr.life / tr.maxLife);
+          ctx.save();
+          ctx.globalAlpha = a * 0.72;
+          ctx.strokeStyle = tr.color;
+          ctx.lineWidth = Math.max(4, tr.width * tileSize * a);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(boardOffX + tr.fx * tileSize, boardOffY + tr.fy * tileSize);
+          ctx.lineTo(boardOffX + tr.tx * tileSize, boardOffY + tr.ty * tileSize);
+          ctx.stroke();
+          // White hot inner core
+          ctx.globalAlpha = a * 0.55;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = Math.max(2, tr.width * tileSize * a * 0.38);
+          ctx.stroke();
+          ctx.restore();
         }
 
         // Grid objects
@@ -2978,7 +3222,7 @@
           }
         }
 
-        // Moving entities
+        // Moving entities + live afterimage!
         let ritzMoving = false;
         if (mode === 'running' && activeTimeline && timelineIdx < activeTimeline.length && activeTimeline[timelineIdx].kind === 'step') {
           const prog = Math.min(1, phaseElapsed / STEP_DUR);
@@ -2987,11 +3231,24 @@
             const iy = seg.fy + (seg.ty - seg.fy) * prog;
             const px = boardOffX + (ix + 0.5) * tileSize;
             const py = boardOffY + (iy + 0.5) * tileSize;
+
+            // Live speed-glow behind active mover
+            ctx.save();
+            ctx.globalAlpha = 0.55;
+            ctx.strokeStyle = seg.type === 'ritz' ? pal.ritzTrail : seg.type === 'stone' ? pal.stoneTrail : pal.sparkColor;
+            ctx.lineWidth = Math.max(5, tileSize * 0.26);
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(boardOffX + (seg.fx + 0.5) * tileSize, boardOffY + (seg.fy + 0.5) * tileSize);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+            ctx.restore();
+
             if (seg.type === 'ritz') {
               ritzMoving = true;
-              drawRitzCharacter(ctx, px, py, tileSize, { dx: seg.dx, dy: seg.dy, mood: currentChain >= 4 ? 'excited' : 'dash', t: timeSec, isDashing: true });
+              drawRitzCharacter(ctx, px, py, tileSize, { dx: seg.dx, dy: seg.dy, mood: currentChain >= 5 ? 'excited' : 'dash', t: timeSec, isDashing: true });
             } else if (seg.type === 'stone') {
-              drawStone(ctx, px, py, tileSize, pal);
+              drawStone(ctx, px, py, tileSize, pal, seg.dx, seg.dy);
             } else if (seg.type === 'spark') {
               drawSpark(ctx, px, py, tileSize, pal, seg.dx, seg.dy);
             }
@@ -3005,52 +3262,94 @@
           drawRitzLaunchArrow(ctx);
         }
 
+        // Cross flares (mirror bounces, impacts, explosions)
+        for (const fl of crossFlares) {
+          const a = Math.max(0, fl.life / fl.maxLife);
+          const cx = boardOffX + fl.x * tileSize, cy = boardOffY + fl.y * tileSize;
+          const arm = tileSize * (0.45 + (1 - a) * 0.55);
+          ctx.save();
+          ctx.globalAlpha = a;
+          ctx.translate(cx, cy);
+          ctx.strokeStyle = fl.color;
+          ctx.lineWidth = Math.max(2, 5 * a);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-arm, 0); ctx.lineTo(arm, 0);
+          ctx.moveTo(0, -arm); ctx.lineTo(0, arm);
+          ctx.stroke();
+          ctx.restore();
+        }
+
         // Shockwave rings
         for (const rg of rings) {
           const p = 1 - rg.life / rg.maxLife;
           ctx.save();
           ctx.globalAlpha = Math.max(0, 1 - p);
           ctx.strokeStyle = rg.color;
-          ctx.lineWidth = Math.max(2, (1 - p) * 6);
+          ctx.lineWidth = Math.max(2, (1 - p) * 7);
           ctx.beginPath();
           ctx.arc(boardOffX + rg.x * tileSize, boardOffY + rg.y * tileSize, rg.maxR * p * tileSize, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
         }
 
-        // Particles
+        // Physical particles
         for (const pt of particles) {
           const alpha = Math.max(0, pt.life / pt.maxLife);
-          const px = boardOffX + pt.x * tileSize;
-          const py = boardOffY + pt.y * tileSize;
+          const px = boardOffX + pt.x * tileSize, py = boardOffY + pt.y * tileSize;
           const sz = pt.size * tileSize;
           ctx.save();
           ctx.globalAlpha = alpha;
           ctx.translate(px, py); ctx.rotate(pt.rot);
           ctx.fillStyle = pt.color;
-          if (pt.shape === 'star') { drawStarPath(ctx, 0, 0, 4, sz * 1.2, sz * 0.45); ctx.fill(); }
+          if (pt.shape === 'star') { drawStarPath(ctx, 0, 0, 4, sz * 1.25, sz * 0.45); ctx.fill(); }
           else if (pt.shape === 'shard') {
-            ctx.beginPath(); ctx.moveTo(0, -sz); ctx.lineTo(sz * 0.7, 0); ctx.lineTo(0, sz); ctx.lineTo(-sz * 0.7, 0); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(0, -sz); ctx.lineTo(sz * 0.72, 0); ctx.lineTo(0, sz); ctx.lineTo(-sz * 0.72, 0); ctx.closePath(); ctx.fill();
           } else {
-            ctx.beginPath(); ctx.arc(0, 0, sz * 0.75, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(0, 0, sz * 0.78, 0, Math.PI * 2); ctx.fill();
           }
           ctx.restore();
         }
 
-        // Floating chain texts
+        // Floating micro texts
         for (const ft of floatTexts) {
-          const alpha = Math.min(1, (ft.life / ft.maxLife) * 1.6);
-          const px = boardOffX + ft.x * tileSize;
-          const py = boardOffY + ft.y * tileSize;
+          const alpha = Math.min(1, (ft.life / ft.maxLife) * 1.7);
+          const px = boardOffX + ft.x * tileSize, py = boardOffY + ft.y * tileSize;
           ctx.save();
           ctx.globalAlpha = alpha;
-          ctx.font = `800 ${ft.big ? 16 : 13}px system-ui, -apple-system, sans-serif`;
+          ctx.font = `900 ${ft.big ? 17 : 13}px system-ui, -apple-system, sans-serif`;
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.lineWidth = 3.5; ctx.strokeStyle = pal.textFloatStroke; ctx.strokeText(ft.text, px, py);
           ctx.fillStyle = ft.color || pal.textFloat; ctx.fillText(ft.text, px, py);
           ctx.restore();
         }
+
+        // Screen-wide confetti on clear!
+        for (const cf of confetti) {
+          const alpha = Math.min(1, (cf.life / cf.maxLife) * 2);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(cf.x, cf.y); ctx.rotate(cf.rot);
+          ctx.fillStyle = cf.color;
+          if (cf.star) { drawStarPath(ctx, 0, 0, 5, cf.size, cf.size * 0.45); ctx.fill(); }
+          else { ctx.fillRect(-cf.size * 0.6, -cf.size * 0.35, cf.size * 1.2, cf.size * 0.7); }
+          ctx.restore();
+        }
+
         ctx.restore();
+
+        // Screen flash overlay (for explosive punch!)
+        if (screenFlashAlpha > 0) {
+          ctx.save();
+          ctx.globalAlpha = screenFlashAlpha;
+          drawRoundedRect(ctx, 0, 0, cssW, cssW, 14);
+          ctx.fillStyle = screenFlashColor;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Live bouncing Combo Counter at top of board!
+        drawLiveComboBanner(ctx, cssW);
 
         // Portrait
         pCtx.clearRect(0, 0, 52, 52);
@@ -3115,7 +3414,7 @@
             const rem = pendingFinalState ? countTargets(pendingFinalState) : 1;
             if (rem === 0) loadStage(currentStageIdx + 1 < STAGES.length ? currentStageIdx + 1 : 0);
             else returnToEdit();
-          } else {
+          } else if (mode === 'edit' || mode === 'result') {
             fireRitz();
           }
         } else if (k === 'h') {
