@@ -87,45 +87,156 @@
     }
     .pop { animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Clean Single-Column Centered Shell (Wider 8x7 Board) */
-    .shell {
+    /* Menu Screen (Launch Mode Picker) */
+    .menu-screen {
       width: 100%;
-      max-width: 600px;
-      padding: 10px 14px 18px;
+      max-width: 480px;
+      padding: 28px 16px 28px;
+      margin: auto 0;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 16px;
     }
 
-    /* Mode Switcher (Puzzle / Score) */
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 13px;
-      background: var(--surface-2);
+    .menu-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 18px 16px 14px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .menu-portrait {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      background: var(--bg);
       border: 1px solid var(--line);
     }
 
-    .mode-tab {
-      height: 32px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
+    .menu-title {
+      margin: 2px 0 0;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .menu-sub {
+      margin: 0;
+      font-size: 12px;
       color: var(--muted);
-      font-size: 13px;
+    }
+
+    .menu-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-card {
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .menu-card:hover { background: var(--surface-2); }
+
+    .menu-card.is-primary {
+      background: var(--primary);
+      color: var(--primary-ink);
+      border-color: var(--primary);
+      padding: 18px 16px;
+    }
+    .menu-card.is-primary:hover { background: var(--primary-hover); }
+
+    .menu-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .menu-card-title {
+      font-size: 16px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
+      gap: 7px;
     }
-    .mode-tab:hover:not(.is-active) { color: var(--ink); }
-    .mode-tab.is-active {
+
+    .menu-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      letter-spacing: 0.04em;
+    }
+    .menu-card:not(.is-primary) .menu-badge {
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .menu-card-desc {
+      margin: 0;
+      font-size: 12px;
+      opacity: 0.88;
+      line-height: 1.45;
+    }
+    .menu-card:not(.is-primary) .menu-card-desc { color: var(--muted); opacity: 1; }
+
+    .menu-card-stats {
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .menu-card:not(.is-primary) .menu-card-stats { color: var(--ink); }
+
+    .menu-utils {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .menu-util-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
       background: var(--surface);
-      color: var(--ink);
       box-shadow: var(--shadow);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .menu-util-btn:hover { background: var(--surface-2); }
+
+    /* Expanded Gameplay Shell (Wide Board Focus) */
+    .shell {
+      width: 100%;
+      max-width: 760px;
+      padding: 8px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     /* Top Bar */
@@ -135,6 +246,29 @@
       justify-content: space-between;
       gap: 8px;
     }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .menu-back-btn {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .menu-back-btn:hover { background: var(--surface-2); }
 
     .score-bar {
       height: 36px;
@@ -164,7 +298,7 @@
     }
 
     .nav-arrow {
-      width: 32px;
+      width: 30px;
       height: 36px;
       border: none;
       background: transparent;
@@ -198,6 +332,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -218,18 +353,18 @@
     .ritz-strip {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 11px;
-      border-radius: 14px;
+      gap: 9px;
+      padding: 6px 10px;
+      border-radius: 13px;
       background: var(--surface);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
     }
 
     .portrait {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
       background: var(--bg);
       border: 1px solid var(--line);
       flex-shrink: 0;
@@ -268,7 +403,7 @@
     .mini-stats .dim { color: var(--muted); font-weight: 600; }
 
     .speech {
-      margin: 2px 0 0;
+      margin: 1px 0 0;
       font-size: 12px;
       color: var(--muted);
       white-space: nowrap;
@@ -276,60 +411,32 @@
       text-overflow: ellipsis;
     }
 
-    /* Puzzle Deduction Bar (Remaining Color Counts + Stage Tag) */
-    .deduce-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 0 2px;
-      min-height: 24px;
-    }
-
-    .deduce-chips {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .dchip {
-      height: 22px;
-      padding: 0 7px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      font-weight: 800;
+    /* Score Attack Target Sum Badge */
+    .target-sum-badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-    }
-    .dchip.is-four {
-      border-color: #D97706;
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-    }
-    .dchip-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
-
-    .stage-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--surface-2);
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
+      background: var(--warn-bg);
+      border: 1.5px solid #D97706;
+      color: var(--warn-ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .target-sum-badge b {
+      font-size: 14px;
+      line-height: 1;
+    }
+    .target-sum-badge.is-hit {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 4px rgba(232, 183, 56, 0.35);
     }
 
-    /* Main Board */
+    /* Main Board (Maximized 8x7) */
     .board-wrap {
       position: relative;
       width: 100%;
@@ -338,7 +445,7 @@
     }
 
     #gameCanvas {
-      width: min(100%, max(280px, calc((100dvh - 306px) * 8 / 7)));
+      width: min(100%, max(280px, calc((100dvh - 196px) * 8 / 7)));
       margin: 0 auto;
       aspect-ratio: 8 / 7;
       border-radius: 18px;
@@ -423,9 +530,9 @@
 
     .moves-pill {
       flex: 1;
-      height: 46px;
+      height: 42px;
       padding: 0 13px;
-      border-radius: 13px;
+      border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--surface);
       box-shadow: var(--shadow);
@@ -442,14 +549,14 @@
     .moves-pill.is-zero .moves-label { color: var(--warn-ink); }
     .moves-num {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
     }
 
     .dock-btn {
-      height: 46px;
+      height: 42px;
       padding: 0 14px;
-      border-radius: 13px;
+      border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--surface);
       box-shadow: var(--shadow);
@@ -598,32 +705,51 @@
   </style>
 </head>
 <body>
-  <div class="shell">
-    <!-- Mode Tabs: Puzzle / Score -->
-    <nav class="mode-tabs" role="tablist" aria-label="ゲームモード">
-      <button id="tabPuzzle" type="button" role="tab" aria-selected="true" class="press mode-tab is-active">パズル（全20面）</button>
-      <button id="tabScore" type="button" role="tab" aria-selected="false" class="press mode-tab">スコアアタック</button>
-    </nav>
+  <!-- Launch Title & Mode Select Menu -->
+  <section id="menuScreen" class="menu-screen pop" aria-label="メインメニュー">
+    <div class="menu-hero">
+      <canvas id="menuRitzCanvas" width="84" height="84" class="menu-portrait" aria-label="リッツ"></canvas>
+      <h1 class="menu-title">リッツの詰めチェイン</h1>
+      <p class="menu-sub">数字つき宝石で「目標ピッタリ」を狙う落下連鎖パズル</p>
+    </div>
 
-    <!-- Compact Top Bar -->
+    <div class="menu-cards">
+      <button id="btnStartScore" type="button" class="press menu-card is-primary">
+        <div class="menu-card-head">
+          <span class="menu-card-title">▶ スコアアタックをはじめる</span>
+          <span class="menu-badge">8×7 計算×連鎖</span>
+        </div>
+        <p class="menu-card-desc">時間制限なしの20手スタート。同じ色でそろえた数字の合計を「目標」ピッタリにすると大ボーナス＆残り手数+1。3連鎖以上でも手数が増えます。</p>
+        <div class="menu-card-stats">
+          <span>BEST <span id="menuBestScore">0</span></span>
+          <span>MAX <span id="menuBestChain">0</span> 連鎖</span>
+          <span>ピッタリ最高 <span id="menuBestTargets">0</span> 回</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="menu-utils">
+      <button id="btnMenuMute" type="button" class="press menu-util-btn">🔊 効果音 ON</button>
+      <button id="btnMenuHelp" type="button" class="press menu-util-btn">? あそびかた</button>
+      <button id="btnMenuTheme" type="button" class="press menu-util-btn">🌙 テーマ</button>
+    </div>
+  </section>
+
+  <!-- Main Gameplay Screen (Wide 8x7 Score Attack Board) -->
+  <div id="gameScreen" class="shell is-score hidden">
+    <!-- Compact Single-Row Top Bar -->
     <header class="topbar">
-      <div id="stagePicker" class="stage-picker">
-        <button id="btnPrevStage" type="button" class="press nav-arrow" title="前のステージ" aria-label="前のステージ">◀</button>
-        <button id="btnOpenStages" type="button" class="press stage-trigger" title="ステージ一覧を開く">
-          <span id="stageTriggerText">STAGE 1 / 20</span>
-          <span class="caret">▾</span>
-        </button>
-        <button id="btnNextStage" type="button" class="press nav-arrow" title="次のステージ" aria-label="次のステージ">▶</button>
-      </div>
+      <div class="topbar-left">
+        <button id="btnMenu" type="button" class="press menu-back-btn" title="メニューへ戻る" aria-label="メニューへ戻る">← メニュー</button>
 
-      <div id="scoreBar" class="score-bar hidden">
-        <span><span class="dim">SCORE</span><span id="scoreVal">0</span></span>
-        <span class="score-sep"></span>
-        <span><span class="dim">BEST</span><span id="bestScoreVal">0</span></span>
+        <div id="scoreBar" class="score-bar">
+          <span><span class="dim">SCORE</span><span id="scoreVal">0</span></span>
+          <span class="score-sep"></span>
+          <span><span class="dim">BEST</span><span id="bestScoreVal">0</span></span>
+        </div>
       </div>
 
       <div class="top-actions">
-        <button id="btnHint" type="button" class="press icon-btn" title="ヒントを見る (H)" aria-label="ヒント">💡</button>
         <button id="btnMute" type="button" class="press icon-btn" title="効果音 ON/OFF" aria-label="効果音切替">🔊</button>
         <button id="btnHelp" type="button" class="press icon-btn" title="あそびかた・ギミック図鑑" aria-label="ヘルプ">?</button>
         <button id="btnTheme" type="button" class="press icon-btn" title="テーマ切替" aria-label="テーマ切替">🌙</button>
@@ -635,49 +761,44 @@
       <canvas id="ritzPortrait" width="52" height="52" class="portrait" aria-label="リッツ"></canvas>
       <div class="ritz-info">
         <div class="ritz-title-row">
-          <h1 id="stageTitle" class="stage-name">1. はじめての2連鎖</h1>
+          <h1 id="stageTitle" class="stage-name">スコアアタック Lv.1（次Lvまで 1,500）</h1>
           <div class="mini-stats">
-            <span id="targetStatWrap" title="残りブロック数"><span class="dim">残り</span> <span id="targetCount">6</span></span>
+            <span id="targetSumBadge" class="target-sum-badge" title="同じ色で消した数字の合計をこの数にそろえると大ボーナス＆+1手">目標 <b id="targetSumVal">10</b></span>
+            <span title="ピッタリ達成回数"><span class="dim">★</span><span id="targetHitsVal">0</span></span>
             <span title="最大連鎖"><span class="dim">CHAIN</span> <span id="chainReadout">0</span></span>
           </div>
         </div>
-        <p id="ritzSpeech" class="speech">上の赤を左のすき間へ落とすと、2連鎖になりそう。</p>
+        <p id="ritzSpeech" class="speech">同じ色の数字を足して「10」ピッタリを狙ってみよう。</p>
       </div>
-    </div>
-
-    <!-- Puzzle Deduction Bar (Color Counts + Stage Tag) -->
-    <div id="deduceBar" class="deduce-bar" aria-label="残り色の内訳">
-      <div id="deduceChips" class="deduce-chips"></div>
-      <span id="stageTag" class="stage-tag">入門・横落とし</span>
     </div>
 
     <!-- Main 8x7 Game Board -->
     <main class="board-wrap">
       <canvas id="gameCanvas"></canvas>
 
-      <!-- Stage Clear / Try Again / Score Result Overlay -->
+      <!-- Score Result Overlay -->
       <div id="stageOverlay" class="overlay hidden">
         <div class="overlay-card pop">
           <div id="overlayEmoji" class="overlay-emoji">✨</div>
           <div>
-            <h2 id="overlayTitle" class="overlay-title">STAGE 1 CLEAR</h2>
+            <h2 id="overlayTitle" class="overlay-title">FINISH!</h2>
             <p id="overlayDesc" class="overlay-desc"></p>
           </div>
           <div class="overlay-stats">
             <div>
-              <div id="overlayStat1Label" class="ov-label">MAX CHAIN</div>
-              <div id="overlayChain" class="ov-val">2 連鎖</div>
+              <div id="overlayStat1Label" class="ov-label">SCORE</div>
+              <div id="overlayChain" class="ov-val">0</div>
             </div>
             <div class="ov-sep"></div>
             <div>
-              <div id="overlayStat2Label" class="ov-label">手数</div>
-              <div id="overlayMoves" class="ov-val">1 / 1 手</div>
+              <div id="overlayStat2Label" class="ov-label">MAX CHAIN</div>
+              <div id="overlayMoves" class="ov-val">0 連鎖</div>
             </div>
           </div>
           <div id="overlayNextUnlock" class="ov-unlock hidden"></div>
           <div class="ov-btns">
-            <button id="overlayLeftBtn" type="button" class="press ov-btn ov-btn-sec">もう一回</button>
-            <button id="overlayRightBtn" type="button" class="press ov-btn ov-btn-pri">次へ →</button>
+            <button id="overlayLeftBtn" type="button" class="press ov-btn ov-btn-sec">メニューへ</button>
+            <button id="overlayRightBtn" type="button" class="press ov-btn ov-btn-pri">もう一回遊ぶ</button>
           </div>
         </div>
       </div>
@@ -687,42 +808,30 @@
     <div class="dock">
       <div id="movesPill" class="moves-pill">
         <span class="moves-label">残り手数</span>
-        <span id="movesLeftText" class="moves-num">1 手</span>
+        <span id="movesLeftText" class="moves-num">20 手</span>
       </div>
-      <button id="btnUndo" type="button" class="press dock-btn" title="1手戻す (Z)">↶ 1手戻す</button>
-      <button id="btnReset" type="button" class="press dock-btn" title="最初から (R)">↻ やり直し</button>
+      <button id="btnReset" type="button" class="press dock-btn" title="新規ゲーム (R)">↻ 新規ゲーム</button>
     </div>
 
-    <!-- Single-line dynamic tip / hint bar -->
-    <div id="microTip" class="micro-tip">ブロックを上下左右にドラッグ、またはタップで隣と入れ替え</div>
-  </div>
-
-  <!-- Modal: Stage Selector -->
-  <div id="stagesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="ステージ選択">
-    <div class="modal-sheet pop">
-      <div class="modal-head">
-        <h2>ステージ選択（全20ステージ）</h2>
-        <button id="btnCloseStages" type="button" class="press modal-close" aria-label="閉じる">✕</button>
-      </div>
-      <div id="stagesModalBody" style="display:flex;flex-direction:column;gap:12px;"></div>
-    </div>
+    <!-- Single-line dynamic tip bar -->
+    <div id="microTip" class="micro-tip">上下左右に入れ替え・同じ色の数字合計を「目標」ピッタリにすると大ボーナス＆+1手</div>
   </div>
 
   <!-- Modal: Help & Gimmick Guide -->
   <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="あそびかた・ギミック図鑑">
     <div class="modal-sheet pop">
       <div class="modal-head">
-        <h2>あそびかた ＆ ギミック図鑑</h2>
+        <h2>あそびかた ＆ ギミック</h2>
         <button id="btnCloseHelp" type="button" class="press modal-close" aria-label="閉じる">✕</button>
       </div>
       <ol class="help-steps">
-        <li><b>1.</b><span><b>上下左右に隣り合う2マス</b>を入れ替えます（横は空きマスとも入れ替えできるので、ブロックを落として連鎖を組めます）。</span></li>
-        <li><b>2.</b><span>同じ色が<b>タテかヨコに3つ以上</b>そろうと消え、上のブロックが落ちて連鎖が起きます。</span></li>
-        <li><b>3.</b><span><b>パズル</b>は規定手数で全消し、<b>スコアアタック</b>は20手から始まり消すと上からランダム補充されます（3連鎖以上で残り手数+1・レベルが上がるとギミックも登場）。</span></li>
+        <li><b>1.</b><span><b>上下左右に隣り合う2マス</b>を入れ替え、同じ色の宝石をタテかヨコに<b>3つ以上</b>そろえて消します（同じ色でも数字が違う宝石どうしは入れ替えできます）。</span></li>
+        <li><b>2.</b><span>宝石には<b>1〜5の数字</b>が入っています。消した1まとまりの合計が<b>「目標」ピッタリ</b>になると大ボーナス（+800×連鎖）＆<b>残り手数 +1</b>！</span></li>
+        <li><b>3.</b><span>消すと上から新しい宝石がランダムに降って追加連鎖が発生します。<b>3連鎖以上</b>でも残り手数が回復し、スコアでレベルが上がるとギミックも登場します。</span></li>
       </ol>
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding-top:4px;border-top:1px solid var(--line);">
-        <span>ギミック図鑑</span>
-        <span id="gimmickProgress" style="font-family:ui-monospace,monospace;color:var(--muted);">1 / 5 解放</span>
+        <span>登場する宝石とギミック</span>
+        <span id="gimmickProgress" style="font-family:ui-monospace,monospace;color:var(--muted);">Lv.1 〜 Lv.4</span>
       </div>
       <ul id="gimmickGuideList" class="guide-list"></ul>
     </div>
@@ -733,178 +842,57 @@
       'use strict';
 
       // =========================================================
-      // 1. AREAS & 20 BFS-VERIFIED 8x7 4-DIRECTION STAGES
+      // 1. SCORE ATTACK GUIDE & CORE CONSTANTS (8x7, 4-DIR, MAKE TARGET)
       // =========================================================
-      const AREAS = [
-        { id: 1, icon: '🔷', name: '4方向入れ替え＆落下' },
-        { id: 2, icon: '❄️', name: '氷ブロック' },
-        { id: 3, icon: '🧱', name: '固定の足場' },
-        { id: 4, icon: '🪨', name: 'おじゃま石' },
-        { id: 5, icon: '⛓️', name: '鎖ブロック＆総仕上げ' },
-      ];
-
-      const STAGES = [
-        // AREA 1: 4方向入れ替え＆落下 (1-4)
-        {
-          id: 1, area: 1, par: 1, title: 'はじめての2連鎖', tag: '入門・横落とし',
-          speech: 'すぐ消せる手もあるけど、間の赤を右へ落とすと青→赤の2連鎖で全消しできるよ。',
-          map: ['........','........','...R....','...B....','...R....','...B....','...B.R..'],
-        },
-        {
-          id: 2, area: 1, par: 1, title: 'タテ入れ替えで連鎖', tag: '入門・縦入替',
-          speech: '上下のブロックも入れ替えられるよ。右の赤と黄をタテに替えてみて。',
-          map: ['........','........','........','..B.....','..B.....','..YYR...','..BRYR..'],
-        },
-        {
-          id: 3, area: 1, par: 2, title: '仕込んで一撃3連鎖', tag: '仕込み',
-          speech: 'ここからは2手。1手目はあえて消さずに仕込んで、2手目で3連鎖を決めよう。',
-          map: ['........','........','........','.....R..','.....Y..','...BYY..','..BRBR..'],
-        },
-        {
-          id: 4, area: 1, par: 2, title: '4個まとめ消しの罠', tag: '4個消し・罠',
-          speech: '赤が4個あるね。3個だけ先に消すと1個余るから、4個まとめて消す形を作ろう。',
-          map: ['........','.....R..','.....R..','.....B..','.....Y..','...Y.B..','..YRRB..'],
-        },
-
-        // AREA 2: 氷ブロック (5-8)
-        {
-          id: 5, area: 2, par: 1, title: '氷をとかして連鎖', tag: '氷入門',
-          newGimmick: '氷ブロック（隣で消すと解凍！）',
-          speech: '氷は動かせないけど、隣で3つそろえると溶けて連鎖に加わるよ。',
-          map: ['........','........','........','........','........','...RB...','..BBRr..'],
-        },
-        {
-          id: 6, area: 2, par: 2, title: '氷の階段をくずす', tag: '仕込み',
-          speech: '1手目で上の青をずらしてから、2手目のタテ入れ替えで氷まで繋げよう。',
-          map: ['........','........','........','........','...B.B..','...RrY..','..BYYR..'],
-        },
-        {
-          id: 7, area: 2, par: 2, title: 'ダブル解凍の順番', tag: '4個消し・罠',
-          speech: '黄色は4個、氷は2個。すぐ消せる罠を避けて、両方解凍できる形を組もう。',
-          map: ['........','........','........','..BY....','..RY....','..Yr....','..YRbB..'],
-        },
-        {
-          id: 8, area: 2, par: 3, title: '氷の塔・3手の詰め', tag: '3手パズル',
-          speech: '初の3手パズル。最初の2手でじっくり形を整えて、3手目で一気に解凍連鎖しよう。',
-          map: ['........','........','........','....r...','....bB..','...RYY..','...RBY..'],
-        },
-
-        // AREA 3: 固定の足場 (9-12)
-        {
-          id: 9, area: 3, par: 1, title: '空中の足場から落とす', tag: '足場入門',
-          newGimmick: '石の足場（落ちない・消さなくてOK）',
-          speech: '石の足場は落ちないよ。上に乗った赤を横へずらして下へ落とそう。',
-          map: ['........','........','........','...R....','...##...','...BB...','...RRB..'],
-        },
-        {
-          id: 10, area: 3, par: 2, title: '左右の足場ブリッジ', tag: '仕込み・罠',
-          speech: '2つの足場から左右どちらへ落とすかがポイント。順番も大事だよ。',
-          map: ['........','........','........','..R..Y..','..#.R#..','....BR..','..BBYY..'],
-        },
-        {
-          id: 11, area: 3, par: 2, title: '二段テラスの罠', tag: '4個消し・罠',
-          speech: '青が4個あるね。先に消せる手は罠だから、2つのテラスから外側へ落としてみよう。',
-          map: ['........','..Y.....','..#.....','.....R..','.....#..','..YYBB..','..BBRR..'],
-        },
-        {
-          id: 12, area: 3, par: 3, title: '石橋と氷の3手詰め', tag: '3手パズル',
-          speech: 'Area 3 の仕上げ。石橋の上の2個をどう落として下の氷を溶かすか、3手で読み切ろう。',
-          map: ['........','........','...RY...','...##...','...B....','..BRB...','..rYY...'],
-        },
-
-        // AREA 4: おじゃま石 (13-16)
-        {
-          id: 13, area: 4, par: 1, title: 'おじゃま石をくだこう', tag: 'おじゃま石入門',
-          newGimmick: 'おじゃま石（動かせる・隣で消すと砕ける）',
-          speech: 'ひび割れた石は色がないよ。隣で3つそろえると一緒に砕けるよ。',
-          map: ['........','........','........','....B...','....R...','...RO...','..RBB...'],
-        },
-        {
-          id: 14, area: 4, par: 2, title: '石を運んで一斉破砕', tag: '石移動・仕込み',
-          speech: 'おじゃま石自体も動かせるよ。1手目で位置を調整して、2個まとめて砕こう。',
-          map: ['........','........','........','....B...','...BR...','..OYYR..','..BRYO..'],
-        },
-        {
-          id: 15, area: 4, par: 2, title: 'おじゃま石を残すな', tag: '4個消し・罠',
-          speech: '赤4個とおじゃま石2個。すぐ消せる3つの罠を避けて、全消しルートを探そう。',
-          map: ['........','........','........','....RR..','....BO..','..ORBY..','..RBYY..'],
-        },
-        {
-          id: 16, area: 4, par: 3, title: '氷とおじゃまの3手詰め', tag: '3手パズル',
-          speech: 'Area 4 の仕上げ。2手で仕込んで、3手目の3連鎖で氷もおじゃま石も一掃しよう。',
-          map: ['........','........','........','...R....','...BB...','...rOY..','..YYRB..'],
-        },
-
-        // AREA 5: 鎖ブロック＆総仕上げ (17-20)
-        {
-          id: 17, area: 5, par: 1, title: '動かせない鎖ブロック', tag: '鎖入門',
-          newGimmick: '鎖ブロック（移動不可・落下＆同じ色で消去OK）',
-          speech: '鎖ブロックは直接動かせないよ。周りのブロックを動かして3連鎖に組み込もう。',
-          map: ['........','........','........','........','..BB....','..YR1...','..BYYR..'],
-        },
-        {
-          id: 18, area: 5, par: 2, title: '双子の鎖と4個消し', tag: '4個消し・罠',
-          speech: '鎖が2個に黄色が4個。1手目の仕込みで、鎖が落ちた先まで計算してみよう。',
-          map: ['........','....Y...','....R...','....2...','....B...','..1.R...','..YBYY..'],
-        },
-        {
-          id: 19, area: 5, par: 3, title: '鎖と氷と石の足場', tag: '3手複合',
-          speech: '足場・氷・鎖の3手詰め。どこへ落とせば最後の1手で全部つながるかな。',
-          map: ['........','........','...R....','...#....','....bY..','...BYY..','...B1R..'],
-        },
-        {
-          id: 20, area: 5, par: 3, title: 'リッツの最終詰めパズル', tag: '最終3手詰め',
-          speech: '最終問題。石橋・氷・おじゃま石・鎖のすべてを、3手の仕込みと3連鎖で解き切ろう。',
-          map: ['........','........','...YO...','...##...','...RY...','...YR...','..BBb1..'],
-        },
-      ];
 
       const GIMMICK_GUIDE = [
-        { stage: 1, icon: '🔷', name: 'カラーブロック（4色）', desc: '上下左右に入れ替え可能（横は空きマスとも可）。タテ・ヨコ3つ以上で消去。' },
-        { stage: 5, icon: '❄️', name: '氷ブロック', desc: '動かせず、凍ったままでは揃わない。隣で3つそろえると解凍して通常ブロックになる。' },
-        { stage: 9, icon: '🧱', name: '石の足場', desc: '動かすことも落とすこともできない固定ブロック。クリア対象ではないので残してOK。' },
-        { stage: 13, icon: '🪨', name: 'おじゃま石', desc: '上下左右に入れ替え・落下ができる無色ブロック。隣で3つそろえると一緒にくだけて消える。' },
-        { stage: 17, icon: '⛓️', name: '鎖ブロック', desc: '直接動かせないが重力で落下する。見た目と同じ色の通常ブロックと3つ以上そろうと消える。' },
+        { lv: 1, icon: '💎', name: '数字つき宝石（1〜5 / 4色）', desc: '同じ色を3つ以上そろえて消去。消した1まとまりの数字合計を「目標」ピッタリにすると大ボーナス（+800×連鎖）＆残り手数+1！' },
+        { lv: 2, icon: '❄️', name: '氷の宝石（Lv.2〜）', desc: '動かせず凍ったままでは揃わない。隣で3つそろえると解凍して通常宝石になる（中の数字はそのまま）。' },
+        { lv: 3, icon: '🪨', name: 'おじゃま石（Lv.3〜）', desc: '動かせる無色ブロック（数字なし）。隣で3つそろえると一緒にくだけてボーナス点が入る。' },
+        { lv: 4, icon: '⛓️', name: '鎖の宝石（Lv.4〜）', desc: '直接動かせないが重力で落下する。同じ色の宝石とそろえて消せ、数字もそのまま計算に使える。' },
       ];
 
       // =========================================================
-      // 2. CORE DROP-CHAIN SIMULATION & REAL-TIME BFS SOLVER (4-DIR)
+      // 2. SCORE ATTACK ENGINE (NUMBERED JEWELS + TARGET SUM)
       // =========================================================
       const COLOR_OF = { R: 'R', '1': 'R', B: 'B', '2': 'B', Y: 'Y', '3': 'Y', G: 'G', '4': 'G' };
       const THAW_MAP = { r: 'R', b: 'B', y: 'Y', g: 'G' };
       const CHAINED_SET = new Set(['1', '2', '3', '4']);
+      const SCORE_START_MOVES = 20;
+      const SCORE_MAX_MOVES = 30;
+      const COLORS_4 = ['R', 'B', 'Y', 'G'];
+      const ICE_4 = ['r', 'b', 'y', 'g'];
+      const CHAINED_4 = ['1', '2', '3', '4'];
+      const SCORE_NUM_POOL = [1, 2, 2, 3, 3, 3, 4, 4, 5];
+      const TARGET_CANDIDATES = [8, 9, 10, 11, 12];
 
+      function randJewelNum() {
+        return SCORE_NUM_POOL[Math.floor(Math.random() * SCORE_NUM_POOL.length)];
+      }
+      function hasJewelNumber(ch) {
+        return !!(COLOR_OF[ch] || THAW_MAP[ch]);
+      }
       function isMovable(ch) {
         return ch === '.' || ch === 'R' || ch === 'B' || ch === 'Y' || ch === 'G' || ch === 'O';
       }
       function isMovableBlock(ch) {
         return ch === 'R' || ch === 'B' || ch === 'Y' || ch === 'G' || ch === 'O';
       }
-      function isTarget(ch) {
-        return ch !== '.' && ch !== '#';
-      }
       function cloneGrid(g) { return g.map((r) => r.slice()); }
-      function gridKey(g) { return g.map((r) => r.join('')).join('/'); }
-      function countTargets(g) {
-        let n = 0;
-        for (let y = 0; y < g.length; y++)
-          for (let x = 0; x < g[0].length; x++)
-            if (isTarget(g[y][x])) n++;
-        return n;
-      }
+      function cloneNumGrid(ng) { return ng ? ng.map((r) => r.slice()) : null; }
 
-      function canSwapCells(g, x1, y1, x2, y2) {
+      function canSwapCells(g, x1, y1, x2, y2, ng = null) {
         const h = g.length, w = g[0].length;
         if (x1 < 0 || x1 >= w || y1 < 0 || y1 >= h) return false;
         if (x2 < 0 || x2 >= w || y2 < 0 || y2 >= h) return false;
         if (Math.abs(x1 - x2) + Math.abs(y1 - y2) !== 1) return false;
         const a = g[y1][x1], b = g[y2][x2];
-        if (a === b) return false;
+        if (a === b && (!ng || ng[y1][x1] === ng[y2][x2])) return false;
         if (y1 === y2) return isMovable(a) && isMovable(b);
         return isMovableBlock(a) && isMovableBlock(b);
       }
 
-      function applyGravityWithMoves(g) {
+      function applyGravityWithNums(g, ng) {
         const h = g.length, w = g[0].length;
         const drops = [];
         for (let x = 0; x < w; x++) {
@@ -914,10 +902,15 @@
             if (ch === '#') {
               writeY = y - 1;
             } else if (ch !== '.') {
+              const num = ng ? ng[y][x] : 0;
               if (y !== writeY) {
-                drops.push({ x, fromY: y, toY: writeY, ch });
+                drops.push({ x, fromY: y, toY: writeY, ch, num });
                 g[writeY][x] = ch;
                 g[y][x] = '.';
+                if (ng) {
+                  ng[writeY][x] = num;
+                  ng[y][x] = 0;
+                }
               }
               writeY--;
             }
@@ -955,181 +948,40 @@
         return any ? matched : null;
       }
 
-      // Fast deterministic 4-dir simulation (used by real-time BFS hint solver)
-      function simulateSwapFast(origGrid, x1, y1, x2, y2) {
-        if (!canSwapCells(origGrid, x1, y1, x2, y2)) return null;
-        const h = origGrid.length, w = origGrid[0].length;
-        const g = cloneGrid(origGrid);
-        const tmp = g[y1][x1]; g[y1][x1] = g[y2][x2]; g[y2][x2] = tmp;
-
-        let chains = 0, safety = 0;
-        while (safety < 30) {
-          safety++;
-          applyGravityWithMoves(g);
-          const matched = findMatches(g);
-          if (!matched) break;
-          chains++;
-          const ojamaToBreak = new Set(), thawed = new Set();
-          for (let cy = 0; cy < h; cy++) {
-            for (let cx = 0; cx < w; cx++) {
-              if (!matched[cy][cx]) continue;
-              g[cy][cx] = '.';
+      function extractMatchGroups(g, ng, matched) {
+        const h = g.length, w = g[0].length;
+        const seen = Array.from({ length: h }, () => Array(w).fill(false));
+        const groups = [];
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            if (!matched[y][x] || seen[y][x]) continue;
+            const col = COLOR_OF[g[y][x]];
+            const q = [[x, y]];
+            seen[y][x] = true;
+            const cells = [];
+            while (q.length > 0) {
+              const [cx, cy] = q.shift();
+              cells.push({ x: cx, y: cy, ch: g[cy][cx], col, num: ng ? ng[cy][cx] : 0 });
               for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
                 const nx = cx + dx, ny = cy + dy;
                 if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
-                const nc = g[ny][nx];
-                if (THAW_MAP[nc]) thawed.add(`${nx},${ny}`);
-                else if (nc === 'O') ojamaToBreak.add(`${nx},${ny}`);
+                if (seen[ny][nx] || !matched[ny][nx]) continue;
+                if (COLOR_OF[g[ny][nx]] === col) {
+                  seen[ny][nx] = true;
+                  q.push([nx, ny]);
+                }
               }
             }
-          }
-          for (const k of thawed) {
-            const [tx, ty] = k.split(',').map(Number);
-            if (THAW_MAP[g[ty][tx]]) g[ty][tx] = THAW_MAP[g[ty][tx]];
-          }
-          for (const k of ojamaToBreak) {
-            const [ox, oy] = k.split(',').map(Number);
-            if (g[oy][ox] === 'O') g[oy][ox] = '.';
+            cells.sort((a, b) => (a.y - b.y) || (a.x - b.x));
+            const nums = cells.map((c) => c.num).filter((n) => n > 0);
+            const sum = nums.reduce((acc, n) => acc + n, 0);
+            const avgX = cells.reduce((acc, c) => acc + c.x, 0) / cells.length;
+            const avgY = cells.reduce((acc, c) => acc + c.y, 0) / cells.length;
+            groups.push({ col, cells, nums, sum, avgX, avgY });
           }
         }
-        return { grid: g, chains };
+        return groups;
       }
-
-      // Rich timeline simulation for smooth 4-dir animation
-      function simulateSwapTimeline(origGrid, x1, y1, x2, y2) {
-        if (!canSwapCells(origGrid, x1, y1, x2, y2)) return null;
-        const h = origGrid.length, w = origGrid[0].length;
-        const a = origGrid[y1][x1], b = origGrid[y2][x2];
-        const g = cloneGrid(origGrid);
-        const timeline = [];
-        const beforeSwap = cloneGrid(g);
-        g[y1][x1] = b; g[y2][x2] = a;
-        timeline.push({ kind: 'swap', x1, y1, x2, y2, a, b, beforeGrid: beforeSwap, afterGrid: cloneGrid(g) });
-
-        let chains = 0, safety = 0;
-        while (safety < 30) {
-          safety++;
-          const beforeFall = cloneGrid(g);
-          const drops = applyGravityWithMoves(g);
-          if (drops.length > 0) {
-            timeline.push({ kind: 'fall', drops, beforeGrid: beforeFall, afterGrid: cloneGrid(g) });
-          }
-
-          const matched = findMatches(g);
-          if (!matched) break;
-          chains++;
-
-          const beforeMatch = cloneGrid(g);
-          const cells = [];
-          const ojamaSet = new Set();
-          const thawedSet = new Set();
-          for (let cy = 0; cy < h; cy++) {
-            for (let cx = 0; cx < w; cx++) {
-              if (!matched[cy][cx]) continue;
-              cells.push({ x: cx, y: cy, ch: g[cy][cx], col: COLOR_OF[g[cy][cx]] });
-              g[cy][cx] = '.';
-              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-                const nx = cx + dx, ny = cy + dy;
-                if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
-                const nc = g[ny][nx];
-                if (THAW_MAP[nc]) thawedSet.add(`${nx},${ny}`);
-                else if (nc === 'O') ojamaSet.add(`${nx},${ny}`);
-              }
-            }
-          }
-          const thaws = [];
-          for (const k of thawedSet) {
-            const [tx, ty] = k.split(',').map(Number);
-            if (THAW_MAP[g[ty][tx]]) {
-              const newCh = THAW_MAP[g[ty][tx]];
-              thaws.push({ x: tx, y: ty, oldCh: g[ty][tx], newCh });
-              g[ty][tx] = newCh;
-            }
-          }
-          const brokenOjama = [];
-          for (const k of ojamaSet) {
-            const [ox, oy] = k.split(',').map(Number);
-            if (g[oy][ox] === 'O') {
-              brokenOjama.push({ x: ox, y: oy });
-              g[oy][ox] = '.';
-            }
-          }
-          timeline.push({
-            kind: 'match',
-            chain: chains,
-            cells,
-            thaws,
-            brokenOjama,
-            beforeGrid: beforeMatch,
-            afterGrid: cloneGrid(g),
-          });
-        }
-        return { finalGrid: g, chains, timeline };
-      }
-
-      // Real-time BFS solver for 4-dir Hint button (leaf-pruned for fast 1-3 move search)
-      function findWinningHint(startGrid, maxDepth) {
-        if (maxDepth <= 0 || countTargets(startGrid) === 0) return null;
-        const h = startGrid.length, w = startGrid[0].length;
-        const visited = new Set([gridKey(startGrid)]);
-        const queue = [{ grid: startGrid, firstMove: null, depth: 0 }];
-        while (queue.length > 0) {
-          const cur = queue.shift();
-          if (cur.depth >= maxDepth) continue;
-          if (visited.size > 16000) break;
-          for (let y = 0; y < h; y++) {
-            for (let x = 0; x < w; x++) {
-              for (const [nx, ny] of [[x + 1, y], [x, y + 1]]) {
-                if (nx >= w || ny >= h) continue;
-                const res = simulateSwapFast(cur.grid, x, y, nx, ny);
-                if (!res) continue;
-                const fm = cur.firstMove || [x, y, nx, ny];
-                if (countTargets(res.grid) === 0) return fm;
-                if (cur.depth + 1 >= maxDepth) continue;
-                const k = gridKey(res.grid);
-                if (visited.has(k)) continue;
-                visited.add(k);
-                queue.push({ grid: res.grid, firstMove: fm, depth: cur.depth + 1 });
-              }
-            }
-          }
-        }
-        return null;
-      }
-
-      // Smart failure diagnosis for Puzzle Mode
-      function diagnoseFailure(g) {
-        const colCounts = { R: 0, B: 0, Y: 0, G: 0 };
-        let ice = 0, ojama = 0, chained = 0;
-        for (let y = 0; y < g.length; y++) {
-          for (let x = 0; x < g[0].length; x++) {
-            const c = g[y][x];
-            if (THAW_MAP[c]) { ice++; colCounts[THAW_MAP[c]]++; }
-            else if (c === 'O') ojama++;
-            else if (CHAINED_SET.has(c)) { chained++; colCounts[COLOR_OF[c]]++; }
-            else if (COLOR_OF[c]) colCounts[COLOR_OF[c]]++;
-          }
-        }
-        const names = { R: '赤（♦）', B: '青（●）', Y: '黄（★）', G: '緑（▲）' };
-        for (const k of ['R', 'B', 'Y', 'G']) {
-          if (colCounts[k] === 1 || colCounts[k] === 2) {
-            return `${names[k]}が ${colCounts[k]} 個だけ余ってしまったね。まとめて消すか、消す順番を変えてみよう。`;
-          }
-        }
-        if (ice > 0) return '氷が溶けきらずに残ったね。隣で3つそろう順番を探してみよう。';
-        if (ojama > 0) return 'おじゃま石が残ったね。連鎖の隣におじゃま石が来る形を組んでみよう。';
-        if (chained > 0) return '鎖ブロックが残ったね。下を消して落として同じ色と合わせよう。';
-        return `あと ${countTargets(g)} 個残ってしまったね。1手戻すか最初の仕込みから見直してみよう。`;
-      }
-
-      // =========================================================
-      // 2B. SCORE ATTACK MODE ENGINE (8x7, 4-DIR, RANDOM REFILL)
-      // =========================================================
-      const SCORE_START_MOVES = 20;
-      const SCORE_MAX_MOVES = 30;
-      const COLORS_4 = ['R', 'B', 'Y', 'G'];
-      const ICE_4 = ['r', 'b', 'y', 'g'];
-      const CHAINED_4 = ['1', '2', '3', '4'];
 
       function calcScoreLevel(sc) {
         if (sc >= 8000) return 4;
@@ -1139,8 +991,8 @@
       }
 
       function scoreLevelDesc(lv) {
-        if (lv === 1) return '4色ブロック';
-        if (lv === 2) return '氷ブロック登場';
+        if (lv === 1) return '4色宝石';
+        if (lv === 2) return '氷の宝石登場';
         if (lv === 3) return 'おじゃま石登場';
         return '全ギミック登場';
       }
@@ -1158,34 +1010,56 @@
         return { ice, ojama, chained };
       }
 
-      function hasAnyValidSwap(g) {
+      function hasAnyValidSwap(g, ng = null) {
         const h = g.length, w = g[0].length;
         for (let y = 0; y < h; y++) {
           for (let x = 0; x < w; x++) {
-            if (x + 1 < w && canSwapCells(g, x, y, x + 1, y)) return true;
-            if (y + 1 < h && canSwapCells(g, x, y, x, y + 1)) return true;
+            if (x + 1 < w && canSwapCells(g, x, y, x + 1, y, ng)) return true;
+            if (y + 1 < h && canSwapCells(g, x, y, x, y + 1, ng)) return true;
           }
         }
         return false;
       }
 
-      function hasAnyMatchSwap(g) {
+      function findImmediateMatchSums(g, ng) {
         const h = g.length, w = g[0].length;
+        const sums = new Set();
         for (let y = 0; y < h; y++) {
           for (let x = 0; x < w; x++) {
             for (const [nx, ny] of [[x + 1, y], [x, y + 1]]) {
-              if (nx >= w || ny >= h || !canSwapCells(g, x, y, nx, ny)) continue;
-              const copy = cloneGrid(g);
-              const tmp = copy[y][x]; copy[y][x] = copy[ny][nx]; copy[ny][nx] = tmp;
-              if (findMatches(copy)) return true;
+              if (nx >= w || ny >= h || !canSwapCells(g, x, y, nx, ny, ng)) continue;
+              const cg = cloneGrid(g);
+              const cn = cloneNumGrid(ng);
+              const t = cg[y][x]; cg[y][x] = cg[ny][nx]; cg[ny][nx] = t;
+              const tn = cn[y][x]; cn[y][x] = cn[ny][nx]; cn[ny][nx] = tn;
+              const m = findMatches(cg);
+              if (!m) continue;
+              for (const grp of extractMatchGroups(cg, cn, m)) {
+                if (grp.sum > 0) sums.add(grp.sum);
+              }
             }
           }
         }
-        return false;
+        return sums;
       }
 
-      function generateRandomScoreBoard() {
-        for (let attempt = 0; attempt < 30; attempt++) {
+      function pickNextTargetSum(g, ng, prevTarget) {
+        const pool = TARGET_CANDIDATES.filter((v) => v !== prevTarget);
+        const reachable = findImmediateMatchSums(g, ng);
+        const good = pool.filter((v) => reachable.has(v));
+        if (good.length > 0) {
+          return good[Math.floor(Math.random() * good.length)];
+        }
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function generateNumGridForBoard(g) {
+        return g.map((row) => row.map((ch) => (hasJewelNumber(ch) ? randJewelNum() : 0)));
+      }
+
+      function generateRandomScoreState() {
+        let fallback = null;
+        for (let attempt = 0; attempt < 36; attempt++) {
           const g = Array.from({ length: GRID_H }, () => Array(GRID_W).fill('.'));
           for (let y = 0; y < GRID_H; y++) {
             for (let x = 0; x < GRID_W; x++) {
@@ -1196,16 +1070,21 @@
               g[y][x] = choices[Math.floor(Math.random() * choices.length)];
             }
           }
-          if (hasAnyMatchSwap(g)) return g;
+          const ng = generateNumGridForBoard(g);
+          const sums = findImmediateMatchSums(g, ng);
+          if (sums.size > 0) {
+            if (!fallback) fallback = { grid: g, nums: ng };
+            if (sums.has(10)) return { grid: g, nums: ng };
+          }
         }
-        const g = Array.from({ length: GRID_H }, () => Array(GRID_W).fill('R'));
-        for (let y = 0; y < GRID_H; y++)
-          for (let x = 0; x < GRID_W; x++)
-            g[y][x] = COLORS_4[(x + y * 2) % 4];
-        return g;
+        if (fallback) return fallback;
+        const g = Array.from({ length: GRID_H }, (_, y) =>
+          Array.from({ length: GRID_W }, (_, x) => COLORS_4[(x + y * 2) % 4])
+        );
+        return { grid: g, nums: generateNumGridForBoard(g) };
       }
 
-      function refillScoreGrid(g, level) {
+      function refillScoreGridWithNums(g, ng, level) {
         const drops = [];
         const counts = countSpecials(g);
         for (let x = 0; x < GRID_W; x++) {
@@ -1228,37 +1107,54 @@
               ch = ICE_4[Math.floor(Math.random() * 4)];
               counts.ice++;
             }
+            const num = hasJewelNumber(ch) ? randJewelNum() : 0;
             g[y][x] = ch;
-            drops.push({ x, fromY: y - emptyCount, toY: y, ch });
+            ng[y][x] = num;
+            drops.push({ x, fromY: y - emptyCount, toY: y, ch, num });
           }
         }
         return drops;
       }
 
-      function simulateScoreSwapTimeline(origGrid, x1, y1, x2, y2, startScore) {
-        if (!canSwapCells(origGrid, x1, y1, x2, y2)) return null;
+      function simulateScoreSwapTimeline(origGrid, origNums, x1, y1, x2, y2, startScore, startTargetSum) {
+        if (!canSwapCells(origGrid, x1, y1, x2, y2, origNums)) return null;
         const h = origGrid.length, w = origGrid[0].length;
         const a = origGrid[y1][x1], b = origGrid[y2][x2];
+        const numA = origNums[y1][x1], numB = origNums[y2][x2];
         const g = cloneGrid(origGrid);
+        const ng = cloneNumGrid(origNums);
         const timeline = [];
         const beforeSwap = cloneGrid(g);
+        const beforeSwapNums = cloneNumGrid(ng);
         g[y1][x1] = b; g[y2][x2] = a;
-        timeline.push({ kind: 'swap', x1, y1, x2, y2, a, b, beforeGrid: beforeSwap, afterGrid: cloneGrid(g) });
+        ng[y1][x1] = numB; ng[y2][x2] = numA;
+        timeline.push({
+          kind: 'swap', x1, y1, x2, y2, a, b, numA, numB,
+          beforeGrid: beforeSwap, afterGrid: cloneGrid(g),
+          beforeNums: beforeSwapNums, afterNums: cloneNumGrid(ng),
+        });
 
         let chains = 0;
         let runningScore = startScore;
         let totalGained = 0;
+        let curTarget = startTargetSum;
+        let targetHitsThisTurn = 0;
         let safety = 0;
         const multTable = [0, 1, 2, 4, 7, 11, 16];
 
         while (safety < 24) {
           safety++;
           const beforeFall = cloneGrid(g);
-          const gravDrops = applyGravityWithMoves(g);
-          const refillDrops = refillScoreGrid(g, calcScoreLevel(runningScore));
+          const beforeFallNums = cloneNumGrid(ng);
+          const gravDrops = applyGravityWithNums(g, ng);
+          const refillDrops = refillScoreGridWithNums(g, ng, calcScoreLevel(runningScore));
           const allDrops = gravDrops.concat(refillDrops);
           if (allDrops.length > 0) {
-            timeline.push({ kind: 'fall', drops: allDrops, beforeGrid: beforeFall, afterGrid: cloneGrid(g) });
+            timeline.push({
+              kind: 'fall', drops: allDrops,
+              beforeGrid: beforeFall, afterGrid: cloneGrid(g),
+              beforeNums: beforeFallNums, afterNums: cloneNumGrid(ng),
+            });
           }
 
           const matched = findMatches(g);
@@ -1266,6 +1162,9 @@
           chains++;
 
           const beforeMatch = cloneGrid(g);
+          const beforeMatchNums = cloneNumGrid(ng);
+          const rawGroups = extractMatchGroups(g, ng, matched);
+
           const cells = [];
           const ojamaSet = new Set();
           const thawedSet = new Set();
@@ -1274,9 +1173,11 @@
             for (let cx = 0; cx < w; cx++) {
               if (!matched[cy][cx]) continue;
               const ch = g[cy][cx];
+              const num = ng[cy][cx];
               if (CHAINED_SET.has(ch)) chainedCleared++;
-              cells.push({ x: cx, y: cy, ch, col: COLOR_OF[ch] });
+              cells.push({ x: cx, y: cy, ch, col: COLOR_OF[ch], num });
               g[cy][cx] = '.';
+              ng[cy][cx] = 0;
               for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
                 const nx = cx + dx, ny = cy + dy;
                 if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
@@ -1301,31 +1202,78 @@
             if (g[oy][ox] === 'O') {
               brokenOjama.push({ x: ox, y: oy });
               g[oy][ox] = '.';
+              ng[oy][ox] = 0;
             }
           }
 
+          let stepTargetHits = 0;
+          let targetBonusPts = 0;
+          const groups = rawGroups.map((grp) => {
+            const isTargetHit = grp.nums.length >= 3 && grp.sum === curTarget;
+            let bonusPts = 0;
+            if (isTargetHit) {
+              stepTargetHits++;
+              targetHitsThisTurn++;
+              bonusPts = 800 * chains;
+              targetBonusPts += bonusPts;
+            }
+            return {
+              ...grp,
+              isTargetHit,
+              targetVal: curTarget,
+              bonusPts,
+            };
+          });
+
           const mult = chains < multTable.length ? multTable[chains] : chains * 3;
           const basePts = cells.length * 100 + Math.max(0, cells.length - 3) * 50;
-          const bonusPts = thaws.length * 200 + brokenOjama.length * 250 + chainedCleared * 150;
+          const bonusPts = thaws.length * 200 + brokenOjama.length * 250 + chainedCleared * 150 + targetBonusPts;
           const stepPoints = basePts * mult + bonusPts;
           runningScore += stepPoints;
           totalGained += stepPoints;
+
+          if (stepTargetHits > 0) {
+            const previewG = cloneGrid(g);
+            const previewN = cloneNumGrid(ng);
+            applyGravityWithNums(previewG, previewN);
+            refillScoreGridWithNums(previewG, previewN, calcScoreLevel(runningScore));
+            curTarget = pickNextTargetSum(previewG, previewN, curTarget);
+          }
 
           timeline.push({
             kind: 'match',
             chain: chains,
             cells,
+            groups,
+            stepTargetHits,
+            targetAfter: curTarget,
             thaws,
             brokenOjama,
             points: stepPoints,
             scoreAfter: runningScore,
             beforeGrid: beforeMatch,
             afterGrid: cloneGrid(g),
+            beforeNums: beforeMatchNums,
+            afterNums: cloneNumGrid(ng),
           });
         }
 
-        const bonusMoves = chains >= 5 ? 2 : chains >= 3 ? 1 : 0;
-        return { finalGrid: g, chains, totalGained, finalScore: runningScore, bonusMoves, timeline };
+        const chainBonusMoves = chains >= 5 ? 2 : chains >= 3 ? 1 : 0;
+        const targetBonusMoves = Math.min(2, targetHitsThisTurn);
+        const bonusMoves = Math.min(3, chainBonusMoves + targetBonusMoves);
+        return {
+          finalGrid: g,
+          finalNums: ng,
+          chains,
+          totalGained,
+          finalScore: runningScore,
+          bonusMoves,
+          chainBonusMoves,
+          targetBonusMoves,
+          targetHits: targetHitsThisTurn,
+          finalTargetSum: curTarget,
+          timeline,
+        };
       }
 
       // =========================================================
@@ -1547,6 +1495,21 @@
           });
         }
 
+        playTargetHit() {
+          this.withCtx((ctx, out) => {
+            const now = ctx.currentTime;
+            [659.25, 880.0, 1174.66, 1318.51, 1760.0].forEach((f, i) => {
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+              osc.frequency.setValueAtTime(f, now + i * 0.036);
+              g.gain.setValueAtTime(0.28, now + i * 0.036);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.036 + 0.34);
+              osc.connect(g); g.connect(out);
+              osc.start(now + i * 0.036); osc.stop(now + i * 0.036 + 0.36);
+            });
+          });
+        }
+
         playClear() {
           this.withCtx((ctx, out) => {
             const now = ctx.currentTime;
@@ -1589,18 +1552,17 @@
       // 4. STATE & PERSISTENCE
       // =========================================================
       const STORAGE_KEY = 'ritz_drop_chain_v1';
-      let saveData = { cleared: {}, bestChain: {}, maxStageUnlocked: 1, highScore: 0, bestScoreChain: 0 };
+      let saveData = { highScore: 0, bestScoreChain: 0, bestTargetHits: 0 };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const p = JSON.parse(raw);
           if (p && typeof p === 'object') {
             saveData = {
-              cleared: p.cleared || {},
-              bestChain: p.bestChain || {},
-              maxStageUnlocked: p.maxStageUnlocked || 1,
+              ...p,
               highScore: p.highScore || 0,
               bestScoreChain: p.bestScoreChain || 0,
+              bestTargetHits: p.bestTargetHits || 0,
             };
           }
         }
@@ -1610,24 +1572,24 @@
       }
 
       const GRID_W = 8, GRID_H = 7;
-      let gameMode = 'puzzle'; // 'puzzle' | 'score'
-      let currentStageIdx = 0;
+      let screen = 'menu'; // 'menu' | 'game'
       let board = [];
+      let numBoard = [];
       let visualGrid = [];
-      let history = []; // puzzle mode undo stack
-      let movesUsed = 0;
+      let visualNumGrid = [];
       let score = 0;
       let runStartHighScore = 0;
       let scoreMovesLeft = SCORE_START_MOVES;
       let scoreLevel = 1;
       let scoreTurnsPlayed = 0;
+      let targetSum = 10;
+      let targetHitsThisRun = 0;
       let maxChainThisRun = 0;
       let liveChain = 0;
       let mode = 'idle'; // 'idle' | 'animating' | 'celebrating' | 'result'
       let selectedCell = null; // { x, y }
       let hoverCell = null; // { x, y }
-      let hintPair = null; // { x, y } -> swaps (x,y) and (x+1,y)
-      let dragState = null; // { x, y, startX, startY, offsetX, fired }
+      let dragState = null; // { x, y, startX, startY, offsetX, offsetY, fired }
       let ritzMood = 'thinking'; // 'thinking' | 'excited' | 'clear' | 'oops'
 
       // Animation & juice state
@@ -1649,43 +1611,45 @@
       let crossFlares = [];
       let confetti = [];
       let timeSec = 0;
+      let targetBadgeTimer = null;
 
       // =========================================================
       // 5. DOM REFERENCES & PALETTES
       // =========================================================
+      const menuScreen = document.getElementById('menuScreen');
+      const gameScreen = document.getElementById('gameScreen');
+      const menuRitzCanvas = document.getElementById('menuRitzCanvas');
+      const mCtx = menuRitzCanvas.getContext('2d');
+      const btnStartScore = document.getElementById('btnStartScore');
+      const menuBestScoreEl = document.getElementById('menuBestScore');
+      const menuBestChainEl = document.getElementById('menuBestChain');
+      const menuBestTargetsEl = document.getElementById('menuBestTargets');
+      const btnMenuMute = document.getElementById('btnMenuMute');
+      const btnMenuHelp = document.getElementById('btnMenuHelp');
+      const btnMenuTheme = document.getElementById('btnMenuTheme');
+
       const canvas = document.getElementById('gameCanvas');
       const ctx = canvas.getContext('2d');
       const portraitCanvas = document.getElementById('ritzPortrait');
       const pCtx = portraitCanvas.getContext('2d');
 
-      const tabPuzzle = document.getElementById('tabPuzzle');
-      const tabScore = document.getElementById('tabScore');
-      const stagePicker = document.getElementById('stagePicker');
-      const scoreBar = document.getElementById('scoreBar');
+      const btnMenu = document.getElementById('btnMenu');
       const scoreValEl = document.getElementById('scoreVal');
       const bestScoreValEl = document.getElementById('bestScoreVal');
 
-      const stageTriggerText = document.getElementById('stageTriggerText');
-      const btnPrevStage = document.getElementById('btnPrevStage');
-      const btnNextStage = document.getElementById('btnNextStage');
-      const btnOpenStages = document.getElementById('btnOpenStages');
-      const btnHint = document.getElementById('btnHint');
       const btnMute = document.getElementById('btnMute');
       const btnHelp = document.getElementById('btnHelp');
       const btnTheme = document.getElementById('btnTheme');
 
       const stageTitleEl = document.getElementById('stageTitle');
-      const targetStatWrapEl = document.getElementById('targetStatWrap');
-      const targetCountEl = document.getElementById('targetCount');
+      const targetSumBadgeEl = document.getElementById('targetSumBadge');
+      const targetSumValEl = document.getElementById('targetSumVal');
+      const targetHitsValEl = document.getElementById('targetHitsVal');
       const chainReadoutEl = document.getElementById('chainReadout');
       const ritzSpeechEl = document.getElementById('ritzSpeech');
-      const deduceBarEl = document.getElementById('deduceBar');
-      const deduceChipsEl = document.getElementById('deduceChips');
-      const stageTagEl = document.getElementById('stageTag');
 
       const movesPillEl = document.getElementById('movesPill');
       const movesLeftTextEl = document.getElementById('movesLeftText');
-      const btnUndo = document.getElementById('btnUndo');
       const btnReset = document.getElementById('btnReset');
       const microTipEl = document.getElementById('microTip');
 
@@ -1701,9 +1665,6 @@
       const overlayLeftBtn = document.getElementById('overlayLeftBtn');
       const overlayRightBtn = document.getElementById('overlayRightBtn');
 
-      const stagesModal = document.getElementById('stagesModal');
-      const stagesModalBody = document.getElementById('stagesModalBody');
-      const btnCloseStages = document.getElementById('btnCloseStages');
       const helpModal = document.getElementById('helpModal');
       const btnCloseHelp = document.getElementById('btnCloseHelp');
       const gimmickProgressEl = document.getElementById('gimmickProgress');
@@ -1717,14 +1678,37 @@
       }
 
       function syncThemeBtn() {
-        btnTheme.textContent = isDarkMode() ? '☀️' : '🌙';
+        const dark = isDarkMode();
+        btnTheme.textContent = dark ? '☀️' : '🌙';
+        btnMenuTheme.textContent = dark ? '☀️ ライト' : '🌙 ダーク';
+      }
+
+      function syncMuteBtns() {
+        btnMute.textContent = sound.muted ? '🔇' : '🔊';
+        btnMenuMute.textContent = sound.muted ? '🔇 効果音 OFF' : '🔊 効果音 ON';
+      }
+
+      function toggleTheme() {
+        const root = document.documentElement;
+        if (isDarkMode()) { root.classList.remove('dark'); root.classList.add('light'); }
+        else { root.classList.remove('light'); root.classList.add('dark'); }
+        syncThemeBtn();
+      }
+
+      function toggleMute() {
+        sound.muted = !sound.muted;
+        syncMuteBtns();
+        if (!sound.muted) {
+          sound.unlock();
+          sound.playSelect();
+        }
       }
 
       const BLOCK_COLORS = {
-        R: { main: '#EF4444', light: '#FCA5A5', dark: '#B91C1C', glow: '#FEE2E2' },
-        B: { main: '#0EA5E9', light: '#7DD3FC', dark: '#0369A1', glow: '#E0F2FE' },
-        Y: { main: '#F59E0B', light: '#FDE68A', dark: '#B45309', glow: '#FEF3C7' },
-        G: { main: '#10B981', light: '#6EE7B7', dark: '#047857', glow: '#D1FAE5' },
+        R: { main: '#DF5E68', light: '#F9B4BA', dark: '#A53540', glow: '#FFF3F4' },
+        B: { main: '#2E7EC4', light: '#8CC9F2', dark: '#1A5287', glow: '#F0F7FD' },
+        Y: { main: '#E8B738', light: '#FCE89D', dark: '#A37610', glow: '#FEFBE8' },
+        G: { main: '#389E74', light: '#9ADDBB', dark: '#1E694B', glow: '#EFFAF4' },
       };
 
       function getPalette() {
@@ -1767,17 +1751,48 @@
       }
 
       // =========================================================
-      // 6. MODE SWITCHING, STAGE LOADING & UI SYNC
+      // 6. MENU SCREEN, SCORE ATTACK BOOT & UI SYNC
       // =========================================================
+      function renderMenuStats() {
+        menuBestScoreEl.textContent = (saveData.highScore || 0).toLocaleString('ja-JP');
+        menuBestChainEl.textContent = String(saveData.bestScoreChain || 0);
+        menuBestTargetsEl.textContent = String(saveData.bestTargetHits || 0);
+      }
+
+      function pulseTargetBadge() {
+        targetSumBadgeEl.classList.remove('is-hit');
+        void targetSumBadgeEl.offsetWidth;
+        targetSumBadgeEl.classList.add('is-hit');
+        if (targetBadgeTimer) clearTimeout(targetBadgeTimer);
+        targetBadgeTimer = setTimeout(() => {
+          targetSumBadgeEl.classList.remove('is-hit');
+        }, 420);
+      }
+
+      function openMenu() {
+        screen = 'menu';
+        mode = 'idle';
+        activeTimeline = null;
+        stageOverlayEl.classList.add('hidden');
+        gameScreen.classList.add('hidden');
+        menuScreen.classList.remove('hidden');
+        renderMenuStats();
+        resizeMenuPortrait();
+      }
+
+      function openGameScreen() {
+        screen = 'game';
+        menuScreen.classList.add('hidden');
+        gameScreen.classList.remove('hidden');
+      }
+
       function setTip(text, isHint = false) {
         microTipEl.textContent = text;
         microTipEl.classList.toggle('is-hint', isHint);
       }
 
       function defaultTipText() {
-        return gameMode === 'score'
-          ? '上下左右に入れ替え・消すと上からランダム補充・3連鎖以上で残り手数 +1'
-          : 'ブロックを上下左右にドラッグ、またはタップで隣と入れ替え';
+        return '上下左右に入れ替え・同じ色の数字合計を「目標」ピッタリにすると大ボーナス＆+1手';
       }
 
       function resetJuice() {
@@ -1796,221 +1811,79 @@
         comboBannerLife = 0;
       }
 
-      function syncModeChrome() {
-        const isScore = gameMode === 'score';
-        tabPuzzle.classList.toggle('is-active', !isScore);
-        tabScore.classList.toggle('is-active', isScore);
-        tabPuzzle.setAttribute('aria-selected', String(!isScore));
-        tabScore.setAttribute('aria-selected', String(isScore));
-
-        stagePicker.classList.toggle('hidden', isScore);
-        scoreBar.classList.toggle('hidden', !isScore);
-        btnHint.classList.toggle('hidden', isScore);
-        targetStatWrapEl.classList.toggle('hidden', isScore);
-        deduceBarEl.classList.toggle('hidden', isScore);
-        btnUndo.classList.toggle('hidden', isScore);
-        btnReset.textContent = isScore ? '↻ 新規ゲーム' : '↻ やり直し';
-      }
-
-      function renderDeduceBar(g) {
-        if (gameMode !== 'puzzle') return;
-        const st = STAGES[currentStageIdx];
-        stageTagEl.textContent = st.tag || `${st.par}手パズル`;
-        const colCounts = { R: 0, B: 0, Y: 0, G: 0 };
-        let ice = 0, ojama = 0, chained = 0;
-        for (let y = 0; y < g.length; y++) {
-          for (let x = 0; x < g[0].length; x++) {
-            const c = g[y][x];
-            if (THAW_MAP[c]) { ice++; colCounts[THAW_MAP[c]]++; }
-            else if (c === 'O') ojama++;
-            else if (CHAINED_SET.has(c)) { chained++; colCounts[COLOR_OF[c]]++; }
-            else if (COLOR_OF[c]) colCounts[COLOR_OF[c]]++;
-          }
-        }
-        const meta = [
-          { k: 'R', sym: '♦', color: '#EF4444' },
-          { k: 'B', sym: '●', color: '#0EA5E9' },
-          { k: 'Y', sym: '★', color: '#F59E0B' },
-          { k: 'G', sym: '▲', color: '#10B981' },
-        ];
-        const parts = [];
-        for (const m of meta) {
-          const n = colCounts[m.k];
-          if (n <= 0) continue;
-          const isFour = n >= 4 && n !== 6;
-          const tip = isFour ? ' title="4個以上まとめて消す必要あり"' : '';
-          parts.push(`<span class="dchip${isFour ? ' is-four' : ''}"${tip}><span style="color:${m.color}">${m.sym}</span>${n}</span>`);
-        }
-        if (ice > 0) parts.push(`<span class="dchip" title="氷ブロック（色数にも含まれます）">❄️${ice}</span>`);
-        if (ojama > 0) parts.push(`<span class="dchip" title="おじゃま石">🪨${ojama}</span>`);
-        if (chained > 0) parts.push(`<span class="dchip" title="鎖ブロック（色数にも含まれます）">⛓️${chained}</span>`);
-        deduceChipsEl.innerHTML = parts.join('');
-      }
-
-      function setGameMode(nextMode) {
-        if (mode === 'animating' || mode === 'celebrating') return;
-        if (nextMode === gameMode) return;
-        gameMode = nextMode;
-        syncModeChrome();
-        sound.playSelect();
-        if (gameMode === 'score') startScoreGame();
-        else loadStage(currentStageIdx);
-      }
-
-      function loadStage(idx) {
-        gameMode = 'puzzle';
-        syncModeChrome();
-        currentStageIdx = Math.max(0, Math.min(STAGES.length - 1, idx));
-        const st = STAGES[currentStageIdx];
-        board = st.map.map((row) => row.split(''));
-        visualGrid = cloneGrid(board);
-        history = [];
-        movesUsed = 0;
-        maxChainThisRun = 0;
-        liveChain = 0;
-        mode = 'idle';
-        selectedCell = null;
-        hintPair = null;
-        dragState = null;
-        ritzMood = 'thinking';
-        resetJuice();
-
-        stageOverlayEl.classList.add('hidden');
-        ritzSpeechEl.textContent = st.speech;
-        setTip(defaultTipText(), false);
-        updateHud();
-        resizeCanvas();
+      function nextScoreLevelTarget(lv) {
+        if (lv === 1) return 1500;
+        if (lv === 2) return 4000;
+        if (lv === 3) return 8000;
+        return null;
       }
 
       function startScoreGame() {
-        gameMode = 'score';
-        syncModeChrome();
-        board = generateRandomScoreBoard();
+        openGameScreen();
+        const initState = generateRandomScoreState();
+        board = initState.grid;
+        numBoard = initState.nums;
         visualGrid = cloneGrid(board);
-        history = [];
+        visualNumGrid = cloneNumGrid(numBoard);
         score = 0;
         runStartHighScore = saveData.highScore || 0;
         scoreMovesLeft = SCORE_START_MOVES;
         scoreLevel = 1;
         scoreTurnsPlayed = 0;
+        targetSum = 10;
+        targetHitsThisRun = 0;
         maxChainThisRun = 0;
         liveChain = 0;
         mode = 'idle';
         selectedCell = null;
-        hintPair = null;
         dragState = null;
         ritzMood = 'thinking';
         resetJuice();
 
         stageOverlayEl.classList.add('hidden');
-        ritzSpeechEl.textContent = '20手スタート。上から落ちてくるブロックも読んで連鎖を伸ばそう。';
+        ritzSpeechEl.textContent = '20手スタート。同じ色の数字を足して「10」ピッタリを狙ってみよう。';
         setTip(defaultTipText(), false);
         updateHud();
         resizeCanvas();
       }
 
       function updateHud() {
-        if (gameMode === 'score') {
-          scoreValEl.textContent = score.toLocaleString('ja-JP');
-          bestScoreValEl.textContent = Math.max(saveData.highScore || 0, score).toLocaleString('ja-JP');
-          stageTitleEl.textContent = `スコアモード Lv.${scoreLevel}（${scoreLevelDesc(scoreLevel)}）`;
-          chainReadoutEl.textContent = String(Math.max(liveChain, maxChainThisRun));
-
-          movesLeftTextEl.textContent = `${scoreMovesLeft} 手`;
-          movesPillEl.classList.toggle('is-zero', scoreMovesLeft <= 3);
-
-          btnReset.disabled = mode === 'animating' || mode === 'celebrating';
-          return;
-        }
-
-        const st = STAGES[currentStageIdx];
-        const left = Math.max(0, st.par - movesUsed);
-        const clearedMark = saveData.cleared[st.id] ? ' ★' : '';
-        stageTriggerText.textContent = `STAGE ${st.id} / ${STAGES.length}${clearedMark}`;
-        stageTitleEl.textContent = `${st.id}. ${st.title}`;
-        targetCountEl.textContent = String(countTargets(visualGrid));
+        scoreValEl.textContent = score.toLocaleString('ja-JP');
+        bestScoreValEl.textContent = Math.max(saveData.highScore || 0, score).toLocaleString('ja-JP');
+        const nextT = nextScoreLevelTarget(scoreLevel);
+        const lvSub = nextT ? `次Lvまで ${Math.max(0, nextT - score).toLocaleString('ja-JP')}` : scoreLevelDesc(scoreLevel);
+        stageTitleEl.textContent = `スコアアタック Lv.${scoreLevel}（${lvSub}）`;
+        targetSumValEl.textContent = String(targetSum);
+        targetHitsValEl.textContent = String(targetHitsThisRun);
         chainReadoutEl.textContent = String(Math.max(liveChain, maxChainThisRun));
 
-        movesLeftTextEl.textContent = `${left} 手`;
-        movesPillEl.classList.toggle('is-zero', left === 0 && countTargets(visualGrid) > 0);
-        renderDeduceBar(visualGrid);
+        movesLeftTextEl.textContent = `${scoreMovesLeft} 手`;
+        movesPillEl.classList.toggle('is-zero', scoreMovesLeft <= 3);
 
-        btnPrevStage.disabled = currentStageIdx === 0 || mode === 'animating';
-        btnNextStage.disabled = currentStageIdx === STAGES.length - 1 || mode === 'animating';
-        btnUndo.disabled = history.length === 0 || mode === 'animating' || mode === 'celebrating';
-        btnReset.disabled = (history.length === 0 && mode === 'idle') || mode === 'animating';
-        btnHint.disabled = mode === 'animating' || mode === 'celebrating';
-      }
-
-      function renderStagesModal() {
-        stagesModalBody.innerHTML = '';
-        for (const area of AREAS) {
-          const areaStages = STAGES.filter((s) => s.area === area.id);
-          const clearedCount = areaStages.filter((s) => saveData.cleared[s.id]).length;
-          const block = document.createElement('div');
-          block.className = 'area-block';
-
-          const head = document.createElement('div');
-          head.className = 'area-block-head';
-          head.innerHTML = `<span>${area.icon} Area ${area.id}：${area.name}</span><span class="area-block-count">${clearedCount} / ${areaStages.length}</span>`;
-          block.appendChild(head);
-
-          const grid = document.createElement('div');
-          grid.className = 'stage-grid';
-          for (const st of areaStages) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            const isCur = st.id === STAGES[currentStageIdx].id;
-            const isCleared = !!saveData.cleared[st.id];
-            btn.className = `press stage-cell-btn${isCur ? ' is-current' : ''}`;
-            btn.innerHTML = `<span>${st.id}</span>${isCleared ? '<span class="star">★</span>' : ''}`;
-            btn.title = `${st.id}. ${st.title}（${st.par}手）`;
-            btn.addEventListener('click', () => {
-              sound.playSelect();
-              stagesModal.classList.add('hidden');
-              loadStage(st.id - 1);
-            });
-            grid.appendChild(btn);
-          }
-          block.appendChild(grid);
-          stagesModalBody.appendChild(block);
-        }
+        btnReset.disabled = mode === 'animating' || mode === 'celebrating';
       }
 
       function renderHelpModal() {
-        const unlockedStage = gameMode === 'score'
-          ? 20
-          : Math.max(STAGES[currentStageIdx].id, saveData.maxStageUnlocked || 1);
-        let unlockedCount = 0;
         gimmickGuideListEl.innerHTML = '';
         for (const g of GIMMICK_GUIDE) {
-          const isUnlocked = unlockedStage >= g.stage;
-          if (isUnlocked) unlockedCount++;
           const li = document.createElement('li');
-          li.className = `guide-item${isUnlocked ? '' : ' is-locked'}`;
-          li.innerHTML = isUnlocked
-            ? `<div style="font-size:18px;line-height:1;">${g.icon}</div><div><div class="guide-name">${g.name}</div><div class="guide-desc">${g.desc}</div></div>`
-            : `<div style="font-size:16px;line-height:1;">🔒</div><div><div class="guide-name">？？？</div><div class="guide-desc">Stage ${g.stage} で登場</div></div>`;
+          li.className = 'guide-item';
+          li.innerHTML = `<div style="font-size:18px;line-height:1;">${g.icon}</div><div><div class="guide-name">${g.name}</div><div class="guide-desc">${g.desc}</div></div>`;
           gimmickGuideListEl.appendChild(li);
         }
-        gimmickProgressEl.textContent = `${unlockedCount} / ${GIMMICK_GUIDE.length} 解放`;
+        gimmickProgressEl.textContent = `Lv.1 〜 Lv.4`;
       }
 
       // =========================================================
-      // 7. PLAYER ACTIONS (SWAP, UNDO, RESET, HINT)
+      // 7. PLAYER ACTIONS (SWAP, RESET)
       // =========================================================
       function canSwapPair(x1, y1, x2, y2) {
-        return canSwapCells(board, x1, y1, x2, y2);
+        return canSwapCells(board, x1, y1, x2, y2, numBoard);
       }
 
       function executeSwap(x1, y1, x2, y2) {
         if (mode !== 'idle') return;
-        if (gameMode === 'puzzle') {
-          const st = STAGES[currentStageIdx];
-          if (movesUsed >= st.par) return;
-        } else {
-          if (scoreMovesLeft <= 0) return;
-        }
+        if (scoreMovesLeft <= 0) return;
         if (!canSwapPair(x1, y1, x2, y2)) {
           sound.playLocked();
           const a = board[y1][x1];
@@ -2019,21 +1892,13 @@
           return;
         }
 
-        const res = gameMode === 'score'
-          ? simulateScoreSwapTimeline(board, x1, y1, x2, y2, score)
-          : simulateSwapTimeline(board, x1, y1, x2, y2);
+        const res = simulateScoreSwapTimeline(board, numBoard, x1, y1, x2, y2, score, targetSum);
         if (!res) return;
 
-        if (gameMode === 'puzzle') {
-          history.push({ grid: cloneGrid(board), movesUsed, maxChain: maxChainThisRun });
-          movesUsed++;
-        } else {
-          scoreMovesLeft = Math.max(0, scoreMovesLeft - 1);
-          scoreTurnsPlayed++;
-        }
+        scoreMovesLeft = Math.max(0, scoreMovesLeft - 1);
+        scoreTurnsPlayed++;
 
         selectedCell = null;
-        hintPair = null;
         liveChain = 0;
         mode = 'animating';
         activeTimeline = res.timeline;
@@ -2045,51 +1910,6 @@
 
         prepareCurrentPhase();
         updateHud();
-      }
-
-      function undoMove() {
-        if (gameMode !== 'puzzle') return;
-        if (history.length === 0 || mode === 'animating' || mode === 'celebrating') return;
-        const prev = history.pop();
-        board = cloneGrid(prev.grid);
-        visualGrid = cloneGrid(prev.grid);
-        movesUsed = prev.movesUsed;
-        maxChainThisRun = prev.maxChain;
-        liveChain = 0;
-        mode = 'idle';
-        selectedCell = null;
-        hintPair = null;
-        ritzMood = 'thinking';
-        stageOverlayEl.classList.add('hidden');
-        ritzSpeechEl.textContent = '1手前に戻したよ。別の入れ替えを試してみよう。';
-        setTip(defaultTipText(), false);
-        sound.playSelect();
-        updateHud();
-      }
-
-      function showHint() {
-        if (gameMode !== 'puzzle') return;
-        if (mode === 'animating' || mode === 'celebrating') return;
-        if (mode === 'result') {
-          stageOverlayEl.classList.add('hidden');
-          mode = 'idle';
-        }
-        const st = STAGES[currentStageIdx];
-        const left = st.par - movesUsed;
-        const move = findWinningHint(board, left);
-        if (move) {
-          hintPair = { x1: move[0], y1: move[1], x2: move[2], y2: move[3] };
-          selectedCell = null;
-          sound.playSelect();
-          const isVert = move[0] === move[2];
-          ritzSpeechEl.textContent = isVert ? '光っている2マスを上下に入れ替えてみて。' : '光っている2マスを左右に入れ替えてみて。';
-          setTip(isVert ? '💡 点滅している2マスを上下に入れ替えるとクリアにつながります' : '💡 点滅している2マスを左右に入れ替えるとクリアにつながります', true);
-        } else {
-          hintPair = null;
-          sound.playLocked();
-          ritzSpeechEl.textContent = '今の配置からは手数が足りないみたい。1手戻すかやり直そう。';
-          setTip('💡 「1手戻す」または「やり直し」で前の状態に戻ってから試してください', true);
-        }
       }
 
       // =========================================================
@@ -2140,7 +1960,7 @@
       }
 
       function spawnConfettiBurst(count = 48) {
-        const colors = ['#0EA5E9', '#F59E0B', '#EF4444', '#10B981', '#FBBF24', '#FFFFFF'];
+        const colors = ['#2E7EC4', '#E8B738', '#DF5E68', '#389E74', '#FCE89D', '#FFFFFF'];
         const cssW = canvas.clientWidth || 400;
         for (let i = 0; i < count; i++) {
           confetti.push({
@@ -2175,11 +1995,12 @@
         }
         const ph = activeTimeline[timelineIdx];
         visualGrid = cloneGrid(ph.beforeGrid);
+        visualNumGrid = cloneNumGrid(ph.beforeNums);
 
         if (ph.kind === 'swap') {
           sound.playSwap();
         } else if (ph.kind === 'match') {
-          if (ph.chain >= 2) ritzMood = 'excited';
+          if (ph.chain >= 2 || ph.stepTargetHits > 0) ritzMood = 'excited';
         }
       }
 
@@ -2195,7 +2016,7 @@
         } else if (ph.kind === 'match') {
           bumpCombo(ph.chain);
           sound.playChain(ph.chain);
-          hitstopTimer = ph.chain >= 2 ? 0.045 : 0.03;
+          hitstopTimer = (ph.chain >= 2 || ph.stepTargetHits > 0) ? 0.048 : 0.03;
           if (ph.chain >= 2) {
             shakeTime = 0.14; shakeMag = Math.min(8, 3 + ph.chain * 1.4);
             triggerFlash('#FFFFFF', ph.chain >= 3 ? 0.24 : 0.14);
@@ -2209,20 +2030,47 @@
             spawnParticles(c.x, c.y, '#FFFFFF', 4, 2.4, 'star', 2.8);
             spawnRing(c.x, c.y, bc.light, 1.05, 0.24);
           }
+
           if (ph.cells.length > 0) {
             const avgX = sumX / ph.cells.length, avgY = sumY / ph.cells.length;
-            if (gameMode === 'score' && ph.points) {
-              score = ph.scoreAfter;
-              const newLv = calcScoreLevel(score);
-              if (newLv > scoreLevel) {
-                scoreLevel = newLv;
-                spawnFloatText(2.5, 1.5, `LEVEL ${scoreLevel}!`, '#FDE68A', true);
+            score = ph.scoreAfter;
+            const newLv = calcScoreLevel(score);
+            if (newLv > scoreLevel) {
+              scoreLevel = newLv;
+              spawnFloatText(3.5, 1.2, `LEVEL ${scoreLevel}!`, '#FDE68A', true);
+            }
+
+            // Per-group arithmetic formula & Target Sum bonus feedback
+            let hitMsg = null;
+            if (ph.groups && ph.groups.length > 0) {
+              for (const grp of ph.groups) {
+                if (!grp.nums || grp.nums.length === 0) continue;
+                const expr = `${grp.nums.join('+')}=${grp.sum}`;
+                if (grp.isTargetHit) {
+                  targetHitsThisRun++;
+                  sound.playTargetHit();
+                  triggerFlash('#FEF08A', 0.28);
+                  spawnConfettiBurst(18);
+                  spawnRing(grp.avgX, grp.avgY, '#FDE047', 1.8, 0.36);
+                  spawnFloatText(grp.avgX, Math.max(0.5, grp.avgY - 0.55), `${expr} ★ PERFECT!`, '#FDE047', true);
+                  hitMsg = `ピッタリ ${grp.targetVal}！（${expr}） ボーナス +${grp.bonusPts.toLocaleString('ja-JP')}！`;
+                } else {
+                  spawnFloatText(grp.avgX, Math.max(0.45, grp.avgY - 0.45), expr, '#E2E8F0', false);
+                }
               }
-              spawnFloatText(avgX, avgY, `+${ph.points.toLocaleString('ja-JP')}`, ph.chain >= 2 ? '#FEF08A' : '#FFFFFF', ph.chain >= 2);
-            } else {
-              spawnFloatText(avgX, avgY, ph.chain >= 2 ? `${ph.chain} 連鎖!` : 'CLEAR', '#FFFFFF', ph.chain >= 2);
+            }
+            if (ph.stepTargetHits > 0 && ph.targetAfter) {
+              targetSum = ph.targetAfter;
+              pulseTargetBadge();
+            }
+            spawnFloatText(avgX, Math.min(GRID_H - 0.5, avgY + 0.2), `+${ph.points.toLocaleString('ja-JP')}`, (ph.chain >= 2 || ph.stepTargetHits > 0) ? '#FEF08A' : '#FFFFFF', ph.chain >= 2 || ph.stepTargetHits > 0);
+            if (hitMsg) {
+              ritzSpeechEl.textContent = hitMsg;
+            } else if (ph.chain >= 2) {
+              ritzSpeechEl.textContent = ph.chain >= 3 ? `${ph.chain}連鎖、きれいにつながったね。` : `${ph.chain}連鎖。いい感じ。`;
             }
           }
+
           if (ph.thaws.length > 0) {
             sound.playThaw();
             for (const th of ph.thaws) {
@@ -2244,12 +2092,10 @@
               spawnFloatText(oj.x, oj.y, 'BREAK', pal.ojamaTop, false);
             }
           }
-          if (ph.chain >= 2) {
-            ritzSpeechEl.textContent = ph.chain >= 3 ? `${ph.chain}連鎖、きれいにつながったね。` : `${ph.chain}連鎖。いい感じ。`;
-          }
         }
 
         visualGrid = cloneGrid(ph.afterGrid);
+        visualNumGrid = cloneNumGrid(ph.afterNums);
         updateHud();
 
         timelineIdx++;
@@ -2261,158 +2107,99 @@
         activeTimeline = null;
         if (pendingResult) {
           board = cloneGrid(pendingResult.finalGrid);
-          visualGrid = cloneGrid(pendingResult.finalGrid);
+          numBoard = cloneNumGrid(pendingResult.finalNums);
+          visualGrid = cloneGrid(board);
+          visualNumGrid = cloneNumGrid(numBoard);
+          score = pendingResult.finalScore;
+          targetSum = pendingResult.finalTargetSum;
+          scoreLevel = calcScoreLevel(score);
+
+          let dirtySave = false;
+          if (score > (saveData.highScore || 0)) {
+            saveData.highScore = score;
+            dirtySave = true;
+          }
+          if (maxChainThisRun > (saveData.bestScoreChain || 0)) {
+            saveData.bestScoreChain = maxChainThisRun;
+            dirtySave = true;
+          }
+          if (targetHitsThisRun > (saveData.bestTargetHits || 0)) {
+            saveData.bestTargetHits = targetHitsThisRun;
+            dirtySave = true;
+          }
+          if (dirtySave) persistSave();
+
+          if (pendingResult.bonusMoves > 0) {
+            scoreMovesLeft = Math.min(SCORE_MAX_MOVES, scoreMovesLeft + pendingResult.bonusMoves);
+            sound.playBonusMove();
+            spawnFloatText(3.5, 2.2, `+${pendingResult.bonusMoves}手 BONUS!`, '#89ECC2', true);
+          }
         }
 
-        if (gameMode === 'score') {
-          if (pendingResult) {
-            score = pendingResult.finalScore;
-            scoreLevel = calcScoreLevel(score);
-            if (score > (saveData.highScore || 0)) {
-              saveData.highScore = score;
-              persistSave();
-            }
-            if (pendingResult.bonusMoves > 0) {
-              scoreMovesLeft = Math.min(SCORE_MAX_MOVES, scoreMovesLeft + pendingResult.bonusMoves);
-              sound.playBonusMove();
-              spawnFloatText(2.5, 2.5, `+${pendingResult.bonusMoves}手 BONUS!`, '#6EE7B7', true);
-            }
+        if (scoreMovesLeft <= 0) {
+          const isNewRecord = score > runStartHighScore;
+          if (score > (saveData.highScore || 0)) saveData.highScore = score;
+          if (maxChainThisRun > (saveData.bestScoreChain || 0)) saveData.bestScoreChain = maxChainThisRun;
+          if (targetHitsThisRun > (saveData.bestTargetHits || 0)) saveData.bestTargetHits = targetHitsThisRun;
+          persistSave();
+
+          mode = 'celebrating';
+          celebrateTimer = 0.55;
+          ritzMood = isNewRecord ? 'clear' : 'thinking';
+          if (isNewRecord) {
+            sound.playClear();
+            triggerFlash('#FEF9C3', 0.36);
+            spawnConfettiBurst(52);
+            ritzSpeechEl.textContent = `ハイスコア更新！ ${score.toLocaleString('ja-JP')} 点だったよ。`;
+          } else {
+            sound.playClear();
+            ritzSpeechEl.textContent = `お疲れさま。合計 ${score.toLocaleString('ja-JP')} 点（ピッタリ ${targetHitsThisRun}回）だったよ。`;
           }
-
-          if (scoreMovesLeft <= 0) {
-            const isNewRecord = score > runStartHighScore;
-            if (score > (saveData.highScore || 0)) saveData.highScore = score;
-            if (maxChainThisRun > (saveData.bestScoreChain || 0)) saveData.bestScoreChain = maxChainThisRun;
-            persistSave();
-
-            mode = 'celebrating';
-            celebrateTimer = 0.55;
-            ritzMood = isNewRecord ? 'clear' : 'thinking';
-            if (isNewRecord) {
-              sound.playClear();
-              triggerFlash('#FEF9C3', 0.36);
-              spawnConfettiBurst(52);
-              ritzSpeechEl.textContent = `ハイスコア更新！ ${score.toLocaleString('ja-JP')} 点だったよ。`;
-            } else {
-              sound.playFinishScore ? sound.playFinishScore() : sound.playClear();
-              ritzSpeechEl.textContent = `お疲れさま。合計 ${score.toLocaleString('ja-JP')} 点だったよ。`;
-            }
-            pendingResult = { isNewRecord };
-            updateHud();
-            return;
-          }
-
-          // Defensive deadlock guard
-          if (!hasAnyValidSwap(board)) {
-            board = generateRandomScoreBoard();
-            visualGrid = cloneGrid(board);
-            ritzSpeechEl.textContent = '動かせる場所がなくなったから、盤面をシャッフルしたよ。';
-          } else if (pendingResult && pendingResult.bonusMoves > 0) {
-            ritzSpeechEl.textContent = `${pendingResult.chains}連鎖ボーナスで残り手数 +${pendingResult.bonusMoves}！`;
-          } else if (pendingResult && pendingResult.chains === 0) {
-            ritzSpeechEl.textContent = '仕込みの1手だね。次で大きな連鎖を狙おう。';
-          } else if (pendingResult && pendingResult.chains === 1) {
-            ritzSpeechEl.textContent = `+${pendingResult.totalGained.toLocaleString('ja-JP')} 点。次は連鎖も狙ってみよう。`;
-          }
-
-          mode = 'idle';
-          ritzMood = 'thinking';
+          pendingResult = { isNewRecord };
           updateHud();
           return;
         }
 
-        const rem = countTargets(board);
-        const st = STAGES[currentStageIdx];
-
-        if (rem === 0) {
-          mode = 'celebrating';
-          celebrateTimer = 0.52;
-          ritzMood = 'clear';
-          sound.playClear();
-          triggerFlash('#FEF9C3', 0.36);
-          spawnConfettiBurst(50);
-
-          saveData.cleared[st.id] = true;
-          saveData.bestChain[st.id] = Math.max(saveData.bestChain[st.id] || 0, maxChainThisRun);
-          saveData.maxStageUnlocked = Math.max(saveData.maxStageUnlocked || 1, Math.min(STAGES.length, st.id + 1));
-          persistSave();
-
-          const isLast = currentStageIdx === STAGES.length - 1;
-          ritzSpeechEl.textContent = isLast
-            ? '全20ステージクリア。最後まで解き切れたね。'
-            : `${maxChainThisRun}連鎖で全消し。きれいに解けたよ。`;
-          updateHud();
-        } else if (movesUsed >= st.par) {
-          mode = 'result';
-          ritzMood = 'oops';
-          sound.playFail();
-          const diag = diagnoseFailure(board);
-          ritzSpeechEl.textContent = diag;
-          showOverlay({ cleared: false, remaining: rem, diagnosis: diag });
-          updateHud();
-        } else {
-          mode = 'idle';
-          ritzMood = 'thinking';
-          const left = st.par - movesUsed;
-          ritzSpeechEl.textContent = `あと ${left} 手。残りのブロックをどう繋げようか。`;
-          updateHud();
+        // Defensive deadlock guard
+        if (!hasAnyValidSwap(board, numBoard)) {
+          const fresh = generateRandomScoreState();
+          board = fresh.grid;
+          numBoard = fresh.nums;
+          visualGrid = cloneGrid(board);
+          visualNumGrid = cloneNumGrid(numBoard);
+          ritzSpeechEl.textContent = '動かせる場所がなくなったから、盤面をシャッフルしたよ。';
+        } else if (pendingResult && pendingResult.targetHits > 0) {
+          ritzSpeechEl.textContent = `ピッタリ達成で残り手数 +${pendingResult.bonusMoves}！ 次の目標は合計「${targetSum}」だよ。`;
+        } else if (pendingResult && pendingResult.bonusMoves > 0) {
+          ritzSpeechEl.textContent = `${pendingResult.chains}連鎖ボーナスで残り手数 +${pendingResult.bonusMoves}！`;
+        } else if (pendingResult && pendingResult.chains === 0) {
+          ritzSpeechEl.textContent = `仕込みの1手だね。同じ色で合計「${targetSum}」になる形を探してみよう。`;
+        } else if (pendingResult && pendingResult.chains === 1) {
+          ritzSpeechEl.textContent = `+${pendingResult.totalGained.toLocaleString('ja-JP')} 点。次は合計「${targetSum}」ピッタリを狙ってみよう。`;
         }
+
+        mode = 'idle';
+        ritzMood = 'thinking';
+        updateHud();
       }
 
       function showOverlay(opts) {
         stageOverlayEl.classList.remove('hidden');
-
-        if (opts.scoreFinished) {
-          overlayEmojiEl.textContent = opts.isNewRecord ? '🏆' : '✨';
-          overlayTitleEl.textContent = opts.isNewRecord ? 'NEW HIGH SCORE!' : 'FINISH!';
-          overlayDescEl.textContent = `到達 Lv.${scoreLevel}（${scoreTurnsPlayed} 手プレイ）`;
-          overlayStat1Label.textContent = 'SCORE';
-          overlayStat2Label.textContent = 'MAX CHAIN';
-          overlayChainEl.textContent = `${score.toLocaleString('ja-JP')}`;
-          overlayMovesEl.textContent = `${maxChainThisRun} 連鎖`;
-          if (opts.isNewRecord) {
-            overlayNextUnlockEl.textContent = '自己ベストを更新しました！';
-            overlayNextUnlockEl.classList.remove('hidden');
-          } else {
-            overlayNextUnlockEl.textContent = `BEST SCORE：${(saveData.highScore || 0).toLocaleString('ja-JP')}`;
-            overlayNextUnlockEl.classList.remove('hidden');
-          }
-          overlayLeftBtn.textContent = 'パズルへ';
-          overlayRightBtn.textContent = 'もう一回遊ぶ';
-          return;
-        }
-
-        const { cleared, isLast, nextStage, remaining } = opts;
-        const st = STAGES[currentStageIdx];
-        overlayStat1Label.textContent = 'MAX CHAIN';
-        overlayStat2Label.textContent = '手数';
-        overlayChainEl.textContent = `${maxChainThisRun} 連鎖`;
-        overlayMovesEl.textContent = `${movesUsed} / ${st.par} 手`;
-
-        if (cleared) {
-          const areaClear = nextStage && nextStage.area !== st.area;
-          overlayEmojiEl.textContent = isLast ? '🏆' : areaClear ? '🎉' : '✨';
-          overlayTitleEl.textContent = isLast ? 'ALL 20 STAGES CLEAR' : areaClear ? `AREA ${st.area} CLEAR` : `STAGE ${st.id} CLEAR`;
-          overlayDescEl.textContent = isLast
-            ? '全20ステージをクリアしました。'
-            : `「${st.title}」を ${maxChainThisRun} 連鎖で全消し。`;
-
-          if (nextStage && nextStage.newGimmick) {
-            overlayNextUnlockEl.textContent = `NEW：次は「${nextStage.newGimmick}」が登場`;
-            overlayNextUnlockEl.classList.remove('hidden');
-          } else {
-            overlayNextUnlockEl.classList.add('hidden');
-          }
-          overlayLeftBtn.textContent = 'もう一回';
-          overlayRightBtn.textContent = isLast ? 'Stage 1 へ' : areaClear ? `Area ${nextStage.area} へ →` : `Stage ${nextStage.id} へ →`;
+        overlayEmojiEl.textContent = opts.isNewRecord ? '🏆' : '✨';
+        overlayTitleEl.textContent = opts.isNewRecord ? 'NEW HIGH SCORE!' : 'FINISH!';
+        overlayDescEl.textContent = `到達 Lv.${scoreLevel}・ピッタリ合計 ${targetHitsThisRun} 回（${scoreTurnsPlayed} 手プレイ）`;
+        overlayStat1Label.textContent = 'SCORE';
+        overlayStat2Label.textContent = 'MAX CHAIN';
+        overlayChainEl.textContent = `${score.toLocaleString('ja-JP')}`;
+        overlayMovesEl.textContent = `${maxChainThisRun} 連鎖`;
+        if (opts.isNewRecord) {
+          overlayNextUnlockEl.textContent = '自己ベストを更新しました！';
         } else {
-          overlayEmojiEl.textContent = '👓';
-          overlayTitleEl.textContent = '手数オーバー';
-          overlayDescEl.textContent = opts.diagnosis || `ブロックが ${remaining} 個残っています。`;
-          overlayNextUnlockEl.classList.add('hidden');
-          overlayLeftBtn.textContent = history.length > 0 ? '↶ 1手戻す' : '↻ やり直し';
-          overlayRightBtn.textContent = '💡 ヒント';
+          overlayNextUnlockEl.textContent = `BEST SCORE：${(saveData.highScore || 0).toLocaleString('ja-JP')}`;
         }
+        overlayNextUnlockEl.classList.remove('hidden');
+        overlayLeftBtn.textContent = 'メニューへ';
+        overlayRightBtn.textContent = 'もう一回遊ぶ';
       }
 
       // =========================================================
@@ -2420,7 +2207,16 @@
       // =========================================================
       let tileSize = 64, boardOffX = 0, boardOffY = 0, canvasCssW = 560, canvasCssH = 490;
 
+      function resizeMenuPortrait() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        menuRitzCanvas.width = 84 * dpr;
+        menuRitzCanvas.height = 84 * dpr;
+        mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
       function resizeCanvas() {
+        resizeMenuPortrait();
+        if (screen !== 'game') return;
         const rect = canvas.getBoundingClientRect();
         const cssW = Math.max(280, Math.round(rect.width || 560));
         const cssH = Math.max(245, Math.round(rect.height || cssW * (GRID_H / GRID_W)));
@@ -2437,8 +2233,8 @@
         boardOffY = Math.floor((cssH - tileSize * GRID_H) / 2);
 
         const pdpr = Math.min(window.devicePixelRatio || 1, 2);
-        portraitCanvas.width = 42 * pdpr;
-        portraitCanvas.height = 42 * pdpr;
+        portraitCanvas.width = 36 * pdpr;
+        portraitCanvas.height = 36 * pdpr;
         pCtx.setTransform(pdpr, 0, 0, pdpr, 0, 0);
       }
 
@@ -2554,57 +2350,132 @@
         c.restore();
       }
 
-      function drawColorEmblem(c, col, r) {
-        c.fillStyle = 'rgba(255, 255, 255, 0.88)';
+      function drawDiamondPath(c, r) {
+        c.beginPath();
+        c.moveTo(0, -r * 1.03);
+        c.lineTo(r * 1.01, 0);
+        c.lineTo(0, r * 1.03);
+        c.lineTo(-r * 1.01, 0);
+        c.closePath();
+      }
+
+      function drawOctagonPath(c, r, cut) {
+        const k = r * cut;
+        c.beginPath();
+        c.moveTo(-r + k, -r);
+        c.lineTo(r - k, -r);
+        c.lineTo(r, -r + k);
+        c.lineTo(r, r - k);
+        c.lineTo(r - k, r);
+        c.lineTo(-r + k, r);
+        c.lineTo(-r, r - k);
+        c.lineTo(-r, -r + k);
+        c.closePath();
+      }
+
+      function traceJewelSilhouette(c, col, r) {
+        if (col === 'R') drawDiamondPath(c, r * 0.96);
+        else if (col === 'B') {
+          c.beginPath();
+          c.arc(0, 0, r * 0.92, 0, Math.PI * 2);
+        } else if (col === 'Y') drawOctagonPath(c, r * 0.92, 0.56);
+        else drawOctagonPath(c, r * 0.92, 0.28);
+      }
+
+      function drawJewelFacetBlock(c, col, r, bc, t, hasNum = false) {
+        // Soft ambient drop shadow
+        c.save();
+        c.translate(0, r * 0.09);
+        c.fillStyle = 'rgba(15, 23, 42, 0.18)';
+        traceJewelSilhouette(c, col, r);
+        c.fill();
+        c.restore();
+
+        const grad = c.createLinearGradient(-r, -r, r, r);
+        grad.addColorStop(0, bc.light);
+        grad.addColorStop(0.46, bc.main);
+        grad.addColorStop(1, bc.dark);
+
+        traceJewelSilhouette(c, col, r);
+        c.fillStyle = grad;
+        c.fill();
+        c.strokeStyle = bc.dark;
+        c.lineWidth = Math.max(1.3, r * 0.075);
+        c.stroke();
+
         if (col === 'R') {
-          // Diamond
+          // Ruby diamond table & bevel lines
+          drawDiamondPath(c, r * 0.52);
+          c.fillStyle = hasNum ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.22)';
+          c.fill();
+          c.strokeStyle = 'rgba(255, 255, 255, 0.44)';
+          c.lineWidth = Math.max(1, r * 0.045);
+          c.stroke();
           c.beginPath();
-          c.moveTo(0, -r * 0.52); c.lineTo(r * 0.46, 0); c.lineTo(0, r * 0.52); c.lineTo(-r * 0.46, 0);
-          c.closePath(); c.fill();
+          c.moveTo(0, -r * 0.95); c.lineTo(0, -r * 0.52);
+          c.moveTo(r * 0.95, 0); c.lineTo(r * 0.52, 0);
+          c.moveTo(0, r * 0.95); c.lineTo(0, r * 0.52);
+          c.moveTo(-r * 0.95, 0); c.lineTo(-r * 0.52, 0);
+          c.stroke();
         } else if (col === 'B') {
-          // Circle / Ring
-          c.beginPath(); c.arc(0, 0, r * 0.36, 0, Math.PI * 2); c.fill();
-        } else if (col === 'Y') {
-          // 5-point star
-          drawStarPath(c, 0, 0, 5, r * 0.48, r * 0.22); c.fill();
-        } else if (col === 'G') {
-          // Triangle
+          // Sapphire round cut with specular highlight
           c.beginPath();
-          c.moveTo(0, -r * 0.46); c.lineTo(r * 0.46, r * 0.36); c.lineTo(-r * 0.46, r * 0.36);
-          c.closePath(); c.fill();
+          c.arc(0, 0, r * 0.56, 0, Math.PI * 2);
+          c.fillStyle = hasNum ? 'rgba(255, 255, 255, 0.13)' : 'rgba(255, 255, 255, 0.18)';
+          c.fill();
+          c.strokeStyle = 'rgba(255, 255, 255, 0.46)';
+          c.lineWidth = Math.max(1, r * 0.045);
+          c.stroke();
+          c.beginPath();
+          c.ellipse(-r * 0.3, -r * 0.34, r * 0.22, r * 0.11, -0.6, 0, Math.PI * 2);
+          c.fillStyle = 'rgba(255, 255, 255, 0.65)';
+          c.fill();
+        } else if (col === 'Y') {
+          // Topaz octagon with subtle 4-point star facet behind digit
+          drawStarPath(c, 0, 0, 4, r * 0.58, r * 0.26);
+          c.fillStyle = hasNum ? 'rgba(255, 255, 255, 0.28)' : 'rgba(255, 255, 255, 0.82)';
+          c.fill();
+          c.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+          c.lineWidth = Math.max(0.9, r * 0.04);
+          c.stroke();
+        } else {
+          // Emerald step-cut square
+          drawOctagonPath(c, r * 0.56, 0.28);
+          c.fillStyle = hasNum ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.22)';
+          c.fill();
+          c.strokeStyle = 'rgba(255, 255, 255, 0.48)';
+          c.lineWidth = Math.max(1, r * 0.045);
+          c.stroke();
+          c.beginPath();
+          c.moveTo(-r * 0.56, -r * 0.32);
+          c.lineTo(-r * 0.32, -r * 0.56);
+          c.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+          c.lineWidth = Math.max(1.2, r * 0.055);
+          c.lineCap = 'round';
+          c.stroke();
+        }
+
+        // Gentle rhythmic facet glint near upper-left bevel
+        const phase = col === 'R' ? 0 : col === 'B' ? 1.5 : col === 'Y' ? 3.1 : 4.6;
+        const pulse = 0.5 + 0.5 * Math.sin(t * 2.1 + phase);
+        if (pulse > 0.78) {
+          c.fillStyle = `rgba(255, 255, 255, ${(pulse - 0.78) * 2.8})`;
+          drawStarPath(c, -r * 0.44, -r * 0.44, 4, r * 0.18, r * 0.05);
+          c.fill();
         }
       }
 
       function drawBlockAt(c, ch, px, py, s, pal, t, opts = {}) {
         if (ch === '.') return;
-        const { matchGlow = 0, ojamaCrackGlow = 0, scaleX = 1, scaleY = 1 } = opts;
+        const { matchGlow = 0, ojamaCrackGlow = 0, scaleX = 1, scaleY = 1, num = 0 } = opts;
         const cx = px + s / 2, cy = py + s / 2;
-        const m = Math.max(3, s * 0.075);
+        const m = Math.max(3, s * 0.08);
         const bw = s - m * 2, bh = s - m * 2;
         const rad = Math.max(7, s * 0.19);
 
         c.save();
         c.translate(cx, cy);
         c.scale(scaleX, scaleY);
-
-        // Fixed Stone Platform '#'
-        if (ch === '#') {
-          drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh, rad * 0.75);
-          c.fillStyle = pal.stoneSide; c.fill();
-          drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh - Math.max(4, s * 0.09), rad * 0.7);
-          c.fillStyle = pal.stoneTop; c.fill();
-          c.strokeStyle = pal.stoneLine; c.lineWidth = 1.5;
-          drawRoundedRect(c, -bw / 2 + 2.5, -bh / 2 + 2.5, bw - 5, bh - Math.max(9, s * 0.16), rad * 0.5);
-          c.stroke();
-          // Corner rivets
-          c.fillStyle = pal.stoneSide;
-          const rv = bw * 0.31;
-          for (const [rx, ry] of [[-rv, -rv * 0.9], [rv, -rv * 0.9], [-rv, rv * 0.65], [rv, rv * 0.65]]) {
-            c.beginPath(); c.arc(rx, ry, Math.max(1.8, s * 0.036), 0, Math.PI * 2); c.fill();
-          }
-          c.restore();
-          return;
-        }
 
         // Movable Ojama Cracked Stone 'O'
         if (ch === 'O') {
@@ -2615,10 +2486,8 @@
           c.fillStyle = pal.ojamaSide; c.fill();
           drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh - Math.max(3, s * 0.08), rad * 0.92);
           c.fillStyle = pal.ojamaTop; c.fill();
-          // Subtle top highlight
           drawRoundedRect(c, -bw / 2 + 4, -bh / 2 + 3, bw - 8, bh * 0.24, rad * 0.5);
           c.fillStyle = 'rgba(255,255,255,0.28)'; c.fill();
-          // Distinct jagged crack lines (signals breakable by adjacent match)
           c.strokeStyle = pal.ojamaCrack;
           c.lineWidth = Math.max(2, s * 0.048);
           c.lineCap = 'round';
@@ -2643,47 +2512,46 @@
           return;
         }
 
-        // Color block (normal R/B/Y/G, iced r/b/y/g, chained 1/2/3/4)
+        // Color jewel (normal R/B/Y/G, iced r/b/y/g, chained 1/2/3/4)
         const isIce = !!THAW_MAP[ch];
         const isChained = CHAINED_SET.has(ch);
         const col = isIce ? THAW_MAP[ch] : COLOR_OF[ch];
         const bc = BLOCK_COLORS[col] || BLOCK_COLORS.B;
 
-        const bodyW = isIce ? bw * 0.78 : bw;
-        const bodyH = isIce ? bh * 0.78 : bh;
-        const bodyRad = isIce ? rad * 0.78 : rad;
+        const jewelR = (isIce ? bw * 0.78 : bw) / 2;
+        drawJewelFacetBlock(c, col, jewelR, bc, t, num > 0);
 
-        // Shadow base
-        drawRoundedRect(c, -bodyW / 2, -bodyH / 2, bodyW, bodyH, bodyRad);
-        c.fillStyle = bc.dark; c.fill();
+        // Centered bold numeral (1-5) for Make Target arithmetic
+        if (num > 0) {
+          const fontSize = Math.max(13, Math.round(jewelR * 1.02));
+          c.font = `900 ${fontSize}px ui-rounded, "Hiragino Maru Gothic ProN", "Segoe UI", system-ui, sans-serif`;
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.lineJoin = 'round';
+          c.lineWidth = Math.max(2.8, jewelR * 0.17);
+          c.strokeStyle = bc.dark;
+          const dy = isChained ? -jewelR * 0.1 : 1;
+          c.strokeText(String(num), 0, dy);
+          c.fillStyle = '#FFFFFF';
+          c.fillText(String(num), 0, dy);
+        }
 
-        // Main glossy face
-        drawRoundedRect(c, -bodyW / 2, -bodyH / 2, bodyW, bodyH - Math.max(3, s * 0.075), bodyRad * 0.92);
-        c.fillStyle = bc.main; c.fill();
-
-        // Top sheen highlight
-        drawRoundedRect(c, -bodyW / 2 + 4, -bodyH / 2 + 3, bodyW - 8, bodyH * 0.28, bodyRad * 0.5);
-        c.fillStyle = 'rgba(255,255,255,0.28)'; c.fill();
-
-        // Accessible inner emblem
-        drawColorEmblem(c, col, bodyW * 0.42);
-
-        // Chained horizontal lock bar ('1','2','3','4')
+        // Chained lock bar ('1','2','3','4') — positioned along lower rim when numbered so digit stays clear
         if (isChained) {
+          const barY = num > 0 ? bh * 0.31 : 0;
           c.strokeStyle = '#1E293B';
-          c.lineWidth = Math.max(3.5, s * 0.085);
-          c.beginPath(); c.moveTo(-bw / 2 + 2, 0); c.lineTo(bw / 2 - 2, 0); c.stroke();
+          c.lineWidth = Math.max(3.2, s * 0.078);
+          c.beginPath(); c.moveTo(-bw / 2 + 3, barY); c.lineTo(bw / 2 - 3, barY); c.stroke();
           c.strokeStyle = '#CBD5E1';
-          c.lineWidth = Math.max(2, s * 0.045);
-          c.setLineDash([s * 0.11, s * 0.06]);
-          c.beginPath(); c.moveTo(-bw / 2 + 3, 0); c.lineTo(bw / 2 - 3, 0); c.stroke();
+          c.lineWidth = Math.max(1.8, s * 0.042);
+          c.setLineDash([s * 0.1, s * 0.06]);
+          c.beginPath(); c.moveTo(-bw / 2 + 4, barY); c.lineTo(bw / 2 - 4, barY); c.stroke();
           c.setLineDash([]);
-          // Side clamps
           c.fillStyle = '#334155';
           c.strokeStyle = '#E2E8F0';
           c.lineWidth = 1.2;
-          for (const sx of [-bw / 2 + 3, bw / 2 - 3]) {
-            drawRoundedRect(c, sx - 3.5, -s * 0.12, 7, s * 0.24, 2.5);
+          for (const sx of [-bw / 2 + 4, bw / 2 - 4]) {
+            drawRoundedRect(c, sx - 3.2, barY - s * 0.1, 6.4, s * 0.2, 2.5);
             c.fill(); c.stroke();
           }
         }
@@ -2693,19 +2561,18 @@
           drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh, rad * 0.9);
           c.fillStyle = pal.iceFill; c.fill();
           c.strokeStyle = pal.iceStroke; c.lineWidth = Math.max(2.2, s * 0.055); c.stroke();
-          // Frost diagonal highlights
-          c.strokeStyle = 'rgba(255,255,255,0.88)';
+          c.strokeStyle = 'rgba(255,255,255,0.86)';
           c.lineWidth = Math.max(1.5, s * 0.032);
           c.lineCap = 'round';
           c.beginPath();
-          c.moveTo(-bw * 0.34, -bh * 0.12); c.lineTo(-bw * 0.1, -bh * 0.36);
-          c.moveTo(bw * 0.12, bh * 0.34); c.lineTo(bw * 0.34, bh * 0.12);
+          c.moveTo(-bw * 0.34, -bh * 0.14); c.lineTo(-bw * 0.12, -bh * 0.36);
+          c.moveTo(bw * 0.14, bh * 0.34); c.lineTo(bw * 0.34, bh * 0.14);
           c.stroke();
         }
 
         // Match flash glow overlay
         if (matchGlow > 0) {
-          drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh, rad);
+          traceJewelSilhouette(c, col, jewelR);
           c.fillStyle = `rgba(255, 255, 255, ${0.42 + 0.42 * Math.sin(matchGlow * Math.PI * 3)})`;
           c.fill();
           c.strokeStyle = '#FFFFFF';
@@ -2739,6 +2606,11 @@
 
       function renderAll(dt) {
         timeSec += dt;
+        if (screen === 'menu') {
+          mCtx.clearRect(0, 0, 84, 84);
+          drawRitzCharacter(mCtx, 42, 44, 68, { mood: 'thinking', t: timeSec });
+          return;
+        }
         const cssW = canvasCssW || canvas.clientWidth || 560;
         const cssH = canvasCssH || canvas.clientHeight || Math.round(cssW * (GRID_H / GRID_W));
         const pal = getPalette();
@@ -2748,13 +2620,7 @@
           celebrateTimer -= dt;
           if (celebrateTimer <= 0) {
             mode = 'result';
-            if (gameMode === 'score') {
-              showOverlay({ scoreFinished: true, isNewRecord: !!(pendingResult && pendingResult.isNewRecord) });
-            } else {
-              const isLast = currentStageIdx === STAGES.length - 1;
-              const nextStage = isLast ? null : STAGES[currentStageIdx + 1];
-              showOverlay({ cleared: true, isLast, nextStage });
-            }
+            showOverlay({ isNewRecord: !!(pendingResult && pendingResult.isNewRecord) });
           }
         }
 
@@ -2894,7 +2760,8 @@
               const pop = 1 + Math.sin(mg * Math.PI) * 0.08;
               sx *= pop; sy *= pop;
             }
-            drawBlockAt(ctx, ch, px, py, tileSize, pal, timeSec, { matchGlow: mg, ojamaCrackGlow: og, scaleX: sx, scaleY: sy });
+            const cellNum = (visualNumGrid && visualNumGrid[y]) ? visualNumGrid[y][x] : 0;
+            drawBlockAt(ctx, ch, px, py, tileSize, pal, timeSec, { matchGlow: mg, ojamaCrackGlow: og, scaleX: sx, scaleY: sy, num: cellNum });
           }
         }
 
@@ -2903,8 +2770,8 @@
           const ease = 1 - Math.pow(1 - prog, 3);
           const x0 = boardOffX + ph.x1 * tileSize, y0 = boardOffY + ph.y1 * tileSize;
           const x1 = boardOffX + ph.x2 * tileSize, y1 = boardOffY + ph.y2 * tileSize;
-          if (ph.a !== '.') drawBlockAt(ctx, ph.a, x0 + (x1 - x0) * ease, y0 + (y1 - y0) * ease, tileSize, pal, timeSec);
-          if (ph.b !== '.') drawBlockAt(ctx, ph.b, x1 + (x0 - x1) * ease, y1 + (y0 - y1) * ease, tileSize, pal, timeSec);
+          if (ph.a !== '.') drawBlockAt(ctx, ph.a, x0 + (x1 - x0) * ease, y0 + (y1 - y0) * ease, tileSize, pal, timeSec, { num: ph.numA || 0 });
+          if (ph.b !== '.') drawBlockAt(ctx, ph.b, x1 + (x0 - x1) * ease, y1 + (y0 - y1) * ease, tileSize, pal, timeSec, { num: ph.numB || 0 });
         }
 
         // Draw animated falling blocks (clipped cleanly to board top edge for random refills)
@@ -2916,7 +2783,7 @@
           for (const d of ph.drops) {
             const px = boardOffX + d.x * tileSize;
             const py = boardOffY + (d.fromY + (d.toY - d.fromY) * ease) * tileSize;
-            drawBlockAt(ctx, d.ch, px, py, tileSize, pal, timeSec, { scaleX: 0.95, scaleY: 1.05 });
+            drawBlockAt(ctx, d.ch, px, py, tileSize, pal, timeSec, { scaleX: 0.95, scaleY: 1.05, num: d.num || 0 });
           }
           ctx.restore();
         }
@@ -3001,33 +2868,6 @@
           }
         }
 
-        // Real-time BFS Hint Pair Highlight (Horizontal or Vertical!)
-        if (mode === 'idle' && hintPair) {
-          const pulse = 0.65 + 0.35 * Math.sin(timeSec * 7.5);
-          const minX = Math.min(hintPair.x1, hintPair.x2);
-          const minY = Math.min(hintPair.y1, hintPair.y2);
-          const isVert = hintPair.x1 === hintPair.x2;
-          const hx = boardOffX + minX * tileSize + 2;
-          const hy = boardOffY + minY * tileSize + 2;
-          const hw = (isVert ? tileSize : tileSize * 2) - 4;
-          const hh = (isVert ? tileSize * 2 : tileSize) - 4;
-          ctx.save();
-          drawRoundedRect(ctx, hx, hy, hw, hh, Math.max(10, tileSize * 0.2));
-          ctx.fillStyle = `rgba(245, 158, 11, ${0.14 * pulse})`; ctx.fill();
-          ctx.strokeStyle = pal.hintStroke; ctx.lineWidth = 3; ctx.setLineDash([7, 4]); ctx.stroke();
-          ctx.setLineDash([]);
-
-          const midX = hx + hw / 2;
-          const midY = hy + hh / 2;
-          ctx.fillStyle = pal.hintStroke;
-          ctx.beginPath(); ctx.arc(midX, midY, 12, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = '800 13px sans-serif';
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(isVert ? '⇅' : '⇄', midX, midY + 0.5);
-          ctx.restore();
-        }
-
         // Shockwave rings
         for (const rg of rings) {
           const p = 1 - rg.life / rg.maxLife;
@@ -3086,9 +2926,9 @@
         ctx.restore();
         drawLiveComboBanner(ctx, cssW);
 
-        // Ritz Portrait
-        pCtx.clearRect(0, 0, 42, 42);
-        drawRitzCharacter(pCtx, 21, 22, 34, { mood: ritzMood, t: timeSec });
+        // Ritz Portrait (36x36)
+        pCtx.clearRect(0, 0, 36, 36);
+        drawRitzCharacter(pCtx, 18, 19, 30, { mood: ritzMood, t: timeSec });
       }
 
       // =========================================================
@@ -3175,90 +3015,50 @@
       canvas.addEventListener('pointercancel', () => { dragState = null; });
       canvas.addEventListener('pointerleave', () => { hoverCell = null; });
 
-      // Button events
-      tabPuzzle.addEventListener('click', () => setGameMode('puzzle'));
-      tabScore.addEventListener('click', () => setGameMode('score'));
-
-      btnPrevStage.addEventListener('click', () => { if (currentStageIdx > 0) loadStage(currentStageIdx - 1); });
-      btnNextStage.addEventListener('click', () => { if (currentStageIdx < STAGES.length - 1) loadStage(currentStageIdx + 1); });
-      btnOpenStages.addEventListener('click', () => { sound.playSelect(); renderStagesModal(); stagesModal.classList.remove('hidden'); });
-      btnCloseStages.addEventListener('click', () => stagesModal.classList.add('hidden'));
-      stagesModal.addEventListener('click', (e) => { if (e.target === stagesModal) stagesModal.classList.add('hidden'); });
+      // Menu & Game Button Events
+      btnStartScore.addEventListener('click', () => { sound.playSelect(); startScoreGame(); });
+      btnMenu.addEventListener('click', () => {
+        if (mode === 'animating' || mode === 'celebrating') return;
+        sound.playSelect();
+        openMenu();
+      });
+      btnMenuMute.addEventListener('click', toggleMute);
+      btnMenuHelp.addEventListener('click', () => { sound.playSelect(); renderHelpModal(); helpModal.classList.remove('hidden'); });
+      btnMenuTheme.addEventListener('click', toggleTheme);
 
       btnHelp.addEventListener('click', () => { sound.playSelect(); renderHelpModal(); helpModal.classList.remove('hidden'); });
       btnCloseHelp.addEventListener('click', () => helpModal.classList.add('hidden'));
       helpModal.addEventListener('click', (e) => { if (e.target === helpModal) helpModal.classList.add('hidden'); });
 
-      btnUndo.addEventListener('click', undoMove);
       btnReset.addEventListener('click', () => {
         sound.playSelect();
-        if (gameMode === 'score') startScoreGame();
-        else loadStage(currentStageIdx);
-      });
-      btnHint.addEventListener('click', showHint);
-
-      btnMute.addEventListener('click', () => {
-        sound.muted = !sound.muted;
-        btnMute.textContent = sound.muted ? '🔇' : '🔊';
-        if (!sound.muted) {
-          sound.unlock();
-          sound.playSelect();
-        }
+        startScoreGame();
       });
 
-      btnTheme.addEventListener('click', () => {
-        const root = document.documentElement;
-        if (isDarkMode()) { root.classList.remove('dark'); root.classList.add('light'); }
-        else { root.classList.remove('light'); root.classList.add('dark'); }
-        syncThemeBtn();
-      });
+      btnMute.addEventListener('click', toggleMute);
+      btnTheme.addEventListener('click', toggleTheme);
 
       overlayLeftBtn.addEventListener('click', () => {
-        if (gameMode === 'score') {
-          setGameMode('puzzle');
-          return;
-        }
-        const cleared = countTargets(board) === 0;
-        if (cleared) {
-          sound.playSelect();
-          loadStage(currentStageIdx);
-        } else if (history.length > 0) {
-          undoMove();
-        } else {
-          sound.playSelect();
-          loadStage(currentStageIdx);
-        }
+        sound.playSelect();
+        openMenu();
       });
 
       overlayRightBtn.addEventListener('click', () => {
-        if (gameMode === 'score') {
-          sound.playSelect();
-          startScoreGame();
-          return;
-        }
-        const cleared = countTargets(board) === 0;
-        if (cleared) {
-          sound.playSelect();
-          if (currentStageIdx < STAGES.length - 1) loadStage(currentStageIdx + 1);
-          else loadStage(0);
-        } else {
-          showHint();
-        }
+        sound.playSelect();
+        startScoreGame();
       });
 
       window.addEventListener('keydown', (e) => {
-        if (!stagesModal.classList.contains('hidden') || !helpModal.classList.contains('hidden')) {
-          if (e.key === 'Escape') { stagesModal.classList.add('hidden'); helpModal.classList.add('hidden'); }
+        if (!helpModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') helpModal.classList.add('hidden');
           return;
         }
+        if (screen !== 'game') return;
         const k = e.key.toLowerCase();
-        if (k === 'z' || e.key === 'Backspace') { e.preventDefault(); undoMove(); }
-        else if (k === 'r') {
+        if (k === 'r') {
           e.preventDefault();
-          if (gameMode === 'score') startScoreGame();
-          else loadStage(currentStageIdx);
-        } else if (k === 'h') { e.preventDefault(); showHint(); }
-        else if (selectedCell && mode === 'idle') {
+          startScoreGame();
+        } else if (selectedCell && mode === 'idle') {
           const { x, y } = selectedCell;
           if (e.key === 'ArrowLeft' && x > 0) { e.preventDefault(); executeSwap(x, y, x - 1, y); }
           else if (e.key === 'ArrowRight' && x + 1 < GRID_W) { e.preventDefault(); executeSwap(x, y, x + 1, y); }
@@ -3270,10 +3070,11 @@
       window.addEventListener('resize', resizeCanvas);
 
       // =========================================================
-      // 11. BOOT
+      // 11. BOOT (Launch into Mode Select Menu)
       // =========================================================
       syncThemeBtn();
-      loadStage(0);
+      syncMuteBtns();
+      openMenu();
 
       let lastTs = performance.now();
       function loop(ts) {
