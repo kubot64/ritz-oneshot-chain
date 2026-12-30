@@ -445,7 +445,7 @@
     }
 
     #gameCanvas {
-      width: min(100%, max(280px, calc((100dvh - 196px) * 8 / 7)));
+      width: min(100%, max(280px, calc((100dvh - 208px) * 8 / 7)));
       margin: 0 auto;
       aspect-ratio: 8 / 7;
       border-radius: 18px;
@@ -570,19 +570,104 @@
     }
     .dock-btn:hover:not(:disabled) { background: var(--surface-2); }
 
-    .micro-tip {
-      text-align: center;
+    .help-pill-btn {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
       font-size: 12px;
-      color: var(--muted);
-      min-height: 18px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
-    .micro-tip.is-hint {
-      background: var(--surface-2);
+    .help-pill-btn:hover { background: var(--surface-2); }
+
+    .menu-gimmicks {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+    .menu-gm-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .menu-gm-name {
+      font-size: 11px;
+      font-weight: 800;
       color: var(--ink);
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 10px;
     }
+    .menu-gm-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .gimmick-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 26px;
+    }
+    .gl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .gl-pill:hover { background: var(--surface-2); }
+    .gl-pill.is-locked {
+      opacity: 0.62;
+      color: var(--muted);
+    }
+    .gl-pill.is-active {
+      border-color: #B8891E;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+    .gl-lv {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      opacity: 0.85;
+    }
+    .gl-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 16px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .gl-x2 { background: #B8891E; color: #FFFDF7; }
+    .gl-wild { background: #F7E7B2; color: #6E4B06; border: 1px solid #B8891E; }
+    .gl-neg { background: var(--surface-2); color: var(--ink); border: 1px dashed var(--muted); }
+    .gl-goal { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #D97706; }
 
     /* Modals */
     .modal-backdrop {
@@ -726,11 +811,29 @@
           <span>ピッタリ最高 <span id="menuBestTargets">0</span> 回</span>
         </div>
       </button>
+
+      <div class="menu-gimmicks" aria-label="登場するギミック早見">
+        <div class="menu-gm-item">
+          <span class="gl-tag gl-x2">×2</span>
+          <span class="menu-gm-name">得点2倍</span>
+          <span class="menu-gm-sub">Lv.2〜 / 2個で4倍</span>
+        </div>
+        <div class="menu-gm-item">
+          <span class="gl-tag gl-wild">★</span>
+          <span class="menu-gm-name">万能数字</span>
+          <span class="menu-gm-sub">Lv.3〜 / 1〜9に自動変化</span>
+        </div>
+        <div class="menu-gm-item">
+          <span class="gl-tag gl-neg">-1〜-4</span>
+          <span class="menu-gm-name">引き算</span>
+          <span class="menu-gm-sub">Lv.4〜 / 合計を減らす</span>
+        </div>
+      </div>
     </div>
 
     <div class="menu-utils">
       <button id="btnMenuMute" type="button" class="press menu-util-btn">🔊 効果音 ON</button>
-      <button id="btnMenuHelp" type="button" class="press menu-util-btn">? あそびかた</button>
+      <button id="btnMenuHelp" type="button" class="press menu-util-btn">? ルール説明</button>
       <button id="btnMenuTheme" type="button" class="press menu-util-btn">🌙 テーマ</button>
     </div>
   </section>
@@ -750,8 +853,8 @@
       </div>
 
       <div class="top-actions">
+        <button id="btnHelp" type="button" class="press help-pill-btn" title="あそびかた・ギミック説明" aria-label="ルール説明">? ルール</button>
         <button id="btnMute" type="button" class="press icon-btn" title="効果音 ON/OFF" aria-label="効果音切替">🔊</button>
-        <button id="btnHelp" type="button" class="press icon-btn" title="あそびかた・ギミック図鑑" aria-label="ヘルプ">?</button>
         <button id="btnTheme" type="button" class="press icon-btn" title="テーマ切替" aria-label="テーマ切替">🌙</button>
       </div>
     </header>
@@ -813,8 +916,13 @@
       <button id="btnReset" type="button" class="press dock-btn" title="新規ゲーム (R)">↻ 新規ゲーム</button>
     </div>
 
-    <!-- Single-line dynamic tip bar -->
-    <div id="microTip" class="micro-tip">上下左右に入れ替え・同じ色の数字合計を「目標」ピッタリにすると大ボーナス＆+1手</div>
+    <!-- Always-Visible Interactive Gimmick Legend Bar -->
+    <div id="gimmickLegend" class="gimmick-legend" aria-label="ギミック早見（タップで詳細ルールを開く）">
+      <button type="button" class="gl-pill is-active" data-guide="goal"><span class="gl-tag gl-goal">目標</span><span>合計ピッタリで+1手</span></button>
+      <button type="button" id="glPillX2" class="gl-pill is-locked" data-guide="x2"><span class="gl-tag gl-x2">×2</span><span>得点2倍</span><span class="gl-lv">Lv.2</span></button>
+      <button type="button" id="glPillWild" class="gl-pill is-locked" data-guide="wild"><span class="gl-tag gl-wild">★</span><span>万能数字</span><span class="gl-lv">Lv.3</span></button>
+      <button type="button" id="glPillNeg" class="gl-pill is-locked" data-guide="neg"><span class="gl-tag gl-neg">-N</span><span>引き算</span><span class="gl-lv">Lv.4</span></button>
+    </div>
   </div>
 
   <!-- Modal: Help & Gimmick Guide -->
@@ -1747,7 +1855,10 @@
       const movesPillEl = document.getElementById('movesPill');
       const movesLeftTextEl = document.getElementById('movesLeftText');
       const btnReset = document.getElementById('btnReset');
-      const microTipEl = document.getElementById('microTip');
+      const gimmickLegendEl = document.getElementById('gimmickLegend');
+      const glPillX2El = document.getElementById('glPillX2');
+      const glPillWildEl = document.getElementById('glPillWild');
+      const glPillNegEl = document.getElementById('glPillNeg');
 
       const stageOverlayEl = document.getElementById('stageOverlay');
       const overlayEmojiEl = document.getElementById('overlayEmoji');
@@ -1893,13 +2004,19 @@
         gameScreen.classList.remove('hidden');
       }
 
-      function setTip(text, isHint = false) {
-        microTipEl.textContent = text;
-        microTipEl.classList.toggle('is-hint', isHint);
-      }
-
-      function defaultTipText() {
-        return '上下左右に入れ替え・同じ色の数字合計を「目標」ピッタリにすると大ボーナス＆+1手';
+      function syncGimmickLegend() {
+        const items = [
+          { el: glPillX2El, lv: 2 },
+          { el: glPillWildEl, lv: 3 },
+          { el: glPillNegEl, lv: 4 },
+        ];
+        for (const it of items) {
+          const unlocked = scoreLevel >= it.lv;
+          it.el.classList.toggle('is-active', unlocked);
+          it.el.classList.toggle('is-locked', !unlocked);
+          const lvSpan = it.el.querySelector('.gl-lv');
+          if (lvSpan) lvSpan.classList.toggle('hidden', unlocked);
+        }
       }
 
       function resetJuice() {
@@ -1952,7 +2069,6 @@
 
         stageOverlayEl.classList.add('hidden');
         ritzSpeechEl.textContent = '20手スタート。同じ色の数字を足して「15」ピッタリを狙ってみよう。';
-        setTip(defaultTipText(), false);
         updateHud();
         resizeCanvas();
       }
@@ -1969,6 +2085,7 @@
 
         movesLeftTextEl.textContent = `${scoreMovesLeft} 手`;
         movesPillEl.classList.toggle('is-zero', scoreMovesLeft <= 3);
+        syncGimmickLegend();
 
         btnReset.disabled = mode === 'animating' || mode === 'celebrating';
       }
@@ -2016,7 +2133,6 @@
         phaseElapsed = 0;
         pendingResult = res;
         stageOverlayEl.classList.add('hidden');
-        setTip(defaultTipText(), false);
 
         prepareCurrentPhase();
         updateHud();
@@ -3054,6 +3170,12 @@
       btnMenuTheme.addEventListener('click', toggleTheme);
 
       btnHelp.addEventListener('click', () => { sound.playSelect(); renderHelpModal(); helpModal.classList.remove('hidden'); });
+      gimmickLegendEl.addEventListener('click', (e) => {
+        if (!e.target.closest('.gl-pill')) return;
+        sound.playSelect();
+        renderHelpModal();
+        helpModal.classList.remove('hidden');
+      });
       btnCloseHelp.addEventListener('click', () => helpModal.classList.add('hidden'));
       helpModal.addEventListener('click', (e) => { if (e.target === helpModal) helpModal.classList.add('hidden'); });
 
