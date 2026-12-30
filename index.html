@@ -671,7 +671,7 @@
 
     .overlay-card {
       width: 100%;
-      max-width: 300px;
+      max-width: 324px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -680,12 +680,82 @@
       box-shadow: var(--modal-shadow);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .overlay-emoji { font-size: 30px; line-height: 1; }
     .overlay-title { margin: 0; font-size: 17px; font-weight: 800; }
     .overlay-desc { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    .ov-progress {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+    .ov-progress.is-close {
+      border-color: rgba(217, 119, 6, 0.55);
+      background: rgba(245, 158, 11, 0.09);
+    }
+    html.dark .ov-progress.is-close {
+      border-color: rgba(251, 191, 36, 0.5);
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .ov-progress.is-record {
+      border-color: rgba(15, 118, 110, 0.5);
+      background: rgba(20, 184, 166, 0.09);
+    }
+    .ov-progress-headline {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+      text-align: center;
+      letter-spacing: -0.01em;
+    }
+    .ov-progress.is-close .ov-progress-headline { color: #B45309; }
+    html.dark .ov-progress.is-close .ov-progress-headline { color: #FCD34D; }
+    .ov-progress.is-record .ov-progress-headline { color: #0F766E; }
+    html.dark .ov-progress.is-record .ov-progress-headline { color: #5EEAD4; }
+    .ov-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .ov-progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .ov-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0F766E, #14B8A6);
+      transition: width 0.35s ease;
+    }
+    .ov-progress.is-close .ov-progress-fill {
+      background: linear-gradient(90deg, #D97706, #F59E0B);
+    }
+    .ov-progress.is-record .ov-progress-fill {
+      background: linear-gradient(90deg, #0D9488, #F59E0B);
+    }
+    .ov-progress-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
 
     .overlay-stats {
       display: flex;
@@ -1138,6 +1208,17 @@
           <div>
             <h2 id="overlayTitle" class="overlay-title">NO MORE MOVES!</h2>
             <p id="overlayDesc" class="overlay-desc"></p>
+          </div>
+          <div id="overlayProgress" class="ov-progress hidden">
+            <div id="overlayProgressHeadline" class="ov-progress-headline"></div>
+            <div class="ov-progress-meta">
+              <span id="overlayProgressDetail"></span>
+              <span id="overlayProgressPct"></span>
+            </div>
+            <div class="ov-progress-track">
+              <div id="overlayProgressFill" class="ov-progress-fill" style="width:0%"></div>
+            </div>
+            <div id="overlayProgressSub" class="ov-progress-sub hidden"></div>
           </div>
           <div class="overlay-stats">
             <div>
@@ -2840,6 +2921,12 @@
       const overlayEmojiEl = document.getElementById('overlayEmoji');
       const overlayTitleEl = document.getElementById('overlayTitle');
       const overlayDescEl = document.getElementById('overlayDesc');
+      const overlayProgressEl = document.getElementById('overlayProgress');
+      const overlayProgressHeadlineEl = document.getElementById('overlayProgressHeadline');
+      const overlayProgressDetailEl = document.getElementById('overlayProgressDetail');
+      const overlayProgressPctEl = document.getElementById('overlayProgressPct');
+      const overlayProgressFillEl = document.getElementById('overlayProgressFill');
+      const overlayProgressSubEl = document.getElementById('overlayProgressSub');
       const overlayStat1Label = document.getElementById('overlayStat1Label');
       const overlayStat2Label = document.getElementById('overlayStat2Label');
       const overlayChainEl = document.getElementById('overlayChain');
@@ -3106,39 +3193,74 @@
         const activeGrid = (mode === 'animating' && visualGrid.length) ? visualGrid : board;
         const activeChalk = (mode === 'animating' && visualChalkGrid.length) ? visualChalkGrid : chalkBoard;
         if (g.type === 'score') {
+          const cur = Math.min(score, g.target);
+          const rem = Math.max(0, g.target - score);
           return {
             label: '目標スコア',
-            valueText: `${Math.min(score, g.target).toLocaleString('ja-JP')} / ${g.target.toLocaleString('ja-JP')}`,
+            valueText: `${cur.toLocaleString('ja-JP')} / ${g.target.toLocaleString('ja-JP')}`,
             done: score >= g.target,
+            current: cur,
+            target: g.target,
+            ratio: g.target > 0 ? Math.max(0, Math.min(1, cur / g.target)) : 0,
+            closeHeadline: `あと ${rem.toLocaleString('ja-JP')} 点だった！`,
+            progressDetail: `スコア ${cur.toLocaleString('ja-JP')} / ${g.target.toLocaleString('ja-JP')}`,
           };
         }
         if (g.type === 'wave') {
+          const cur = Math.min(stageWaveSplits, g.target);
+          const rem = Math.max(0, g.target - stageWaveSplits);
           return {
             label: '波及割算',
-            valueText: `${Math.min(stageWaveSplits, g.target)} / ${g.target} 回`,
+            valueText: `${cur} / ${g.target} 回`,
             done: stageWaveSplits >= g.target,
+            current: cur,
+            target: g.target,
+            ratio: g.target > 0 ? Math.max(0, Math.min(1, cur / g.target)) : 0,
+            closeHeadline: `波及 ${cur}/${g.target}（あと ${rem} 回だった！）`,
+            progressDetail: `波及割算 ${cur} / ${g.target} 回`,
           };
         }
         if (g.type === 'chain') {
           const bestCh = Math.max(liveChain, maxChainThisRun);
+          const cur = Math.min(bestCh, g.target);
+          const rem = Math.max(0, g.target - bestCh);
           return {
             label: `目標 ${g.target}連鎖`,
             valueText: bestCh >= g.target ? `${bestCh}連鎖 達成!` : `最大 ${bestCh} / ${g.target}連鎖`,
             done: bestCh >= g.target,
+            current: cur,
+            target: g.target,
+            ratio: g.target > 0 ? Math.max(0, Math.min(1, cur / g.target)) : 0,
+            closeHeadline: `最大 ${bestCh}/${g.target} 連鎖（あと ${rem} 連鎖！）`,
+            progressDetail: `最大連鎖 ${bestCh} / ${g.target} 連鎖`,
           };
         }
         if (g.type === 'targetNum') {
+          const cur = Math.min(stageTargetCleared, g.target);
+          const rem = Math.max(0, g.target - stageTargetCleared);
           return {
             label: `${g.targetVal}番球`,
-            valueText: `${Math.min(stageTargetCleared, g.target)} / ${g.target} 球`,
+            valueText: `${cur} / ${g.target} 球`,
             done: stageTargetCleared >= g.target,
+            current: cur,
+            target: g.target,
+            ratio: g.target > 0 ? Math.max(0, Math.min(1, cur / g.target)) : 0,
+            closeHeadline: `${g.targetVal}番球 あと ${rem} 球だった！`,
+            progressDetail: `${g.targetVal}番球 ${cur} / ${g.target} 球`,
           };
         }
         if (g.type === 'cueBreak') {
+          const cur = Math.min(stageCueBreaks, g.target);
+          const rem = Math.max(0, g.target - stageCueBreaks);
           return {
             label: '★全消し手球',
-            valueText: `${Math.min(stageCueBreaks, g.target)} / ${g.target} 回`,
+            valueText: `${cur} / ${g.target} 回`,
             done: stageCueBreaks >= g.target,
+            current: cur,
+            target: g.target,
+            ratio: g.target > 0 ? Math.max(0, Math.min(1, cur / g.target)) : 0,
+            closeHeadline: `★全消し手球 あと ${rem} 回だった！`,
+            progressDetail: `★手球 ${cur} / ${g.target} 回`,
           };
         }
         if (g.type === 'chalk') {
@@ -3148,14 +3270,26 @@
             label: 'チョーク枠',
             valueText: `${cleared} / ${stageChalkTotal} マス`,
             done: left === 0 && stageChalkTotal > 0,
+            current: cleared,
+            target: stageChalkTotal,
+            ratio: stageChalkTotal > 0 ? Math.max(0, Math.min(1, cleared / stageChalkTotal)) : 0,
+            closeHeadline: `チョーク枠 あと ${left} マスだった！`,
+            progressDetail: `掃除済み ${cleared} / ${stageChalkTotal} マス`,
           };
         }
         if (g.type === 'clearAll') {
           const rem = activeGrid.length ? countRemainingBalls(activeGrid) : 0;
+          const total = g.target || Math.max(1, rem);
+          const cleared = Math.max(0, total - rem);
           return {
             label: '⚡ 全消し残り',
             valueText: rem === 0 ? '0 球（全消し!）' : `${rem} 球`,
             done: rem === 0,
+            current: cleared,
+            target: total,
+            ratio: total > 0 ? Math.max(0, Math.min(1, cleared / total)) : 0,
+            closeHeadline: `あと ${rem} 球だった！`,
+            progressDetail: `ポケット ${cleared} / ${total} 球`,
           };
         }
         return null;
@@ -3912,10 +4046,35 @@
         updateHud();
       }
 
+      function setOverlayProgress(cfg) {
+        if (!overlayProgressEl) return;
+        if (!cfg) {
+          overlayProgressEl.classList.add('hidden');
+          overlayProgressEl.classList.remove('is-close', 'is-record');
+          return;
+        }
+        overlayProgressEl.classList.remove('hidden', 'is-close', 'is-record');
+        if (cfg.tone === 'close') overlayProgressEl.classList.add('is-close');
+        else if (cfg.tone === 'record') overlayProgressEl.classList.add('is-record');
+        const pct = Math.round(Math.max(0, Math.min(1, cfg.ratio || 0)) * 100);
+        overlayProgressHeadlineEl.textContent = cfg.headline || '';
+        overlayProgressDetailEl.textContent = cfg.detail || '';
+        overlayProgressPctEl.textContent = `${pct}%`;
+        overlayProgressFillEl.style.width = `${pct}%`;
+        if (cfg.sub) {
+          overlayProgressSubEl.textContent = cfg.sub;
+          overlayProgressSubEl.classList.remove('hidden');
+        } else {
+          overlayProgressSubEl.textContent = '';
+          overlayProgressSubEl.classList.add('hidden');
+        }
+      }
+
       function showOverlay(opts) {
         stageOverlayEl.classList.remove('hidden');
         if (gameMode === 'stage' && activeStage) {
           if (opts.stageCleared) {
+            setOverlayProgress(null);
             const clearedTotal = (saveData.clearedStages || []).length;
             const allCleared = clearedTotal >= STAGES.length;
             const isLast = activeStage.id >= STAGES.length;
@@ -3933,41 +4092,95 @@
             overlayLeftBtn.textContent = 'ステージ一覧';
             overlayRightBtn.textContent = isLast ? 'ステージ一覧へ' : `次のStage ${activeStage.id + 1} ▶`;
           } else {
-            overlayEmojiEl.textContent = '🎱';
-            overlayTitleEl.textContent = activeStage.isTrick ? 'STUCK!' : 'NO MORE MOVES!';
-            overlayDescEl.textContent = activeStage.isTrick
-              ? `残り ${opts.remaining || countRemainingBalls(board)} 球で手詰まりになりました`
-              : `Stage ${activeStage.id}「${activeStage.name}」の途中でペアが0組になりました`;
+            const gi = getStageGoalInfo();
+            const isClose = gi && (gi.ratio >= 0.65 || (activeStage.isTrick && (opts.remaining || countRemainingBalls(board)) <= 2));
+            overlayEmojiEl.textContent = isClose ? '🔥' : '🎱';
+            overlayTitleEl.textContent = isClose ? 'SO CLOSE!' : (activeStage.isTrick ? 'STUCK!' : 'NO MORE MOVES!');
+            overlayDescEl.textContent = `Stage ${activeStage.id}「${activeStage.name}」でペアが0組になりました`;
+            if (gi) {
+              setOverlayProgress({
+                headline: gi.closeHeadline,
+                detail: gi.progressDetail,
+                ratio: gi.ratio,
+                tone: isClose ? 'close' : '',
+                sub: activeStage.isTrick
+                  ? '「↩ 1手戻す」や「💡 ヒント」で別ルートを試せます'
+                  : `目標：${activeStage.goalShort}`,
+              });
+            } else {
+              setOverlayProgress(null);
+            }
             overlayStat1Label.textContent = 'MOVES';
             overlayStat2Label.textContent = 'SCORE';
             overlayChainEl.textContent = `${scoreTurnsPlayed} 手`;
             overlayMovesEl.textContent = `${score.toLocaleString('ja-JP')}`;
-            overlayNextUnlockEl.textContent = activeStage.isTrick
-              ? '「1手戻す」や「ヒント」で別ルートを試せます'
-              : `目標：${activeStage.goalShort}`;
-            overlayNextUnlockEl.classList.remove('hidden');
+            overlayNextUnlockEl.classList.add('hidden');
             overlayLeftBtn.textContent = (activeStage.isTrick && stageUndoStack.length > 0) ? '↩ 1手戻す' : 'ステージ一覧';
-            overlayRightBtn.textContent = '↻ やり直し';
+            overlayRightBtn.textContent = '↻ もう一回挑戦';
           }
           return;
         }
 
-        overlayEmojiEl.textContent = opts.isNewRecord ? '🏆' : '🎱';
-        overlayTitleEl.textContent = opts.isNewRecord ? 'NEW HIGH SCORE!' : 'NO MORE MOVES!';
+        const prevBest = runStartHighScore || 0;
+        const nextLvTarget = nextScoreLevelTarget(scoreLevel);
+        const isNearBest = !opts.isNewRecord && prevBest > 0 && (score / prevBest) >= 0.72;
+        overlayEmojiEl.textContent = opts.isNewRecord ? '🏆' : isNearBest ? '🔥' : '🎱';
+        overlayTitleEl.textContent = opts.isNewRecord ? 'NEW HIGH SCORE!' : isNearBest ? 'SO CLOSE!' : 'NO MORE MOVES!';
         const modeLabel = gameMode === 'diag' ? '斜め8方向' : '4方向';
         overlayDescEl.textContent = `${modeLabel} Lv.${scoreLevel}・${scoreTurnsPlayed} 手生存・素数ペア ${primesClearedThisRun} 回`;
+
+        if (!opts.isNewRecord && prevBest > 0) {
+          const diff = Math.max(0, prevBest - score);
+          const ratio = prevBest > 0 ? Math.min(1, score / prevBest) : 0;
+          const nextLvSub = nextLvTarget
+            ? `次の Lv.${scoreLevel + 1} まであと ${Math.max(0, nextLvTarget - score).toLocaleString('ja-JP')} 点`
+            : `最高レベル Lv.5 到達！`;
+          setOverlayProgress({
+            headline: `ベストまであと ${diff.toLocaleString('ja-JP')} 点！`,
+            detail: `${score.toLocaleString('ja-JP')} / ${prevBest.toLocaleString('ja-JP')} 点`,
+            ratio,
+            tone: isNearBest ? 'close' : '',
+            sub: nextLvSub,
+          });
+        } else if (opts.isNewRecord && prevBest > 0) {
+          const delta = Math.max(0, score - prevBest);
+          const nextLvSub = nextLvTarget
+            ? `次の Lv.${scoreLevel + 1} まであと ${Math.max(0, nextLvTarget - score).toLocaleString('ja-JP')} 点`
+            : `最高レベル Lv.5 で自己ベスト更新！`;
+          setOverlayProgress({
+            headline: `自己ベスト +${delta.toLocaleString('ja-JP')} 点更新！`,
+            detail: `前回ベスト ${prevBest.toLocaleString('ja-JP')} 点`,
+            ratio: 1,
+            tone: 'record',
+            sub: nextLvSub,
+          });
+        } else if (nextLvTarget) {
+          const remLv = Math.max(0, nextLvTarget - score);
+          const ratio = Math.min(1, score / nextLvTarget);
+          setOverlayProgress({
+            headline: `次の Lv.${scoreLevel + 1} まであと ${remLv.toLocaleString('ja-JP')} 点！`,
+            detail: `${score.toLocaleString('ja-JP')} / ${nextLvTarget.toLocaleString('ja-JP')} 点`,
+            ratio,
+            tone: ratio >= 0.72 ? 'close' : 'record',
+            sub: '初回ベストスコアを記録しました！',
+          });
+        } else {
+          setOverlayProgress({
+            headline: '最高レベル Lv.5 到達！',
+            detail: `記録 ${score.toLocaleString('ja-JP')} 点`,
+            ratio: 1,
+            tone: 'record',
+            sub: '素晴らしいサバイバル記録！',
+          });
+        }
+
         overlayStat1Label.textContent = 'SCORE';
         overlayStat2Label.textContent = 'MAX CHAIN';
         overlayChainEl.textContent = `${score.toLocaleString('ja-JP')}`;
         overlayMovesEl.textContent = `${maxChainThisRun} 連鎖`;
-        if (opts.isNewRecord) {
-          overlayNextUnlockEl.textContent = '自己ベストを更新しました！';
-        } else {
-          overlayNextUnlockEl.textContent = `BEST SCORE：${getModeBestScore().toLocaleString('ja-JP')}`;
-        }
-        overlayNextUnlockEl.classList.remove('hidden');
+        overlayNextUnlockEl.classList.add('hidden');
         overlayLeftBtn.textContent = 'メニューへ';
-        overlayRightBtn.textContent = 'もう一回遊ぶ';
+        overlayRightBtn.textContent = '↻ もう一回遊ぶ';
       }
 
       // =========================================================
