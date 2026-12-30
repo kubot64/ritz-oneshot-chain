@@ -90,12 +90,12 @@
     /* Menu Screen (Launch Mode Picker) */
     .menu-screen {
       width: 100%;
-      max-width: 480px;
-      padding: 28px 16px 28px;
+      max-width: 560px;
+      padding: 16px 16px;
       margin: auto 0;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
     }
 
     .menu-hero {
@@ -103,8 +103,8 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 8px;
-      padding: 18px 16px 14px;
+      gap: 6px;
+      padding: 14px 16px 12px;
       border-radius: 20px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -138,10 +138,16 @@
       gap: 8px;
     }
 
+    .menu-score-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
     .menu-card {
       width: 100%;
       text-align: left;
-      padding: 13px 15px;
+      padding: 12px 14px;
       border-radius: 15px;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -156,7 +162,7 @@
       background: var(--primary);
       color: var(--primary-ink);
       border-color: var(--primary);
-      padding: 14px 15px;
+      padding: 13px 15px;
     }
     .menu-card.is-primary:hover { background: var(--primary-hover); }
 
@@ -173,28 +179,37 @@
       color: #F6D887;
     }
 
+    .menu-score-row .menu-card {
+      padding: 10px 12px;
+      gap: 3px;
+    }
+    .menu-score-row .menu-card-title { font-size: 13.5px; }
+    .menu-score-row .menu-card-desc { font-size: 11px; line-height: 1.38; }
+    .menu-score-row .menu-card-stats { gap: 8px; font-size: 11px; flex-wrap: wrap; }
+
     .menu-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .menu-card-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .menu-badge {
       font-size: 10px;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.22);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
     }
     .menu-card:not(.is-primary) .menu-badge {
       background: var(--surface-2);
@@ -204,8 +219,8 @@
     .menu-card-desc {
       margin: 0;
       font-size: 12px;
-      opacity: 0.88;
-      line-height: 1.45;
+      opacity: 0.9;
+      line-height: 1.42;
     }
     .menu-card:not(.is-primary) .menu-card-desc { color: var(--muted); opacity: 1; }
 
@@ -215,7 +230,7 @@
       align-items: center;
       gap: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
     }
     .menu-card:not(.is-primary) .menu-card-stats { color: var(--ink); }
@@ -241,6 +256,180 @@
       gap: 5px;
     }
     .menu-util-btn:hover { background: var(--surface-2); }
+
+    /* Stage Select Screen (4 Areas x 4 Stages = 16 Stages, zero-scroll fit) */
+    .stage-select-screen {
+      width: 100%;
+      max-width: 740px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ss-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ss-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ss-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .ss-progress-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .ss-areas {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ss-area-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 9px 11px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ss-area-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ss-area-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ss-area-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .ss-area-tag.is-diag {
+      background: rgba(185, 123, 20, 0.16);
+      color: #9A640A;
+    }
+    html.dark .ss-area-tag.is-diag {
+      background: rgba(232, 184, 74, 0.2);
+      color: #F6D887;
+    }
+    .ss-stage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .ss-stage-btn {
+      text-align: left;
+      padding: 8px 9px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-height: 60px;
+    }
+    .ss-stage-btn:hover { background: var(--surface-2); border-color: var(--primary); }
+    .ss-stage-btn.is-trick {
+      border-color: rgba(185, 123, 20, 0.5);
+      background: rgba(254, 243, 199, 0.35);
+    }
+    html.dark .ss-stage-btn.is-trick {
+      background: rgba(185, 123, 20, 0.12);
+      border-color: rgba(232, 184, 74, 0.42);
+    }
+    .ss-stage-btn.is-cleared {
+      border-color: rgba(15, 107, 122, 0.55);
+    }
+    .ss-stage-btn.is-next {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .ss-st-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .ss-st-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+    .ss-st-badge.is-clear { background: #147A52; color: #FFFDF8; }
+    .ss-st-badge.is-trick { background: #B97B14; color: #FFFDF8; }
+    .ss-st-badge.is-next { background: var(--primary); color: var(--primary-ink); }
+    .ss-st-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ss-st-goal {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .dock-btn-sm {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .dock-btn-sm:hover:not(:disabled) { background: var(--surface-2); }
+    .dock-btn-sm.is-hint {
+      border-color: rgba(185, 123, 20, 0.55);
+      color: #9A640A;
+    }
+    html.dark .dock-btn-sm.is-hint { color: #F6D887; }
 
     /* Expanded Gameplay Shell (Wide Board Focus) */
     .shell {
@@ -824,31 +1013,45 @@
     </div>
 
     <div class="menu-cards">
-      <button id="btnStartScore" type="button" class="press menu-card is-primary">
+      <button id="btnStartStage" type="button" class="press menu-card is-primary">
         <div class="menu-card-head">
-          <span class="menu-card-title">▶ 4方向モード（6×6 標準）</span>
-          <span class="menu-badge">2〜15 サバイバル</span>
+          <span class="menu-card-title">▶ ステージモード（全16面・4エリア）</span>
+          <span class="menu-badge">ノルマ＋全消しトリック</span>
         </div>
-        <p class="menu-card-desc">縦横4方向の本格サバイバル。同数消しの割り算波及＆3連鎖で★全消し手球が出現します。</p>
+        <p class="menu-card-desc">通常ノルマ面と4面ごとの「補充なし全消しトリックショット」が交互に楽しめる新モード。エリアごとにギミックが解放！</p>
         <div class="menu-card-stats">
-          <span>BEST <span id="menuBestScore">0</span></span>
-          <span>MAX <span id="menuBestChain">0</span> 連鎖</span>
-          <span>素数ペア <span id="menuBestTargets">0</span></span>
+          <span>クリア <span id="menuStageCleared">0</span> / 16</span>
+          <span>次の挑戦：<span id="menuStageNext">Stage 1</span></span>
         </div>
       </button>
 
-      <button id="btnStartDiag" type="button" class="press menu-card is-diag">
-        <div class="menu-card-head">
-          <span class="menu-card-title">▶ 斜めありモード（5×5・8方向）</span>
-          <span class="menu-badge">8方向 爆連鎖</span>
-        </div>
-        <p class="menu-card-desc">縦横＋斜めの8方向ショット＆8方向波及で大連鎖！ 高Lvで孤立素数「17・19・23」も参戦します。</p>
-        <div class="menu-card-stats">
-          <span>BEST <span id="menuDiagBestScore">0</span></span>
-          <span>MAX <span id="menuDiagBestChain">0</span> 連鎖</span>
-          <span>素数ペア <span id="menuDiagBestTargets">0</span></span>
-        </div>
-      </button>
+      <div class="menu-score-row">
+        <button id="btnStartScore" type="button" class="press menu-card">
+          <div class="menu-card-head">
+            <span class="menu-card-title">▶ 4方向（6×6）</span>
+            <span class="menu-badge">標準サバイバル</span>
+          </div>
+          <p class="menu-card-desc">縦横4方向・2〜15番球。3連鎖で★全消し手球が出現。</p>
+          <div class="menu-card-stats">
+            <span>BEST <span id="menuBestScore">0</span></span>
+            <span>MAX <span id="menuBestChain">0</span>連鎖</span>
+            <span class="hidden"><span id="menuBestTargets">0</span></span>
+          </div>
+        </button>
+
+        <button id="btnStartDiag" type="button" class="press menu-card is-diag">
+          <div class="menu-card-head">
+            <span class="menu-card-title">▶ 斜めあり（5×5）</span>
+            <span class="menu-badge">8方向 爆連鎖</span>
+          </div>
+          <p class="menu-card-desc">斜め含む8方向＆8方向波及。高Lvで17・19・23参戦。</p>
+          <div class="menu-card-stats">
+            <span>BEST <span id="menuDiagBestScore">0</span></span>
+            <span>MAX <span id="menuDiagBestChain">0</span>連鎖</span>
+            <span class="hidden"><span id="menuDiagBestTargets">0</span></span>
+          </div>
+        </button>
+      </div>
 
       <div class="menu-gimmicks" aria-label="登場するギミック早見">
         <div class="menu-gm-item">
@@ -859,12 +1062,12 @@
         <div class="menu-gm-item">
           <span class="gl-tag gl-x2">×2</span>
           <span class="menu-gm-name">得点2倍</span>
-          <span class="menu-gm-sub">Lv.2〜 / 商へ引き継ぎ</span>
+          <span class="menu-gm-sub">商にも引き継ぎ</span>
         </div>
         <div class="menu-gm-item">
           <span class="gl-tag gl-neg">11・13</span>
           <span class="menu-gm-name">孤立素数</span>
-          <span class="menu-gm-sub">Lv.2〜 / 同数か★で消去</span>
+          <span class="menu-gm-sub">同数か★で消去</span>
         </div>
       </div>
     </div>
@@ -876,6 +1079,18 @@
     </div>
   </section>
 
+  <!-- Stage Select Screen (4 Areas x 4 Stages = 16 Stages) -->
+  <section id="stageSelectScreen" class="stage-select-screen pop hidden" aria-label="ステージ選択">
+    <header class="ss-head">
+      <div class="ss-title-group">
+        <button id="btnStageBackMenu" type="button" class="press menu-back-btn">← メニュー</button>
+        <h2 class="ss-title">ステージモード（全16面）</h2>
+      </div>
+      <span id="ssClearCount" class="ss-progress-pill">クリア 0 / 16</span>
+    </header>
+    <div id="stageAreaList" class="ss-areas"></div>
+  </section>
+
   <!-- Main Gameplay Screen (Divide Billiards Board) -->
   <div id="gameScreen" class="shell is-score hidden">
     <!-- Compact Single-Row Top Bar -->
@@ -884,9 +1099,9 @@
         <button id="btnMenu" type="button" class="press menu-back-btn" title="メニューへ戻る" aria-label="メニューへ戻る">← メニュー</button>
 
         <div id="scoreBar" class="score-bar">
-          <span><span class="dim">SCORE</span><span id="scoreVal">0</span></span>
+          <span><span class="dim" id="scoreBarLabel1">SCORE</span><span id="scoreVal">0</span></span>
           <span class="score-sep"></span>
-          <span><span class="dim">BEST</span><span id="bestScoreVal">0</span></span>
+          <span><span class="dim" id="scoreBarLabel2">BEST</span><span id="bestScoreVal">0</span></span>
         </div>
       </div>
 
@@ -904,7 +1119,7 @@
         <div class="ritz-title-row">
           <h1 id="stageTitle" class="stage-name">サバイバル Lv.1（次Lvまで 5,000）</h1>
           <div class="mini-stats">
-            <span id="targetSumBadge" class="target-sum-badge" title="素数ペアを消した回数">素数 <b id="targetHitsVal">0</b></span>
+            <span id="targetSumBadge" class="target-sum-badge" title="素数ペア・進捗"><span id="targetBadgePrefix">素数</span> <b id="targetHitsVal">0</b></span>
             <span title="最大連鎖"><span class="dim">CHAIN</span> <span id="chainReadout">0</span></span>
           </div>
         </div>
@@ -916,7 +1131,7 @@
     <main class="board-wrap">
       <canvas id="gameCanvas"></canvas>
 
-      <!-- Score Result Overlay -->
+      <!-- Score / Stage Result Overlay -->
       <div id="stageOverlay" class="overlay hidden">
         <div class="overlay-card pop">
           <div id="overlayEmoji" class="overlay-emoji">🎱</div>
@@ -948,12 +1163,16 @@
     <div class="dock">
       <div id="movesPill" class="moves-pill">
         <span class="moves-left-group">
-          <span class="moves-label">動かせるペア</span>
+          <span id="movesLabelText" class="moves-label">動かせるペア</span>
           <span id="movesLeftText" class="moves-num">12 組</span>
         </span>
-        <span class="moves-turn">経過 <b id="turnCountText">0</b> 手</span>
+        <span id="turnCountWrap" class="moves-turn">経過 <b id="turnCountText">0</b> 手</span>
       </div>
-      <button id="btnReset" type="button" class="press dock-btn" title="新規ゲーム (R)">↻ 新規ゲーム</button>
+      <div class="dock-actions">
+        <button id="btnUndo" type="button" class="press dock-btn-sm hidden" title="1手戻す (Z)">↩ 戻す</button>
+        <button id="btnHint" type="button" class="press dock-btn-sm is-hint hidden" title="ヒントを見る">💡 ヒント</button>
+        <button id="btnReset" type="button" class="press dock-btn" title="新規ゲーム (R)">↻ 新規ゲーム</button>
+      </div>
     </div>
 
     <!-- Always-Visible Interactive Gimmick Legend Bar -->
@@ -973,13 +1192,13 @@
         <button id="btnCloseHelp" type="button" class="press modal-close" aria-label="閉じる">✕</button>
       </div>
       <ol class="help-steps">
-        <li><b>1.</b><span>隣り合う<b>割り切れる2球</b>をドラッグ（またはタップ）でぶつけます（例：<b>12</b> と <b>4</b> → <b>3</b>）。<b>4方向モード（6×6）</b>は縦横のみ、<b>斜めありモード（5×5）</b>は斜めを含む全8方向にぶつけられます。</span></li>
-        <li><b>2.</b><span><b>同じ数字どうし</b>（例：3 と 3）を消すと<b>割り算ショックウェーブ</b>が発生！ 周囲の倍数（6・9・12・15）も一斉に ÷3 カットされ、そのままドミノ大連鎖につながります。</span></li>
-        <li><b>3.</b><span>大連鎖（4方向は3連鎖/3球・斜めありは4連鎖/4球）で、ぶつけた数字を<b>盤面からすべて一斉消去</b>できる<b>白い★手球</b>が出現！ 動かせるペアが0組になるまでハイスコアを目指そう。</span></li>
+        <li><b>1.</b><span>隣り合う<b>割り切れる2球</b>をドラッグ（またはタップ）でぶつけます（例：<b>12</b> と <b>4</b> → <b>3</b>）。同じ数字どうしを消すと<b>割り算ショックウェーブ</b>で周囲の倍数も一斉に割れます。</span></li>
+        <li><b>2.</b><span><b>ステージモード（全16面）</b>は、通常ノルマ面と4面ごとの<b>補充なし全消しトリックショット</b>が楽しめるハイブリッド構成。チョーク枠やバンパー、斜め8方向も順番に登場します。</span></li>
+        <li><b>3.</b><span><b>スコアアタック</b>は<b>4方向（6×6）</b>と<b>斜めあり（5×5・8方向）</b>の2モード。動かせるペアが0組になるまで大連鎖と★全消し手球でハイスコアを目指そう！</span></li>
       </ol>
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding-top:4px;border-top:1px solid var(--line);">
-        <span>ビリヤード球の種類とレベル進行</span>
-        <span id="gimmickProgress" style="font-family:ui-monospace,monospace;color:var(--muted);">Lv.1 〜 Lv.5</span>
+        <span>登場ギミック一覧</span>
+        <span id="gimmickProgress" style="font-family:ui-monospace,monospace;color:var(--muted);">全16面 / サバイバル</span>
       </div>
       <ul id="gimmickGuideList" class="guide-list"></ul>
     </div>
@@ -990,33 +1209,193 @@
       'use strict';
 
       // =========================================================
-      // 1. DIVIDE BILLIARDS GUIDE & CORE CONSTANTS (6x6 4-dir / 5x5 8-dir)
+      // 1. DIVIDE BILLIARDS GUIDE, STAGES & CORE CONSTANTS
       // =========================================================
       let GRID_W = 6, GRID_H = 6;
-      let gameMode = 'normal'; // 'normal' (6x6, 4-dir) | 'diag' (5x5, 8-dir)
+      let gameMode = 'normal'; // 'normal' (6x6, 4-dir) | 'diag' (5x5, 8-dir) | 'stage' (16-stage hybrid)
+      let activeStage = null;
 
       const DIRS_4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
       const DIRS_8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
       const HALF_DIRS_4 = [[1, 0], [0, 1]];
       const HALF_DIRS_8 = [[1, 0], [0, 1], [1, 1], [-1, 1]];
 
-      function activeDirs() { return gameMode === 'diag' ? DIRS_8 : DIRS_4; }
-      function activeHalfDirs() { return gameMode === 'diag' ? HALF_DIRS_8 : HALF_DIRS_4; }
+      function isDiagActive() {
+        return gameMode === 'diag' || (gameMode === 'stage' && !!(activeStage && activeStage.isDiag));
+      }
+      function activeDirs() { return isDiagActive() ? DIRS_8 : DIRS_4; }
+      function activeHalfDirs() { return isDiagActive() ? HALF_DIRS_8 : HALF_DIRS_4; }
       function isAdjacentCell(x1, y1, x2, y2) {
         const dx = Math.abs(x1 - x2), dy = Math.abs(y1 - y2);
         if (dx === 0 && dy === 0) return false;
-        return gameMode === 'diag' ? (dx <= 1 && dy <= 1) : (dx + dy === 1);
+        return isDiagActive() ? (dx <= 1 && dy <= 1) : (dx + dy === 1);
       }
 
+      const STAGE_AREAS = [
+        { id: 1, name: 'Area 1：基本と割り算波及', tag: '4方向・6×6', isDiag: false },
+        { id: 2, name: 'Area 2：★全消し手球と ×2', tag: '4方向・6×6', isDiag: false },
+        { id: 3, name: 'Area 3：孤立素数とチョーク枠', tag: '4方向・6×6', isDiag: false },
+        { id: 4, name: 'Area 4：斜め8方向 ＆ バンパー', tag: '8方向・5×5', isDiag: true },
+      ];
+
+      const POOL_BASIC = [2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 12, 12, 14, 14, 15, 15];
+      const POOL_TARGET12 = [2, 2, 3, 3, 4, 4, 6, 6, 8, 9, 10, 12, 12, 12, 12, 14, 15];
+      const POOL_PRIME11 = [2, 2, 3, 3, 4, 4, 5, 6, 6, 7, 8, 9, 10, 11, 11, 11, 11, 12, 12, 14, 15];
+      const POOL_PRIME1113 = [2, 2, 3, 3, 4, 4, 5, 6, 6, 7, 8, 9, 10, 11, 11, 12, 13, 13, 14, 15];
+      const POOL_DIAG_BASIC = [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 12, 14, 15];
+      const POOL_DIAG_PRIMES = [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 9, 10, 11, 11, 12, 13, 13, 14, 15, 17];
+
+      const STAGES = [
+        // --- AREA 1: 基本と波及 (6x6, 4-dir) ---
+        {
+          id: 1, area: 1, name: 'はじめの一突き', isTrick: false, isDiag: false, gridW: 6, gridH: 6,
+          goal: { type: 'score', target: 5000 }, goalShort: '5,000点',
+          pool: POOL_BASIC, x2Rate: 0, allowWild: false,
+          intro: 'まずは基本の割り算！ 隣り合う割り切れる2球をぶつけて 5,000点 を目指そう。',
+        },
+        {
+          id: 2, area: 1, name: '波及ドミノ', isTrick: false, isDiag: false, gridW: 6, gridH: 6,
+          goal: { type: 'wave', target: 6 }, goalShort: '波及 6回',
+          pool: POOL_BASIC, x2Rate: 0, allowWild: false,
+          intro: '同じ数字どうしを消すと、隣の倍数も一斉カット！ 割り算波及を 6回 起こそう。',
+        },
+        {
+          id: 3, area: 1, name: '連続ポケット', isTrick: false, isDiag: false, gridW: 6, gridH: 6,
+          goal: { type: 'chain', target: 3 }, goalShort: '3連鎖 1回',
+          pool: POOL_BASIC, x2Rate: 0, allowWild: true,
+          intro: '金色の「連鎖!」プレビューを狙ってみよう！ 3連鎖以上 を 1回 きめたらクリアだよ。',
+        },
+        {
+          id: 4, area: 1, name: '波及の一撃', isTrick: true, isDiag: false, gridW: 6, gridH: 6, parMoves: 3,
+          goal: { type: 'clearAll', target: 10 }, goalShort: '全消し (3手)',
+          allowWild: false,
+          fixedGrid: [
+            [0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0],
+            [0, 0, 9, 6, 0, 0],
+            [0, 6, 3, 9, 6, 0],
+            [0, 12, 4, 6, 3, 0],
+          ],
+          intro: '【トリックショット #1】補充なし！ 割り算とショックウェーブで全10球をポケットしよう（目安3手）。',
+        },
+
+        // --- AREA 2: ★手球と×2 (6x6, 4-dir) ---
+        {
+          id: 5, area: 2, name: '倍率の連鎖', isTrick: false, isDiag: false, gridW: 6, gridH: 6,
+          goal: { type: 'score', target: 20000 }, goalShort: '20,000点',
+          pool: POOL_BASIC, x2Rate: 0.16, initX2: 2, allowWild: true,
+          intro: '「×2 ボーナス球」が登場！ 割った商にも ×2 が引き継がれるよ。合計 20,000点 を目指そう。',
+        },
+        {
+          id: 6, area: 2, name: '12番ねらい撃ち', isTrick: false, isDiag: false, gridW: 6, gridH: 6,
+          goal: { type: 'targetNum', targetVal: 12, target: 6 }, goalShort: '12番 6球',
+          pool: POOL_TARGET12, x2Rate: 0.12, initX2: 1, allowWild: true,
+          intro: '金枠のついた「12番球」を割り算や消去で 6個 さばこう！ 波及カットでもカウントされるよ。',
+        },
+        {
+          id: 7, area: 2, name: 'テーブルブレイク', isTrick: false, isDiag: false, gridW: 6, gridH: 6,
+          goal: { type: 'cueBreak', target: 1 }, goalShort: '★手球 1回',
+          pool: POOL_BASIC, x2Rate: 0.12, initX2: 1, allowWild: true,
+          intro: '3連鎖か3球同時消去で「★全消し手球」が降るよ！ ★手球をぶつけて 1回 一斉ポケットしよう。',
+        },
+        {
+          id: 8, area: 2, name: '★手球フィニッシュ', isTrick: true, isDiag: false, gridW: 6, gridH: 6, parMoves: 3,
+          goal: { type: 'clearAll', target: 10 }, goalShort: '全消し (3手)',
+          allowWild: false,
+          fixedGrid: [
+            [0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0],
+            [0, 4, 0, 0, 4, 0],
+            [0, 8, 3, 6, 8, 0],
+            [0, -1, 12, 4, 2, 0],
+          ],
+          intro: '【トリックショット #2】補充なし！ 盤面を整えてから「★全消し手球」で残りの球を一掃しよう（目安3手）。',
+        },
+
+        // --- AREA 3: 孤立素数とチョーク枠 (6x6, 4-dir) ---
+        {
+          id: 9, area: 3, name: 'チョークの掃除', isTrick: false, isDiag: false, gridW: 6, gridH: 6,
+          goal: { type: 'chalk', target: 6 }, goalShort: 'チョーク 6マス',
+          pool: POOL_BASIC, x2Rate: 0.10, allowWild: true,
+          chalkCells: [[1, 2], [2, 2], [3, 2], [4, 2], [2, 3], [3, 3]],
+          intro: '黄色い点線の「チョーク枠」が登場！ 枠の上で球を消去するか波及カットすると枠が消えるよ（全6マス）。',
+        },
+        {
+          id: 10, area: 3, name: '孤立素数 11', isTrick: false, isDiag: false, gridW: 6, gridH: 6,
+          goal: { type: 'targetNum', targetVal: 11, target: 3 }, goalShort: '11番 3球',
+          pool: POOL_PRIME11, x2Rate: 0.10, allowWild: true,
+          intro: '孤立素数「11番球」が登場！ 同数ペアか★全消し手球で、11番球を 3個 ポケットしよう。',
+        },
+        {
+          id: 11, area: 3, name: '素数とチョーク枠', isTrick: false, isDiag: false, gridW: 6, gridH: 6,
+          goal: { type: 'chalk', target: 8 }, goalShort: 'チョーク 8マス',
+          pool: POOL_PRIME1113, x2Rate: 0.12, initX2: 1, allowWild: true,
+          chalkCells: [[1, 1], [4, 1], [2, 2], [3, 2], [2, 3], [3, 3], [1, 4], [4, 4]],
+          intro: '11・13番球が混ざる盤面で、8マスのチョーク枠をすべて掃除しよう！ ★手球が頼りになるよ。',
+        },
+        {
+          id: 12, area: 3, name: '素数ブレイク', isTrick: true, isDiag: false, gridW: 6, gridH: 6, parMoves: 3,
+          goal: { type: 'clearAll', target: 12 }, goalShort: '全消し (3手)',
+          allowWild: false,
+          fixedGrid: [
+            [0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0],
+            [0, 0, 11, 0, 0, 0],
+            [0, 13, 6, 11, 0, 0],
+            [0, 6, 3, 9, 13, 0],
+            [0, 12, 4, 3, -1, 0],
+          ],
+          intro: '【トリックショット #3】補充なし！ 孤立した 11 と 13 を★手球と落下連鎖で全12球ポケットしよう（目安3手）。',
+        },
+
+        // --- AREA 4: 斜め8方向 & バンパー (5x5, 8-dir) ---
+        {
+          id: 13, area: 4, name: '斜めショックウェーブ', isTrick: false, isDiag: true, gridW: 5, gridH: 5,
+          goal: { type: 'wave', target: 10 }, goalShort: '8方向波及 10回',
+          pool: POOL_DIAG_BASIC, x2Rate: 0.10, allowWild: true,
+          intro: 'Area 4 は斜めありの 5×5・8方向！ 斜めショットと8方向波及で、波及割算を 10回 起こそう。',
+        },
+        {
+          id: 14, area: 4, name: 'バンパー越しの掃除', isTrick: false, isDiag: true, gridW: 5, gridH: 5,
+          goal: { type: 'chalk', target: 8 }, goalShort: 'チョーク 8マス',
+          pool: POOL_DIAG_BASIC, x2Rate: 0.12, allowWild: true,
+          bumpers: [[1, 2], [3, 2]],
+          chalkCells: [[0, 1], [2, 1], [4, 1], [0, 2], [4, 2], [0, 3], [2, 3], [4, 3]],
+          intro: '固定の「木製バンパー」が登場！ バンパーを斜めショットでかわしながら、8マスのチョーク枠を全部消そう。',
+        },
+        {
+          id: 15, area: 4, name: '8方向・大連鎖の極み', isTrick: false, isDiag: true, gridW: 5, gridH: 5,
+          goal: { type: 'chain', target: 6 }, goalShort: '6連鎖 1回',
+          pool: POOL_DIAG_PRIMES, x2Rate: 0.14, initX2: 1, allowWild: true,
+          intro: '11・13・17番球も参戦する8方向ステージ！ 8方向ショックウェーブを活かして 6連鎖以上 を 1回 きめよう。',
+        },
+        {
+          id: 16, area: 4, name: 'リッツの完全制覇', isTrick: true, isDiag: true, gridW: 5, gridH: 5, parMoves: 2,
+          goal: { type: 'clearAll', target: 14 }, goalShort: '全消し (2手)',
+          allowWild: false,
+          fixedGrid: [
+            [0, 0, 0, 0, 0],
+            [0, 0, 9, 0, 0],
+            [6, -2, 3, -2, 6],
+            [12, 4, 8, 4, 12],
+            [2, 9, 3, 6, 2],
+          ],
+          intro: '【最終トリックショット】斜め8方向・バンパー越しの集大成！ たった 2手 で全14球を大連鎖ポケットしよう！',
+        },
+      ];
+
       const GIMMICK_GUIDE = [
-        { lv: 1, icon: '🌊', name: '割り算ショックウェーブ（同数消しで波及）', desc: '同じ数字（例：3 と 3）を消すと、周囲の倍数（6・9・12・15）も一斉に ÷3 カット！ 斜めありモードでは斜めの倍数にも波及します。' },
+        { lv: 1, icon: '🌊', name: '割り算ショックウェーブ（同数消しで波及）', desc: '同じ数字（例：3 と 3）を消すと、周囲の倍数（6・9・12・15）も一斉に ÷3 カット！ 斜めありでは斜めの倍数にも波及します。' },
         { lv: 1, icon: '★', name: '白い★全消し手球（大連鎖報酬）', desc: '4方向は3連鎖/3球、斜めありは4連鎖/4球で出現（盤面最大1球）。ぶつけた数字を盤面じゅうから一斉ポケットします！' },
-        { lv: 2, icon: '✖️', name: '×2 ボーナス球（Lv.2〜）', desc: '右上に「×2」が付いた球。割り算しても商に×2が引き継がれ、消去まで得点が2倍（2球合体なら4倍）！' },
-        { lv: 2, icon: '🔴', name: '孤立素数（4方向: 11・13 / 斜めあり: 11〜23）', desc: '盤面内に倍数を持たない素数球。ショックウェーブでも割れないため、同数ペアか★全消し手球でさばこう！' },
+        { lv: 2, icon: '✖️', name: '×2 ボーナス球', desc: '右上に「×2」が付いた球。割り算しても商に×2が引き継がれ、消去まで得点が2倍（2球合体なら4倍）！' },
+        { lv: 2, icon: '🔴', name: '孤立素数（11・13 / 斜めありは17・19・23も）', desc: '盤面内に倍数を持たない素数球。ショックウェーブでも割れないため、同数ペアか★全消し手球でさばこう！' },
+        { lv: 3, icon: '⬜', name: 'チョーク枠＆バンパー（ステージモード）', desc: '黄色のチョーク枠はその上で消去・波及すると掃除完了。木製バンパーは動かせない固定クッションで、球はバンパーを避けて落下します。' },
       ];
 
       // =========================================================
-      // 2. DIVIDE BILLIARDS ENGINE (SHOCKWAVE SURVIVAL)
+      // 2. DIVIDE BILLIARDS ENGINE (SURVIVAL + 16-STAGE HYBRID)
       // =========================================================
       const PRIME_SET = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23]);
 
@@ -1044,15 +1423,30 @@
       function createEmptySpecGrid() {
         return Array.from({ length: GRID_H }, () => Array(GRID_W).fill(''));
       }
+      function createEmptyChalkGrid() {
+        return Array.from({ length: GRID_H }, () => Array(GRID_W).fill(0));
+      }
+      function countRemainingBalls(g) {
+        let cnt = 0;
+        for (let y = 0; y < g.length; y++) {
+          for (let x = 0; x < g[0].length; x++) {
+            if (g[y][x] > 0 || g[y][x] === -1) cnt++;
+          }
+        }
+        return cnt;
+      }
 
-      function randBallVal(level) {
+      function randBallVal(level, customPool) {
+        if (customPool && customPool.length) {
+          return customPool[Math.floor(Math.random() * customPool.length)];
+        }
         const table = gameMode === 'diag' ? LEVEL_POOLS_DIAG : LEVEL_POOLS;
         const pool = table[Math.max(1, Math.min(5, level || 1))] || table[1];
         return pool[Math.floor(Math.random() * pool.length)];
       }
 
       function canDivideVals(a, b) {
-        if (!a || !b) return false;
+        if (!a || !b || a === -2 || b === -2) return false; // 0 = empty, -2 = fixed bumper
         if (a === -1 || b === -1) return true; // ★ Cue Ball
         if (a === b) return true;
         const hi = Math.max(a, b), lo = Math.min(a, b);
@@ -1153,7 +1547,7 @@
       }
 
       function generateDivideStartState() {
-        const minPairs = gameMode === 'diag' ? 14 : 12;
+        const minPairs = isDiagActive() ? 14 : 12;
         for (let attempt = 0; attempt < 30; attempt++) {
           const g = Array.from({ length: GRID_H }, () => Array(GRID_W).fill(0));
           for (let y = 0; y < GRID_H; y++) {
@@ -1161,7 +1555,7 @@
               const banned = new Set();
               if (x > 0) banned.add(g[y][x - 1]);
               if (y > 0) banned.add(g[y - 1][x]);
-              if (gameMode === 'diag') {
+              if (isDiagActive()) {
                 if (x > 0 && y > 0) banned.add(g[y - 1][x - 1]);
                 if (x + 1 < GRID_W && y > 0) banned.add(g[y - 1][x + 1]);
               }
@@ -1181,12 +1575,79 @@
         return { grid: g, specs: createEmptySpecGrid() };
       }
 
+      function generateStageStartState(st) {
+        const chalk = createEmptyChalkGrid();
+        if (st.chalkCells) {
+          for (const [cx, cy] of st.chalkCells) {
+            if (cy >= 0 && cy < GRID_H && cx >= 0 && cx < GRID_W) chalk[cy][cx] = 1;
+          }
+        }
+        if (st.isTrick && st.fixedGrid) {
+          return {
+            grid: cloneNumGrid(st.fixedGrid),
+            specs: createEmptySpecGrid(),
+            chalk,
+          };
+        }
+        const bumperSet = new Set((st.bumpers || []).map(([bx, by]) => `${bx},${by}`));
+        const pool = st.pool || POOL_BASIC;
+        const minPairs = st.isDiag ? 12 : 10;
+        let g = null;
+        for (let attempt = 0; attempt < 35; attempt++) {
+          const candGrid = Array.from({ length: GRID_H }, () => Array(GRID_W).fill(0));
+          for (let y = 0; y < GRID_H; y++) {
+            for (let x = 0; x < GRID_W; x++) {
+              if (bumperSet.has(`${x},${y}`)) { candGrid[y][x] = -2; continue; }
+              const banned = new Set();
+              if (x > 0 && candGrid[y][x - 1] > 0) banned.add(candGrid[y][x - 1]);
+              if (y > 0 && candGrid[y - 1][x] > 0) banned.add(candGrid[y - 1][x]);
+              if (st.isDiag) {
+                if (x > 0 && y > 0 && candGrid[y - 1][x - 1] > 0) banned.add(candGrid[y - 1][x - 1]);
+                if (x + 1 < GRID_W && y > 0 && candGrid[y - 1][x + 1] > 0) banned.add(candGrid[y - 1][x + 1]);
+              }
+              let val = randBallVal(1, pool);
+              for (let tries = 0; tries < 14; tries++) {
+                const c = randBallVal(1, pool);
+                if (!banned.has(c)) { val = c; break; }
+              }
+              candGrid[y][x] = val;
+            }
+          }
+          if (countDividePairs(candGrid) >= minPairs) { g = candGrid; break; }
+        }
+        if (!g) {
+          g = Array.from({ length: GRID_H }, (_, y) =>
+            Array.from({ length: GRID_W }, (_, x) => bumperSet.has(`${x},${y}`) ? -2 : [2, 6, 3, 12, 4, 8][(x + y * 2) % 6])
+          );
+        }
+        const specs = createEmptySpecGrid();
+        let x2Needed = st.initX2 || 0;
+        if (x2Needed > 0) {
+          const candidates = [];
+          for (let y = 0; y < GRID_H; y++) {
+            for (let x = 0; x < GRID_W; x++) {
+              if (g[y][x] > 0) candidates.push([x, y]);
+            }
+          }
+          for (let i = candidates.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+          }
+          for (let i = 0; i < Math.min(x2Needed, candidates.length); i++) {
+            specs[candidates[i][1]][candidates[i][0]] = 'x2';
+          }
+        }
+        return { grid: g, specs, chalk };
+      }
+
       function applyGravityDivide(g, sg) {
         const drops = [];
         for (let x = 0; x < GRID_W; x++) {
           let writeY = GRID_H - 1;
+          while (writeY >= 0 && g[writeY][x] === -2) writeY--;
           for (let y = GRID_H - 1; y >= 0; y--) {
             const val = g[y][x];
+            if (val === -2) continue; // fixed bumper stays put
             if (val !== 0) {
               const spec = sg[y][x];
               if (y !== writeY) {
@@ -1197,28 +1658,32 @@
                 sg[y][x] = '';
               }
               writeY--;
+              while (writeY >= 0 && g[writeY][x] === -2) writeY--;
             }
           }
         }
         return drops;
       }
 
-      function refillDivideBoard(g, sg, level, forcedUnlockLv = 0, rewardWild = false) {
+      function refillDivideBoard(g, sg, level, forcedUnlockLv = 0, rewardWild = false, stageOpts = null) {
         const drops = [];
         const counts = countDivideSpecials(g, sg);
         const dirs = activeDirs();
         let forcedUsed = false;
         let wildSpawned = false;
+        const customPool = stageOpts && stageOpts.pool ? stageOpts.pool : null;
+        const x2Rate = stageOpts && typeof stageOpts.x2Rate === 'number' ? stageOpts.x2Rate : (level >= 2 ? 0.11 : 0);
+        const allowWild = stageOpts ? !!stageOpts.allowWild : true;
 
         for (let x = 0; x < GRID_W; x++) {
-          let emptyCount = 0;
-          for (let y = 0; y < GRID_H; y++) {
-            if (g[y][x] === 0) emptyCount++;
-            else break;
+          const emptyYs = [];
+          for (let y = GRID_H - 1; y >= 0; y--) {
+            if (g[y][x] === 0) emptyYs.push(y);
           }
-          if (emptyCount === 0) continue;
+          if (emptyYs.length === 0) continue;
 
-          for (let y = emptyCount - 1; y >= 0; y--) {
+          for (let idx = 0; idx < emptyYs.length; idx++) {
+            const y = emptyYs[idx];
             const banned = new Set();
             for (const [dx, dy] of dirs) {
               const nx = x + dx, ny = y + dy;
@@ -1227,35 +1692,35 @@
               }
             }
 
-            let val = randBallVal(level);
+            let val = randBallVal(level, customPool);
             for (let t = 0; t < 12; t++) {
-              const cand = randBallVal(level);
+              const cand = randBallVal(level, customPool);
               if (!banned.has(cand)) { val = cand; break; }
             }
             let spec = '';
 
-            if (rewardWild && !wildSpawned && counts.wild < 1) {
+            if (allowWild && rewardWild && !wildSpawned && counts.wild < 1) {
               val = -1;
               counts.wild++;
               wildSpawned = true;
-            } else if (!forcedUsed && forcedUnlockLv === 2 && counts.x2 < 4) {
+            } else if (!stageOpts && !forcedUsed && forcedUnlockLv === 2 && counts.x2 < 4) {
               spec = 'x2';
               counts.x2++;
               forcedUsed = true;
-            } else if (!forcedUsed && forcedUnlockLv === 3) {
+            } else if (!stageOpts && !forcedUsed && forcedUnlockLv === 3) {
               val = gameMode === 'diag' ? 19 : 13;
               forcedUsed = true;
-            } else if (!forcedUsed && forcedUnlockLv === 4 && gameMode === 'diag') {
+            } else if (!stageOpts && !forcedUsed && forcedUnlockLv === 4 && gameMode === 'diag') {
               val = 23;
               forcedUsed = true;
-            } else if (level >= 2 && Math.random() < 0.11 && counts.x2 < 4) {
+            } else if (x2Rate > 0 && Math.random() < x2Rate && counts.x2 < 4) {
               spec = 'x2';
               counts.x2++;
             }
 
             g[y][x] = val;
             sg[y][x] = spec;
-            drops.push({ x, fromY: y - emptyCount, toY: y, val, spec, isRefill: true });
+            drops.push({ x, fromY: -(idx + 1), toY: y, val, spec, isRefill: true });
           }
         }
         return { drops, wildSpawned };
@@ -1330,14 +1795,18 @@
         return '';
       }
 
-      function simulateDivideTimeline(origGrid, origSpecs, x1, y1, x2, y2, startScore) {
+      function simulateDivideTimeline(origGrid, origSpecs, x1, y1, x2, y2, startScore, stageOpts = null) {
         if (!canDivideCells(origGrid, x1, y1, x2, y2)) return null;
         const g = cloneNumGrid(origGrid);
         const sg = cloneSpecGrid(origSpecs);
+        const cg = stageOpts && stageOpts.chalkGrid ? cloneNumGrid(stageOpts.chalkGrid) : null;
         const valA = g[y1][x1], valB = g[y2][x2];
         const specA = sg[y1][x1], specB = sg[y2][x2];
         const dirs = activeDirs();
-        const wildThreshold = gameMode === 'diag' ? 4 : 3;
+        const wildThreshold = isDiagActive() ? 4 : 3;
+        const noRefill = !!(stageOpts && stageOpts.noRefill);
+        const allowWild = stageOpts ? !!stageOpts.allowWild : true;
+        const targetValGoal = stageOpts && stageOpts.targetVal ? stageOpts.targetVal : 0;
 
         const timeline = [];
         let chains = 0;
@@ -1348,13 +1817,30 @@
         let primesCleared = 0;
         let bigClearsThisTurn = 0;
         let totalWaveSplits = 0;
+        let cueBreakCount = 0;
+        let targetNumCleared = 0;
+        let chalkClearedCount = 0;
         let rewardWildQueued = false;
         let wildRewarded = false;
         const multTable = [0, 1, 2, 4, 7, 11, 16, 22, 29];
 
         function checkLvUp() {
+          if (stageOpts) return;
           const lv = calcScoreLevel(runningScore);
           if (lv > prevLevel) { pendingUnlockLv = lv; prevLevel = lv; }
+        }
+
+        function markChalk(cellsList) {
+          if (!cg) return [];
+          const wiped = [];
+          for (const pt of cellsList) {
+            if (cg[pt.y] && cg[pt.y][pt.x] === 1) {
+              cg[pt.y][pt.x] = 0;
+              chalkClearedCount++;
+              wiped.push({ x: pt.x, y: pt.y });
+            }
+          }
+          return wiped;
         }
 
         // Division Shockwave: clearing identical N balls divides adjacent multiples of N (4-dir or 8-dir)!
@@ -1378,6 +1864,7 @@
                   seen.add(k);
                   const q = nv / div;
                   const mult2 = sg[ny][nx] === 'x2' ? 2 : 1;
+                  if (targetValGoal && nv === targetValGoal) targetNumCleared++;
                   g[ny][nx] = q;
                   const pts = (160 + nv * 14) * cMult * mult2;
                   wavePts += pts;
@@ -1392,6 +1879,7 @@
           }
 
           if (hits.length === 0) return [];
+          const wipedChalk = markChalk(hits);
           totalWaveSplits += hits.length;
           runningScore += wavePts;
           totalGained += wavePts;
@@ -1401,6 +1889,7 @@
             kind: 'wave',
             chain: chains,
             hits,
+            chalkCleared: wipedChalk,
             points: wavePts,
             scoreAfter: runningScore,
             beforeGrid: beforeWave,
@@ -1432,7 +1921,7 @@
 
             anyPopped = true;
             chains++;
-            if (chains >= wildThreshold && !wildRewarded) rewardWildQueued = true;
+            if (allowWild && chains >= wildThreshold && !wildRewarded) rewardWildQueued = true;
 
             const beforePop = cloneNumGrid(g);
             const beforePopSpecs = cloneSpecGrid(sg);
@@ -1447,6 +1936,7 @@
               const val = cl[0].val;
               for (const c of cl) {
                 if (sg[c.y][c.x] === 'x2') mult2 = Math.min(8, mult2 * 2);
+                if (targetValGoal && val === targetValGoal) targetNumCleared++;
                 popCells.push(c);
                 g[c.y][c.x] = 0;
                 sg[c.y][c.x] = '';
@@ -1457,7 +1947,7 @@
               if (isPrime) primesCleared++;
               if (isBig) {
                 bigClearsThisTurn++;
-                if (!wildRewarded) rewardWildQueued = true;
+                if (allowWild && !wildRewarded) rewardWildQueued = true;
               }
               const base = (cl.length * 190 + (isPrime ? 300 : 0) + (cl.length >= 3 ? 340 : 0) + val * 12) * cMult;
               const pts = base * mult2;
@@ -1472,6 +1962,7 @@
               });
             }
 
+            const wipedChalk = markChalk(popCells);
             runningScore += stepPts;
             totalGained += stepPts;
             checkLvUp();
@@ -1481,6 +1972,7 @@
               chain: chains,
               isCueBreak: false,
               cells: popCells,
+              chalkCleared: wipedChalk,
               clusters: clusterMeta,
               points: stepPts,
               scoreAfter: runningScore,
@@ -1511,6 +2003,7 @@
 
         if (valA === -1 || valB === -1) {
           // ★ CUE BALL TABLE BREAK: pocket ALL matching target numbers across the entire table!
+          cueBreakCount++;
           const targetVal = valA === -1 ? valB : valA;
           const beforePop = cloneNumGrid(g);
           const beforePopSpecs = cloneSpecGrid(sg);
@@ -1520,7 +2013,10 @@
 
           popCells.push({ x: x1, y: y1, val: valA });
           popCells.push({ x: x2, y: y2, val: valB });
-          if (targetVal > 0) targetCount = 1;
+          if (targetVal > 0) {
+            targetCount = 1;
+            if (targetValGoal && targetVal === targetValGoal) targetNumCleared++;
+          }
           g[y1][x1] = 0; g[y2][x2] = 0;
           sg[y1][x1] = ''; sg[y2][x2] = '';
 
@@ -1529,6 +2025,7 @@
               for (let xx = 0; xx < GRID_W; xx++) {
                 if (g[yy][xx] === targetVal) {
                   if (sg[yy][xx] === 'x2') totalMult2 = Math.min(8, totalMult2 * 2);
+                  if (targetValGoal && targetVal === targetValGoal) targetNumCleared++;
                   popCells.push({ x: xx, y: yy, val: targetVal });
                   g[yy][xx] = 0;
                   sg[yy][xx] = '';
@@ -1538,6 +2035,7 @@
             }
           }
 
+          const wipedChalk = markChalk(popCells);
           chains = 1;
           const isPrime = targetVal > 0 && isPrimeNum(targetVal);
           if (isPrime) primesCleared++;
@@ -1558,6 +2056,7 @@
             cueOrigin: { x: x2, y: y2 },
             targetVal,
             cells: popCells,
+            chalkCleared: wipedChalk,
             clusters: [{ avgX: x2, avgY: y2, expr, isPrime, isTriple: targetCount >= 2, mult2: totalMult2 }],
             points: pts,
             scoreAfter: runningScore,
@@ -1569,6 +2068,7 @@
         } else if (valA === valB) {
           const beforePop = cloneNumGrid(g);
           const beforePopSpecs = cloneSpecGrid(sg);
+          if (targetValGoal && valA === targetValGoal) targetNumCleared += 2;
           g[y1][x1] = 0; g[y2][x2] = 0;
           sg[y1][x1] = ''; sg[y2][x2] = '';
           chains = 1;
@@ -1582,12 +2082,14 @@
 
           const expr = `${valA}÷${valA}=1${isPrime ? ' 素数!' : ''}${pairMult2 > 1 ? ` ×${pairMult2}` : ''}`;
           const pairCells = [{ x: x1, y: y1, val: valA }, { x: x2, y: y2, val: valB }];
+          const wipedChalk = markChalk(pairCells);
 
           timeline.push({
             kind: 'pop',
             chain: chains,
             isCueBreak: false,
             cells: pairCells,
+            chalkCleared: wipedChalk,
             clusters: [{ avgX: (x1 + x2) / 2, avgY: (y1 + y2) / 2, expr, isPrime, isTriple: false, mult2: pairMult2 }],
             points: pts,
             scoreAfter: runningScore,
@@ -1603,6 +2105,7 @@
           const q = hi / lo;
           const beforeDiv = cloneNumGrid(g);
           const beforeDivSpecs = cloneSpecGrid(sg);
+          if (targetValGoal && (valA === targetValGoal || valB === targetValGoal)) targetNumCleared++;
           g[y1][x1] = 0; sg[y1][x1] = '';
           g[y2][x2] = q;
           sg[y2][x2] = (specA === 'x2' || specB === 'x2') ? 'x2' : '';
@@ -1640,7 +2143,9 @@
           const beforeFallSpecs = cloneSpecGrid(sg);
           const curLv = calcScoreLevel(runningScore);
           const gravDrops = applyGravityDivide(g, sg);
-          const refillRes = refillDivideBoard(g, sg, curLv, pendingUnlockLv, rewardWildQueued && !wildRewarded);
+          const refillRes = noRefill
+            ? { drops: [], wildSpawned: false }
+            : refillDivideBoard(g, sg, curLv, pendingUnlockLv, allowWild && rewardWildQueued && !wildRewarded, stageOpts);
           if (refillRes.drops.length > 0) pendingUnlockLv = 0;
           if (refillRes.wildSpawned) {
             wildRewarded = true;
@@ -1667,6 +2172,7 @@
         return {
           finalGrid: g,
           finalSpecs: sg,
+          finalChalk: cg,
           chains,
           totalGained,
           finalScore: runningScore,
@@ -1674,8 +2180,49 @@
           primesCleared,
           bigClearsThisTurn,
           totalWaveSplits,
+          cueBreakCount,
+          targetNumCleared,
+          chalkClearedCount,
+          remainingBalls: countRemainingBalls(g),
           timeline,
         };
+      }
+
+      // Fast instant BFS solver for Trick Shot hints (runs in <5ms from current board state)
+      function solveTrickHint(startGrid) {
+        if (countRemainingBalls(startGrid) === 0) return null;
+        const dirs = activeDirs();
+        const emptySpecs = createEmptySpecGrid();
+        const opts = { noRefill: true, allowWild: false };
+        const q = [{ g: cloneNumGrid(startGrid), firstMove: null, depth: 0 }];
+        const seen = new Set([JSON.stringify(startGrid)]);
+        let visited = 0;
+        while (q.length > 0 && visited < 650) {
+          const cur = q.shift();
+          if (cur.depth >= 4) continue;
+          visited++;
+          for (let y = 0; y < GRID_H; y++) {
+            for (let x = 0; x < GRID_W; x++) {
+              const v = cur.g[y][x];
+              if (!v || v === -2) continue;
+              for (const [dx, dy] of dirs) {
+                const nx = x + dx, ny = y + dy;
+                if (nx < 0 || nx >= GRID_W || ny < 0 || ny >= GRID_H) continue;
+                if (!canDivideVals(v, cur.g[ny][nx])) continue;
+                const res = simulateDivideTimeline(cur.g, emptySpecs, x, y, nx, ny, 0, opts);
+                if (!res) continue;
+                const fm = cur.firstMove || { x1: x, y1: y, x2: nx, y2: ny };
+                if (res.remainingBalls === 0) return fm;
+                const key = JSON.stringify(res.finalGrid);
+                if (!seen.has(key)) {
+                  seen.add(key);
+                  q.push({ g: res.finalGrid, firstMove: fm, depth: cur.depth + 1 });
+                }
+              }
+            }
+          }
+        }
+        return null;
       }
 
       // =========================================================
@@ -2045,6 +2592,7 @@
       let saveData = {
         highScore: 0, bestScoreChain: 0, bestPrimeClears: 0,
         diagHighScore: 0, diagBestChain: 0, diagBestPrimeClears: 0,
+        clearedStages: [],
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2059,6 +2607,7 @@
               diagHighScore: p.diagHighScore || 0,
               diagBestChain: p.diagBestChain || 0,
               diagBestPrimeClears: p.diagBestPrimeClears || 0,
+              clearedStages: Array.isArray(p.clearedStages) ? p.clearedStages : [],
             };
           }
         }
@@ -2066,10 +2615,30 @@
       function persistSave() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData)); } catch (_) {}
       }
+      function isStageCleared(id) {
+        return Array.isArray(saveData.clearedStages) && saveData.clearedStages.includes(id);
+      }
+      function markStageCleared(id) {
+        if (!Array.isArray(saveData.clearedStages)) saveData.clearedStages = [];
+        if (!saveData.clearedStages.includes(id)) {
+          saveData.clearedStages.push(id);
+          saveData.clearedStages.sort((a, b) => a - b);
+          persistSave();
+          return true;
+        }
+        return false;
+      }
+      function nextUnclearedStageId() {
+        for (const st of STAGES) {
+          if (!isStageCleared(st.id)) return st.id;
+        }
+        return STAGES.length;
+      }
       function getModeBestScore() {
         return gameMode === 'diag' ? (saveData.diagHighScore || 0) : (saveData.highScore || 0);
       }
       function recordModeStats() {
+        if (gameMode === 'stage') return;
         let dirty = false;
         if (gameMode === 'diag') {
           if (score > (saveData.diagHighScore || 0)) { saveData.diagHighScore = score; dirty = true; }
@@ -2083,11 +2652,13 @@
         if (dirty) persistSave();
       }
 
-      let screen = 'menu'; // 'menu' | 'game'
+      let screen = 'menu'; // 'menu' | 'stageSelect' | 'game'
       let board = [];
       let specBoard = [];
+      let chalkBoard = [];
       let visualGrid = [];
       let visualSpecGrid = [];
+      let visualChalkGrid = [];
       let score = 0;
       let runStartHighScore = 0;
       let scoreLevel = 1;
@@ -2096,6 +2667,12 @@
       let primesClearedThisRun = 0;
       let maxChainThisRun = 0;
       let liveChain = 0;
+      let stageWaveSplits = 0;
+      let stageTargetCleared = 0;
+      let stageCueBreaks = 0;
+      let stageChalkTotal = 0;
+      let stageUndoStack = [];
+      let stageHintMove = null; // { x1, y1, x2, y2 } | null
       let mode = 'idle'; // 'idle' | 'animating' | 'celebrating' | 'result'
       let selectedCell = null; // { x, y }
       let hoverCell = null; // { x, y }
@@ -2127,11 +2704,15 @@
       // 5. DOM REFERENCES & BILLIARD PALETTES
       // =========================================================
       const menuScreen = document.getElementById('menuScreen');
+      const stageSelectScreen = document.getElementById('stageSelectScreen');
       const gameScreen = document.getElementById('gameScreen');
       const menuRitzCanvas = document.getElementById('menuRitzCanvas');
       const mCtx = menuRitzCanvas.getContext('2d');
+      const btnStartStage = document.getElementById('btnStartStage');
       const btnStartScore = document.getElementById('btnStartScore');
       const btnStartDiag = document.getElementById('btnStartDiag');
+      const menuStageClearedEl = document.getElementById('menuStageCleared');
+      const menuStageNextEl = document.getElementById('menuStageNext');
       const menuBestScoreEl = document.getElementById('menuBestScore');
       const menuBestChainEl = document.getElementById('menuBestChain');
       const menuBestTargetsEl = document.getElementById('menuBestTargets');
@@ -2142,12 +2723,18 @@
       const btnMenuHelp = document.getElementById('btnMenuHelp');
       const btnMenuTheme = document.getElementById('btnMenuTheme');
 
+      const btnStageBackMenu = document.getElementById('btnStageBackMenu');
+      const ssClearCountEl = document.getElementById('ssClearCount');
+      const stageAreaListEl = document.getElementById('stageAreaList');
+
       const canvas = document.getElementById('gameCanvas');
       const ctx = canvas.getContext('2d');
       const portraitCanvas = document.getElementById('ritzPortrait');
       const pCtx = portraitCanvas.getContext('2d');
 
       const btnMenu = document.getElementById('btnMenu');
+      const scoreBarLabel1El = document.getElementById('scoreBarLabel1');
+      const scoreBarLabel2El = document.getElementById('scoreBarLabel2');
       const scoreValEl = document.getElementById('scoreVal');
       const bestScoreValEl = document.getElementById('bestScoreVal');
 
@@ -2157,16 +2744,22 @@
 
       const stageTitleEl = document.getElementById('stageTitle');
       const targetSumBadgeEl = document.getElementById('targetSumBadge');
+      const targetBadgePrefixEl = document.getElementById('targetBadgePrefix');
       const targetHitsValEl = document.getElementById('targetHitsVal');
       const chainReadoutEl = document.getElementById('chainReadout');
       const ritzSpeechEl = document.getElementById('ritzSpeech');
 
       const movesPillEl = document.getElementById('movesPill');
+      const movesLabelTextEl = document.getElementById('movesLabelText');
       const movesLeftTextEl = document.getElementById('movesLeftText');
+      const turnCountWrapEl = document.getElementById('turnCountWrap');
       const turnCountTextEl = document.getElementById('turnCountText');
+      const btnUndo = document.getElementById('btnUndo');
+      const btnHint = document.getElementById('btnHint');
       const btnReset = document.getElementById('btnReset');
       const gimmickLegendEl = document.getElementById('gimmickLegend');
       const glWaveTextEl = document.getElementById('glWaveText');
+      const glPillWild = document.getElementById('glPillWild');
       const glWildTextEl = document.getElementById('glWildText');
       const glPillX2El = document.getElementById('glPillX2');
       const glPillPrimeEl = document.getElementById('glPillPrime');
@@ -2319,9 +2912,14 @@
       }
 
       // =========================================================
-      // 6. MENU SCREEN, SCORE ATTACK BOOT & UI SYNC
+      // 6. MENU SCREEN, STAGE SELECT, GAME BOOT & UI SYNC
       // =========================================================
       function renderMenuStats() {
+        const clearedCount = (saveData.clearedStages || []).length;
+        if (menuStageClearedEl) menuStageClearedEl.textContent = String(clearedCount);
+        if (menuStageNextEl) {
+          menuStageNextEl.textContent = clearedCount >= STAGES.length ? '全16面クリア済!' : `Stage ${nextUnclearedStageId()}`;
+        }
         menuBestScoreEl.textContent = (saveData.highScore || 0).toLocaleString('ja-JP');
         menuBestChainEl.textContent = String(saveData.bestScoreChain || 0);
         menuBestTargetsEl.textContent = String(saveData.bestPrimeClears || 0);
@@ -2345,43 +2943,205 @@
         mode = 'idle';
         activeTimeline = null;
         stageOverlayEl.classList.add('hidden');
+        stageSelectScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
         menuScreen.classList.remove('hidden');
         renderMenuStats();
         resizeMenuPortrait();
       }
 
+      function renderStageSelect() {
+        const clearedCount = (saveData.clearedStages || []).length;
+        const nextId = nextUnclearedStageId();
+        if (ssClearCountEl) ssClearCountEl.textContent = `クリア ${clearedCount} / ${STAGES.length}`;
+        if (!stageAreaListEl) return;
+        stageAreaListEl.innerHTML = '';
+
+        for (const area of STAGE_AREAS) {
+          const areaStages = STAGES.filter((s) => s.area === area.id);
+          const areaCleared = areaStages.filter((s) => isStageCleared(s.id)).length;
+          const card = document.createElement('div');
+          card.className = 'ss-area-card';
+
+          const head = document.createElement('div');
+          head.className = 'ss-area-head';
+          head.innerHTML = `
+            <span class="ss-area-name">${area.name} <span class="ss-area-tag${area.isDiag ? ' is-diag' : ''}">${area.tag}</span></span>
+            <span class="area-block-count">${areaCleared} / ${areaStages.length}</span>
+          `;
+          card.appendChild(head);
+
+          const grid = document.createElement('div');
+          grid.className = 'ss-stage-grid';
+          for (const st of areaStages) {
+            const cleared = isStageCleared(st.id);
+            const isNext = !cleared && st.id === nextId;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.stageId = String(st.id);
+            btn.className = `press ss-stage-btn${st.isTrick ? ' is-trick' : ''}${cleared ? ' is-cleared' : ''}${isNext ? ' is-next' : ''}`;
+            const badgeHtml = cleared
+              ? '<span class="ss-st-badge is-clear">CLEAR</span>'
+              : st.isTrick
+                ? '<span class="ss-st-badge is-trick">⚡全消し</span>'
+                : isNext
+                  ? '<span class="ss-st-badge is-next">NEXT</span>'
+                  : '';
+            btn.innerHTML = `
+              <div class="ss-st-top"><span>STAGE ${st.id}</span>${badgeHtml}</div>
+              <div class="ss-st-name">${st.name}</div>
+              <div class="ss-st-goal">${st.goalShort}</div>
+            `;
+            btn.addEventListener('click', () => {
+              sound.playSelect();
+              startStageGame(st.id);
+            });
+            grid.appendChild(btn);
+          }
+          card.appendChild(grid);
+          stageAreaListEl.appendChild(card);
+        }
+      }
+
+      function openStageSelect() {
+        screen = 'stageSelect';
+        mode = 'idle';
+        activeTimeline = null;
+        stageOverlayEl.classList.add('hidden');
+        menuScreen.classList.add('hidden');
+        gameScreen.classList.add('hidden');
+        stageSelectScreen.classList.remove('hidden');
+        renderStageSelect();
+      }
+
       function openGameScreen() {
         screen = 'game';
         menuScreen.classList.add('hidden');
+        stageSelectScreen.classList.add('hidden');
         gameScreen.classList.remove('hidden');
       }
 
+      function countChalkLeft(cg) {
+        if (!cg) return 0;
+        let n = 0;
+        for (let y = 0; y < cg.length; y++) {
+          for (let x = 0; x < cg[0].length; x++) if (cg[y][x] === 1) n++;
+        }
+        return n;
+      }
+
+      function getStageGoalInfo() {
+        if (!activeStage) return null;
+        const g = activeStage.goal;
+        const activeGrid = (mode === 'animating' && visualGrid.length) ? visualGrid : board;
+        const activeChalk = (mode === 'animating' && visualChalkGrid.length) ? visualChalkGrid : chalkBoard;
+        if (g.type === 'score') {
+          return {
+            label: '目標スコア',
+            valueText: `${Math.min(score, g.target).toLocaleString('ja-JP')} / ${g.target.toLocaleString('ja-JP')}`,
+            done: score >= g.target,
+          };
+        }
+        if (g.type === 'wave') {
+          return {
+            label: '波及割算',
+            valueText: `${Math.min(stageWaveSplits, g.target)} / ${g.target} 回`,
+            done: stageWaveSplits >= g.target,
+          };
+        }
+        if (g.type === 'chain') {
+          const bestCh = Math.max(liveChain, maxChainThisRun);
+          return {
+            label: `目標 ${g.target}連鎖`,
+            valueText: bestCh >= g.target ? `${bestCh}連鎖 達成!` : `最大 ${bestCh} / ${g.target}連鎖`,
+            done: bestCh >= g.target,
+          };
+        }
+        if (g.type === 'targetNum') {
+          return {
+            label: `${g.targetVal}番球`,
+            valueText: `${Math.min(stageTargetCleared, g.target)} / ${g.target} 球`,
+            done: stageTargetCleared >= g.target,
+          };
+        }
+        if (g.type === 'cueBreak') {
+          return {
+            label: '★全消し手球',
+            valueText: `${Math.min(stageCueBreaks, g.target)} / ${g.target} 回`,
+            done: stageCueBreaks >= g.target,
+          };
+        }
+        if (g.type === 'chalk') {
+          const left = countChalkLeft(activeChalk);
+          const cleared = Math.max(0, stageChalkTotal - left);
+          return {
+            label: 'チョーク枠',
+            valueText: `${cleared} / ${stageChalkTotal} マス`,
+            done: left === 0 && stageChalkTotal > 0,
+          };
+        }
+        if (g.type === 'clearAll') {
+          const rem = activeGrid.length ? countRemainingBalls(activeGrid) : 0;
+          return {
+            label: '⚡ 全消し残り',
+            valueText: rem === 0 ? '0 球（全消し!）' : `${rem} 球`,
+            done: rem === 0,
+          };
+        }
+        return null;
+      }
+
       function syncGimmickLegend() {
+        const diag = isDiagActive();
         if (glWaveTextEl) {
-          glWaveTextEl.textContent = gameMode === 'diag' ? '8方向 隣倍数÷' : '同数消しで隣倍数÷';
+          glWaveTextEl.textContent = diag ? '8方向 隣倍数÷' : '同数消しで隣倍数÷';
         }
         if (glWildTextEl) {
-          glWildTextEl.textContent = gameMode === 'diag' ? '4連鎖/4球で同番全消' : '3連鎖/3球で同番全消';
+          if (gameMode === 'stage' && activeStage && !activeStage.allowWild) {
+            glWildTextEl.textContent = activeStage.isTrick ? '補充なし全消し' : 'この面は基本球のみ';
+          } else {
+            glWildTextEl.textContent = diag ? '4連鎖/4球で同番全消' : '3連鎖/3球で同番全消';
+          }
+        }
+        if (glPillWild) {
+          const wOn = gameMode !== 'stage' || (activeStage && (activeStage.allowWild || activeStage.id === 8 || activeStage.id === 12));
+          glPillWild.classList.toggle('is-active', !!wOn);
+          glPillWild.classList.toggle('is-locked', !wOn);
         }
         if (glPillX2El) {
-          const u2 = scoreLevel >= 2;
+          const u2 = gameMode === 'stage'
+            ? !!(activeStage && ((activeStage.x2Rate || 0) > 0 || (activeStage.initX2 || 0) > 0))
+            : scoreLevel >= 2;
           glPillX2El.classList.toggle('is-active', u2);
           glPillX2El.classList.toggle('is-locked', !u2);
           const lvSpan = glPillX2El.querySelector('.gl-lv');
-          if (lvSpan) lvSpan.classList.toggle('hidden', u2);
+          if (lvSpan) lvSpan.classList.toggle('hidden', u2 || gameMode === 'stage');
         }
         if (glPillPrimeEl) {
-          const uP = scoreLevel >= 2;
-          glPillPrimeEl.classList.toggle('is-active', uP);
+          const hasStagePrimes = gameMode === 'stage' && activeStage && (activeStage.id === 10 || activeStage.id === 11 || activeStage.id === 12 || activeStage.id === 15);
+          const hasChalkOrBumper = gameMode === 'stage' && activeStage && ((activeStage.chalkCells && activeStage.chalkCells.length > 0) || (activeStage.bumpers && activeStage.bumpers.length > 0));
+          const uP = gameMode === 'stage' ? (hasStagePrimes || hasChalkOrBumper) : scoreLevel >= 2;
+          glPillPrimeEl.classList.toggle('is-active', !!uP);
           glPillPrimeEl.classList.toggle('is-locked', !uP);
           const lvSpan = glPillPrimeEl.querySelector('.gl-lv');
-          if (lvSpan) lvSpan.classList.toggle('hidden', uP);
+          if (lvSpan) lvSpan.classList.toggle('hidden', !!uP || gameMode === 'stage');
           if (glPrimeTagEl) {
-            glPrimeTagEl.textContent = gameMode === 'diag' ? '11〜23' : '11・13';
+            if (gameMode === 'stage' && hasChalkOrBumper && !hasStagePrimes) {
+              glPrimeTagEl.textContent = (activeStage.bumpers && activeStage.bumpers.length) ? '枠・壁' : 'チョーク';
+            } else {
+              glPrimeTagEl.textContent = diag ? '11〜23' : '11・13';
+            }
           }
           if (glPrimeTextEl) {
-            if (gameMode === 'diag') {
+            if (gameMode === 'stage') {
+              if (hasChalkOrBumper && !hasStagePrimes) {
+                glPrimeTextEl.textContent = (activeStage.bumpers && activeStage.bumpers.length) ? 'バンパー＆枠' : '上で消して掃除';
+              } else if (hasStagePrimes) {
+                glPrimeTextEl.textContent = activeStage.id === 15 ? '11・13・17登場' : activeStage.id === 10 ? '11番球登場' : '11・13登場';
+              } else {
+                glPrimeTextEl.textContent = '孤立素数なし';
+              }
+            } else if (gameMode === 'diag') {
               glPrimeTextEl.textContent = scoreLevel >= 4 ? '23まで登場' : scoreLevel === 3 ? '19登場' : scoreLevel === 2 ? '11・13・17' : '孤立素数';
             } else {
               glPrimeTextEl.textContent = scoreLevel >= 4 ? '増量中' : scoreLevel === 3 ? '11・13登場' : scoreLevel === 2 ? '11登場' : '孤立素数';
@@ -2425,6 +3185,7 @@
         if (modeName === 'diag' || modeName === 'normal') {
           gameMode = modeName;
         }
+        activeStage = null;
         GRID_W = gameMode === 'diag' ? 5 : 6;
         GRID_H = gameMode === 'diag' ? 5 : 6;
 
@@ -2432,8 +3193,10 @@
         const initState = generateDivideStartState();
         board = initState.grid;
         specBoard = initState.specs;
+        chalkBoard = createEmptyChalkGrid();
         visualGrid = cloneNumGrid(board);
         visualSpecGrid = cloneSpecGrid(specBoard);
+        visualChalkGrid = cloneNumGrid(chalkBoard);
         score = 0;
         runStartHighScore = getModeBestScore();
         scoreLevel = 1;
@@ -2442,6 +3205,12 @@
         primesClearedThisRun = 0;
         maxChainThisRun = 0;
         liveChain = 0;
+        stageWaveSplits = 0;
+        stageTargetCleared = 0;
+        stageCueBreaks = 0;
+        stageChalkTotal = 0;
+        stageUndoStack = [];
+        stageHintMove = null;
         mode = 'idle';
         selectedCell = null;
         dragState = null;
@@ -2456,23 +3225,159 @@
         resizeCanvas();
       }
 
-      function updateHud() {
-        scoreValEl.textContent = score.toLocaleString('ja-JP');
-        bestScoreValEl.textContent = Math.max(getModeBestScore(), score).toLocaleString('ja-JP');
-        const nextT = nextScoreLevelTarget(scoreLevel);
-        const lvSub = nextT ? `次Lvまで ${Math.max(0, nextT - score).toLocaleString('ja-JP')}` : scoreLevelDesc(scoreLevel);
-        const modeTitle = gameMode === 'diag' ? '斜め8方向' : 'サバイバル';
-        stageTitleEl.textContent = `${modeTitle} Lv.${scoreLevel}（${lvSub}）`;
-        targetHitsValEl.textContent = String(primesClearedThisRun);
-        chainReadoutEl.textContent = String(Math.max(liveChain, maxChainThisRun));
+      function startStageGame(stageId) {
+        const st = STAGES.find((s) => s.id === stageId) || STAGES[0];
+        gameMode = 'stage';
+        activeStage = st;
+        GRID_W = st.gridW;
+        GRID_H = st.gridH;
 
+        openGameScreen();
+        const initState = generateStageStartState(st);
+        board = initState.grid;
+        specBoard = initState.specs;
+        chalkBoard = initState.chalk;
+        visualGrid = cloneNumGrid(board);
+        visualSpecGrid = cloneSpecGrid(specBoard);
+        visualChalkGrid = cloneNumGrid(chalkBoard);
+        score = 0;
+        runStartHighScore = 0;
+        scoreLevel = 1;
+        lastAnnouncedLv = 1;
+        scoreTurnsPlayed = 0;
+        primesClearedThisRun = 0;
+        maxChainThisRun = 0;
+        liveChain = 0;
+        stageWaveSplits = 0;
+        stageTargetCleared = 0;
+        stageCueBreaks = 0;
+        stageChalkTotal = countChalkLeft(chalkBoard);
+        stageUndoStack = [];
+        stageHintMove = null;
+        mode = 'idle';
+        selectedCell = null;
+        dragState = null;
+        ritzMood = 'thinking';
+        resetJuice();
+
+        stageOverlayEl.classList.add('hidden');
+        ritzSpeechEl.textContent = st.intro;
+        updateHud();
+        resizeCanvas();
+      }
+
+      function undoTrickMove() {
+        if (gameMode !== 'stage' || !activeStage || !activeStage.isTrick) return;
+        if (mode !== 'idle' && mode !== 'result') return;
+        if (stageUndoStack.length === 0) return;
+        const snap = stageUndoStack.pop();
+        board = cloneNumGrid(snap.board);
+        specBoard = cloneSpecGrid(snap.specBoard);
+        chalkBoard = cloneNumGrid(snap.chalkBoard);
+        visualGrid = cloneNumGrid(board);
+        visualSpecGrid = cloneSpecGrid(specBoard);
+        visualChalkGrid = cloneNumGrid(chalkBoard);
+        score = snap.score;
+        scoreTurnsPlayed = snap.turns;
+        maxChainThisRun = snap.maxChain;
+        liveChain = 0;
+        selectedCell = null;
+        stageHintMove = null;
+        mode = 'idle';
+        ritzMood = 'thinking';
+        stageOverlayEl.classList.add('hidden');
+        resetJuice();
+        sound.playSelect();
+        ritzSpeechEl.textContent = '1手もどしたよ！ 別の順番で試してみよう。';
+        updateHud();
+      }
+
+      function showTrickHint() {
+        if (gameMode !== 'stage' || !activeStage || !activeStage.isTrick) return;
+        if (mode !== 'idle') return;
+        sound.playSelect();
+        const mv = solveTrickHint(board);
+        if (!mv) {
+          stageHintMove = null;
+          ritzMood = 'oops';
+          ritzSpeechEl.textContent = 'この盤面からは全消しできないみたい…「↩ 戻す」か「↻ やり直し」を使ってみてね！';
+          return;
+        }
+        stageHintMove = mv;
+        selectedCell = { x: mv.x1, y: mv.y1 };
+        const a = board[mv.y1][mv.x1], b = board[mv.y2][mv.x2];
+        const aTxt = a === -1 ? '★手球' : `${a}番球`;
+        const bTxt = b === -1 ? '★手球' : `${b}番球`;
+        const isD = mv.x1 !== mv.x2 && mv.y1 !== mv.y2;
+        ritzSpeechEl.textContent = `ヒント：${aTxt}を${isD ? '斜めの ' : ''}${bTxt}にぶつけてみて！（矢印の方向だよ）`;
+      }
+
+      function updateHud() {
         const activeGrid = (mode === 'animating' && visualGrid.length) ? visualGrid : board;
         const validPairs = activeGrid.length ? countDividePairs(activeGrid) : 0;
-        movesLeftTextEl.textContent = `${validPairs} 組`;
-        turnCountTextEl.textContent = String(scoreTurnsPlayed);
-        movesPillEl.classList.toggle('is-zero', validPairs <= 3);
-        syncGimmickLegend();
 
+        if (gameMode === 'stage' && activeStage) {
+          btnMenu.textContent = '← ステージ';
+          if (scoreBarLabel1El) scoreBarLabel1El.textContent = 'STAGE';
+          if (scoreBarLabel2El) scoreBarLabel2El.textContent = 'SCORE';
+          scoreValEl.textContent = `${activeStage.id} / ${STAGES.length}`;
+          bestScoreValEl.textContent = score.toLocaleString('ja-JP');
+
+          const dirTag = activeStage.isDiag ? '8方向' : '4方向';
+          const trickTag = activeStage.isTrick ? '⚡全消し' : `Area ${activeStage.area}`;
+          stageTitleEl.textContent = `Stage ${activeStage.id}：${activeStage.name}（${trickTag}・${dirTag}）`;
+
+          const gi = getStageGoalInfo();
+          if (targetBadgePrefixEl) targetBadgePrefixEl.textContent = activeStage.isTrick ? 'ペア' : 'ペア';
+          targetHitsValEl.textContent = `${validPairs}組`;
+          chainReadoutEl.textContent = String(Math.max(liveChain, maxChainThisRun));
+
+          if (movesLabelTextEl) movesLabelTextEl.textContent = gi ? gi.label : 'ミッション';
+          movesLeftTextEl.textContent = gi ? gi.valueText : `${validPairs} 組`;
+          turnCountTextEl.textContent = String(scoreTurnsPlayed);
+          if (turnCountWrapEl) {
+            turnCountWrapEl.innerHTML = activeStage.isTrick
+              ? `手数 <b id="turnCountText">${scoreTurnsPlayed}</b>（目安${activeStage.parMoves || 3}）`
+              : `経過 <b id="turnCountText">${scoreTurnsPlayed}</b> 手`;
+          }
+          movesPillEl.classList.toggle('is-zero', validPairs <= 2 && !(gi && gi.done));
+
+          const showTrickTools = activeStage.isTrick;
+          if (btnUndo) {
+            btnUndo.classList.toggle('hidden', !showTrickTools);
+            btnUndo.disabled = stageUndoStack.length === 0 || mode === 'animating' || mode === 'celebrating';
+          }
+          if (btnHint) {
+            btnHint.classList.toggle('hidden', !showTrickTools);
+            btnHint.disabled = mode !== 'idle';
+          }
+          btnReset.textContent = '↻ やり直し';
+        } else {
+          btnMenu.textContent = '← メニュー';
+          if (scoreBarLabel1El) scoreBarLabel1El.textContent = 'SCORE';
+          if (scoreBarLabel2El) scoreBarLabel2El.textContent = 'BEST';
+          scoreValEl.textContent = score.toLocaleString('ja-JP');
+          bestScoreValEl.textContent = Math.max(getModeBestScore(), score).toLocaleString('ja-JP');
+          const nextT = nextScoreLevelTarget(scoreLevel);
+          const lvSub = nextT ? `次Lvまで ${Math.max(0, nextT - score).toLocaleString('ja-JP')}` : scoreLevelDesc(scoreLevel);
+          const modeTitle = gameMode === 'diag' ? '斜め8方向' : 'サバイバル';
+          stageTitleEl.textContent = `${modeTitle} Lv.${scoreLevel}（${lvSub}）`;
+          if (targetBadgePrefixEl) targetBadgePrefixEl.textContent = '素数';
+          targetHitsValEl.textContent = String(primesClearedThisRun);
+          chainReadoutEl.textContent = String(Math.max(liveChain, maxChainThisRun));
+
+          if (movesLabelTextEl) movesLabelTextEl.textContent = '動かせるペア';
+          movesLeftTextEl.textContent = `${validPairs} 組`;
+          if (turnCountWrapEl) {
+            turnCountWrapEl.innerHTML = `経過 <b id="turnCountText">${scoreTurnsPlayed}</b> 手`;
+          }
+          movesPillEl.classList.toggle('is-zero', validPairs <= 3);
+          if (btnUndo) btnUndo.classList.add('hidden');
+          if (btnHint) btnHint.classList.add('hidden');
+          btnReset.textContent = '↻ 新規ゲーム';
+        }
+
+        syncGimmickLegend();
         btnReset.disabled = mode === 'animating' || mode === 'celebrating';
       }
 
@@ -2484,11 +3389,11 @@
           li.innerHTML = `<div style="font-size:18px;line-height:1;">${g.icon}</div><div><div class="guide-name">${g.name}</div><div class="guide-desc">${g.desc}</div></div>`;
           gimmickGuideListEl.appendChild(li);
         }
-        gimmickProgressEl.textContent = `Lv.1 〜 Lv.5`;
+        gimmickProgressEl.textContent = `全16面 / サバイバル`;
       }
 
       // =========================================================
-      // 7. PLAYER ACTIONS (COLLIDE TO DIVIDE, RESET)
+      // 7. PLAYER ACTIONS (COLLIDE TO DIVIDE, UNDO, HINT, RESET)
       // =========================================================
       function canSwapPair(x1, y1, x2, y2) {
         return canDivideCells(board, x1, y1, x2, y2);
@@ -2501,17 +3406,39 @@
           lockedBounce = { x: x2, y: y2, life: 0.24 };
           const a = board[y1] ? board[y1][x1] : 0;
           const b = board[y2] ? board[y2][x2] : 0;
-          if (a > 0 && b > 0) {
+          if (b === -2) {
+            ritzSpeechEl.textContent = '木製バンパーは動かせないよ。まわりからぶつけてみよう！';
+          } else if (a > 0 && b > 0) {
             ritzSpeechEl.textContent = `${a} と ${b} は割り切れないよ。割り切れるペアか同じ数字どうしをぶつけてね。`;
           }
           return;
         }
 
-        const res = simulateDivideTimeline(board, specBoard, x1, y1, x2, y2, score);
+        const stageOpts = (gameMode === 'stage' && activeStage) ? {
+          noRefill: !!activeStage.isTrick,
+          pool: activeStage.pool || null,
+          x2Rate: typeof activeStage.x2Rate === 'number' ? activeStage.x2Rate : 0,
+          allowWild: !!activeStage.allowWild,
+          targetVal: activeStage.goal && activeStage.goal.type === 'targetNum' ? activeStage.goal.targetVal : 0,
+          chalkGrid: chalkBoard,
+        } : null;
+
+        const res = simulateDivideTimeline(board, specBoard, x1, y1, x2, y2, score, stageOpts);
         if (!res) return;
 
-        scoreTurnsPlayed++;
+        if (gameMode === 'stage' && activeStage && activeStage.isTrick) {
+          stageUndoStack.push({
+            board: cloneNumGrid(board),
+            specBoard: cloneSpecGrid(specBoard),
+            chalkBoard: cloneNumGrid(chalkBoard),
+            score,
+            turns: scoreTurnsPlayed,
+            maxChain: maxChainThisRun,
+          });
+        }
 
+        scoreTurnsPlayed++;
+        stageHintMove = null;
         selectedCell = null;
         liveChain = 0;
         mode = 'animating';
@@ -2629,10 +3556,12 @@
           spawnParticles(ph.x, ph.y, '#FAF8F2', 5, 2.8, 'star', 3.0);
           spawnRing(ph.x, ph.y, bs.main, 1.25, 0.26);
           score = ph.scoreAfter;
-          const newLv = calcScoreLevel(score);
-          if (newLv > scoreLevel) {
-            scoreLevel = newLv;
-            spawnFloatText(2.5, 1.0, `LEVEL ${scoreLevel}!`, '#FDE68A', true);
+          if (gameMode !== 'stage') {
+            const newLv = calcScoreLevel(score);
+            if (newLv > scoreLevel) {
+              scoreLevel = newLv;
+              spawnFloatText(2.5, 1.0, `LEVEL ${scoreLevel}!`, '#FDE68A', true);
+            }
           }
           spawnFloatText(ph.x, Math.max(0.45, ph.y - 0.35), ph.expr, ph.mult2 > 1 ? '#FDE68A' : '#FFFFFF', ph.mult2 > 1);
           spawnFloatText(ph.x, Math.min(GRID_H - 0.45, ph.y + 0.25), `+${ph.points.toLocaleString('ja-JP')}`, '#E2F2EA', false);
@@ -2647,10 +3576,18 @@
           hitstopTimer = 0.026;
           shakeTime = 0.08; shakeMag = Math.min(2.3, 1.1 + ph.hits.length * 0.32);
           score = ph.scoreAfter;
-          const newLv = calcScoreLevel(score);
-          if (newLv > scoreLevel) {
-            scoreLevel = newLv;
-            spawnFloatText(2.5, 1.0, `LEVEL ${scoreLevel}!`, '#FDE68A', true);
+          if (gameMode !== 'stage') {
+            const newLv = calcScoreLevel(score);
+            if (newLv > scoreLevel) {
+              scoreLevel = newLv;
+              spawnFloatText(2.5, 1.0, `LEVEL ${scoreLevel}!`, '#FDE68A', true);
+            }
+          }
+          if (ph.chalkCleared && ph.chalkCleared.length && visualChalkGrid.length) {
+            for (const cc of ph.chalkCleared) {
+              if (visualChalkGrid[cc.y]) visualChalkGrid[cc.y][cc.x] = 0;
+              spawnParticles(cc.x, cc.y, '#FDE68A', 8, 2.8, 'star', 2.4);
+            }
           }
           for (const h of ph.hits) {
             const bs = getBilliardStyle(h.newVal);
@@ -2709,6 +3646,12 @@
           if (ph.chain >= 2 || ph.isCueBreak) {
             shakeTime = 0.095; shakeMag = Math.min(2.8, 1.0 + ph.chain * 0.38);
           }
+          if (ph.chalkCleared && ph.chalkCleared.length && visualChalkGrid.length) {
+            for (const cc of ph.chalkCleared) {
+              if (visualChalkGrid[cc.y]) visualChalkGrid[cc.y][cc.x] = 0;
+              spawnParticles(cc.x, cc.y, '#FDE68A', 9, 3.0, 'star', 2.5);
+            }
+          }
           let sumX = 0, sumY = 0;
           for (const c of ph.cells) {
             sumX += c.x; sumY += c.y;
@@ -2724,10 +3667,12 @@
           if (ph.cells.length > 0) {
             const avgX = sumX / ph.cells.length, avgY = sumY / ph.cells.length;
             score = ph.scoreAfter;
-            const newLv = calcScoreLevel(score);
-            if (newLv > scoreLevel) {
-              scoreLevel = newLv;
-              spawnFloatText(2.5, 1.0, `LEVEL ${scoreLevel}!`, '#FDE68A', true);
+            if (gameMode !== 'stage') {
+              const newLv = calcScoreLevel(score);
+              if (newLv > scoreLevel) {
+                scoreLevel = newLv;
+                spawnFloatText(2.5, 1.0, `LEVEL ${scoreLevel}!`, '#FDE68A', true);
+              }
             }
 
             let specialHit = false;
@@ -2781,16 +3726,79 @@
         if (pendingResult) {
           board = cloneNumGrid(pendingResult.finalGrid);
           specBoard = cloneSpecGrid(pendingResult.finalSpecs);
+          if (pendingResult.finalChalk) chalkBoard = cloneNumGrid(pendingResult.finalChalk);
           visualGrid = cloneNumGrid(board);
           visualSpecGrid = cloneSpecGrid(specBoard);
+          visualChalkGrid = cloneNumGrid(chalkBoard);
           score = pendingResult.finalScore;
-          scoreLevel = calcScoreLevel(score);
-          recordModeStats();
+          if (gameMode === 'stage') {
+            stageWaveSplits += pendingResult.totalWaveSplits || 0;
+            stageTargetCleared += pendingResult.targetNumCleared || 0;
+            stageCueBreaks += pendingResult.cueBreakCount || 0;
+          } else {
+            scoreLevel = calcScoreLevel(score);
+            recordModeStats();
+          }
         }
 
         const validPairs = countDividePairs(board);
 
-        // Survival Game Over when zero valid pairs remain
+        // --- STAGE MODE: Check Clear first, then Stuck/Fail ---
+        if (gameMode === 'stage' && activeStage) {
+          const gi = getStageGoalInfo();
+          if (gi && gi.done) {
+            const firstClear = markStageCleared(activeStage.id);
+            mode = 'celebrating';
+            celebrateTimer = 0.65;
+            ritzMood = 'clear';
+            sound.playClear();
+            triggerFlash('#FEF3C7', 0.11);
+            spawnConfettiBurst(36);
+            ritzSpeechEl.textContent = activeStage.isTrick
+              ? `全消しクリア！！ ${scoreTurnsPlayed}手で鮮やかにきまったね！`
+              : `Stage ${activeStage.id}「${activeStage.name}」クリア！ 次のステージへ進もう！`;
+            pendingResult = { stageCleared: true, firstClear, isTrick: activeStage.isTrick };
+            updateHud();
+            return;
+          }
+
+          if (validPairs === 0) {
+            mode = 'celebrating';
+            celebrateTimer = 0.5;
+            ritzMood = 'oops';
+            sound.playFail();
+            ritzSpeechEl.textContent = activeStage.isTrick
+              ? `残り ${countRemainingBalls(board)} 球で手詰まりになったよ。「↩ 1手戻す」か「💡 ヒント」を試してみよう！`
+              : `動かせるペアがなくなったよ。もう一回チャレンジしてみよう！`;
+            pendingResult = { stageFail: true, isTrick: activeStage.isTrick, remaining: countRemainingBalls(board) };
+            updateHud();
+            return;
+          }
+
+          if (pendingResult && pendingResult.wildRewarded) {
+            ritzSpeechEl.textContent = `ご褒美で「★全消し手球」が降ってきたよ！ 狙った数字を一掃しよう。`;
+          } else if (pendingResult && pendingResult.chalkClearedCount > 0) {
+            const left = countChalkLeft(chalkBoard);
+            ritzSpeechEl.textContent = `チョーク枠を掃除したよ！ 残り ${left} マス。`;
+          } else if (pendingResult && pendingResult.targetNumCleared > 0 && activeStage.goal.type === 'targetNum') {
+            const rem = Math.max(0, activeStage.goal.target - stageTargetCleared);
+            ritzSpeechEl.textContent = `${activeStage.goal.targetVal}番球をさばいたよ！ クリアまであと ${rem} 球。`;
+          } else if (pendingResult && pendingResult.chains >= 3) {
+            ritzSpeechEl.textContent = `${pendingResult.chains}連鎖！ いい調子でミッションに近づいてるよ。`;
+          } else if (activeStage.isTrick) {
+            const rem = countRemainingBalls(board);
+            ritzSpeechEl.textContent = `残り ${rem} 球！ 迷ったら「↩ 戻す」や「💡 ヒント」も使えるよ。`;
+          } else if (pendingResult && pendingResult.totalWaveSplits > 0) {
+            ritzSpeechEl.textContent = `割り算波及で ${pendingResult.totalWaveSplits} 球カット！`;
+          }
+
+          mode = 'idle';
+          ritzMood = 'thinking';
+          updateHud();
+          return;
+        }
+
+        // --- SCORE ATTACK: Survival Game Over when zero valid pairs remain ---
         if (validPairs === 0) {
           const isNewRecord = score > runStartHighScore;
           recordModeStats();
@@ -2836,6 +3844,44 @@
 
       function showOverlay(opts) {
         stageOverlayEl.classList.remove('hidden');
+        if (gameMode === 'stage' && activeStage) {
+          if (opts.stageCleared) {
+            const clearedTotal = (saveData.clearedStages || []).length;
+            const allCleared = clearedTotal >= STAGES.length;
+            const isLast = activeStage.id >= STAGES.length;
+            overlayEmojiEl.textContent = allCleared ? '👑' : activeStage.isTrick ? '⚡' : '🎉';
+            overlayTitleEl.textContent = allCleared ? 'ALL 16 STAGES CLEAR!' : `STAGE ${activeStage.id} CLEAR!`;
+            overlayDescEl.textContent = `${activeStage.name}（${activeStage.goalShort}）クリア！`;
+            overlayStat1Label.textContent = 'MOVES';
+            overlayStat2Label.textContent = 'MAX CHAIN';
+            overlayChainEl.textContent = `${scoreTurnsPlayed} 手`;
+            overlayMovesEl.textContent = `${maxChainThisRun} 連鎖`;
+            overlayNextUnlockEl.textContent = allCleared
+              ? `全16ステージ制覇！（クリア ${clearedTotal} / ${STAGES.length}）`
+              : `クリア進捗：${clearedTotal} / ${STAGES.length} 面`;
+            overlayNextUnlockEl.classList.remove('hidden');
+            overlayLeftBtn.textContent = 'ステージ一覧';
+            overlayRightBtn.textContent = isLast ? 'ステージ一覧へ' : `次のStage ${activeStage.id + 1} ▶`;
+          } else {
+            overlayEmojiEl.textContent = '🎱';
+            overlayTitleEl.textContent = activeStage.isTrick ? 'STUCK!' : 'NO MORE MOVES!';
+            overlayDescEl.textContent = activeStage.isTrick
+              ? `残り ${opts.remaining || countRemainingBalls(board)} 球で手詰まりになりました`
+              : `Stage ${activeStage.id}「${activeStage.name}」の途中でペアが0組になりました`;
+            overlayStat1Label.textContent = 'MOVES';
+            overlayStat2Label.textContent = 'SCORE';
+            overlayChainEl.textContent = `${scoreTurnsPlayed} 手`;
+            overlayMovesEl.textContent = `${score.toLocaleString('ja-JP')}`;
+            overlayNextUnlockEl.textContent = activeStage.isTrick
+              ? '「1手戻す」や「ヒント」で別ルートを試せます'
+              : `目標：${activeStage.goalShort}`;
+            overlayNextUnlockEl.classList.remove('hidden');
+            overlayLeftBtn.textContent = (activeStage.isTrick && stageUndoStack.length > 0) ? '↩ 1手戻す' : 'ステージ一覧';
+            overlayRightBtn.textContent = '↻ やり直し';
+          }
+          return;
+        }
+
         overlayEmojiEl.textContent = opts.isNewRecord ? '🏆' : '🎱';
         overlayTitleEl.textContent = opts.isNewRecord ? 'NEW HIGH SCORE!' : 'NO MORE MOVES!';
         const modeLabel = gameMode === 'diag' ? '斜め8方向' : '4方向';
@@ -3007,6 +4053,46 @@
         const { matchGlow = 0, scaleX = 1, scaleY = 1, spec = '' } = opts;
         const cx = px + s / 2, cy = py + s / 2;
         const r = Math.max(14, s * 0.435);
+
+        // Fixed Wooden Billiard Bumper (-2) in Stage Mode Area 4
+        if (val === -2) {
+          c.save();
+          c.translate(cx, cy);
+          const half = Math.max(13, s * 0.41);
+          const rad = Math.max(7, s * 0.16);
+          // Drop shadow
+          drawRoundedRect(c, -half + 1, -half + 3, half * 2, half * 2, rad);
+          c.fillStyle = pal.dark ? 'rgba(4, 10, 8, 0.42)' : 'rgba(20, 32, 24, 0.22)';
+          c.fill();
+          // Walnut cushion block
+          drawRoundedRect(c, -half, -half, half * 2, half * 2, rad);
+          const wGrad = c.createLinearGradient(0, -half, 0, half);
+          wGrad.addColorStop(0, pal.dark ? '#6B523B' : '#9B7B5A');
+          wGrad.addColorStop(0.55, pal.dark ? '#503C2A' : '#7C5E40');
+          wGrad.addColorStop(1, pal.dark ? '#38291C' : '#5E442C');
+          c.fillStyle = wGrad;
+          c.fill();
+          c.strokeStyle = pal.dark ? '#281C13' : '#4E3823';
+          c.lineWidth = 1.6;
+          c.stroke();
+          // Inner beveled frame
+          const inHalf = half * 0.72;
+          drawRoundedRect(c, -inHalf, -inHalf, inHalf * 2, inHalf * 2, rad * 0.65);
+          c.strokeStyle = 'rgba(246, 224, 178, 0.28)';
+          c.lineWidth = 1.2;
+          c.stroke();
+          // Brass center rivet
+          c.beginPath();
+          c.arc(0, 0, Math.max(3.5, half * 0.18), 0, Math.PI * 2);
+          c.fillStyle = '#C89E44';
+          c.fill();
+          c.strokeStyle = 'rgba(54, 36, 12, 0.5)';
+          c.lineWidth = 1;
+          c.stroke();
+          c.restore();
+          return;
+        }
+
         const bs = getBilliardStyle(val);
 
         c.save();
@@ -3177,6 +4263,15 @@
           c.restore();
         }
 
+        // Stage Mode target-number calm gold ring (e.g. Stage 6: 12番球, Stage 10: 11番球)
+        if (gameMode === 'stage' && activeStage && activeStage.goal && activeStage.goal.type === 'targetNum' && val === activeStage.goal.targetVal) {
+          c.beginPath();
+          c.arc(0, 0, r + 1.8, 0, Math.PI * 2);
+          c.strokeStyle = '#D97706';
+          c.lineWidth = 2.6;
+          c.stroke();
+        }
+
         // Smooth single-pulse pop glow (zero strobing)
         if (matchGlow > 0) {
           c.beginPath();
@@ -3219,6 +4314,7 @@
           drawRitzCharacter(mCtx, 42, 44, 68, { mood: 'thinking', t: timeSec });
           return;
         }
+        if (screen !== 'game') return;
         const cssW = canvasCssW || canvas.clientWidth || 480;
         const cssH = canvasCssH || canvas.clientHeight || cssW;
         const pal = getPalette();
@@ -3228,7 +4324,7 @@
           celebrateTimer -= dt;
           if (celebrateTimer <= 0) {
             mode = 'result';
-            showOverlay({ isNewRecord: !!(pendingResult && pendingResult.isNewRecord) });
+            showOverlay(pendingResult || {});
           }
         }
 
@@ -3312,13 +4408,28 @@
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        // 6x6 Felt Table Cells
+        // Felt Table Cells + Stage Mode Chalk Frames
         for (let y = 0; y < GRID_H; y++) {
           for (let x = 0; x < GRID_W; x++) {
             const cx = boardOffX + x * tileSize, cy = boardOffY + y * tileSize;
-            drawRoundedRect(ctx, cx + 2, cy + 2, tileSize - 4, tileSize - 4, Math.max(8, tileSize * 0.16));
+            const cr = Math.max(8, tileSize * 0.16);
+            drawRoundedRect(ctx, cx + 2, cy + 2, tileSize - 4, tileSize - 4, cr);
             ctx.fillStyle = (x + y) % 2 === 0 ? pal.cellA : pal.cellB;
             ctx.fill();
+
+            // Stage Mode Chalk Frame (warm calm billiard chalk outline)
+            if (visualChalkGrid[y] && visualChalkGrid[y][x] === 1) {
+              ctx.save();
+              drawRoundedRect(ctx, cx + 3.5, cy + 3.5, tileSize - 7, tileSize - 7, cr - 1);
+              ctx.fillStyle = pal.dark ? 'rgba(232, 184, 74, 0.18)' : 'rgba(217, 152, 24, 0.18)';
+              ctx.fill();
+              ctx.strokeStyle = pal.dark ? 'rgba(246, 216, 135, 0.85)' : 'rgba(180, 115, 12, 0.82)';
+              ctx.lineWidth = 2.2;
+              ctx.setLineDash([6, 4]);
+              ctx.stroke();
+              ctx.setLineDash([]);
+              ctx.restore();
+            }
           }
         }
 
@@ -3383,10 +4494,15 @@
             let py = boardOffY + y * tileSize;
             let sx = 1, sy = 1;
 
-            // Subtle 4-dir drag pull feedback
-            if (dragState && !dragState.fired && dragState.x === x && dragState.y === y) {
+            // Subtle 4-dir or 8-dir drag pull feedback (skip fixed bumpers)
+            if (val !== -2 && dragState && !dragState.fired && dragState.x === x && dragState.y === y) {
               const lim = tileSize * 0.34;
-              if (Math.abs(dragState.offsetX) >= Math.abs(dragState.offsetY)) {
+              if (isDiagActive()) {
+                const dist = Math.hypot(dragState.offsetX, dragState.offsetY);
+                const k = dist > lim ? lim / dist : 1;
+                px += dragState.offsetX * k;
+                py += dragState.offsetY * k;
+              } else if (Math.abs(dragState.offsetX) >= Math.abs(dragState.offsetY)) {
                 px += Math.max(-lim, Math.min(lim, dragState.offsetX));
               } else {
                 py += Math.max(-lim, Math.min(lim, dragState.offsetY));
@@ -3524,7 +4640,7 @@
             ctx.setLineDash([]);
 
             // Crisp live division / wave / chain preview pill near bottom of neighbor ball
-            const fontSize = Math.max(10, Math.round(tileSize * (gameMode === 'diag' ? 0.155 : 0.172)));
+            const fontSize = Math.max(10, Math.round(tileSize * (isDiagActive() ? 0.155 : 0.172)));
             ctx.font = `800 ${fontSize}px ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif`;
             const tw = ctx.measureText(pv.label).width;
             const pw = Math.min(tileSize + 14, tw + 11);
@@ -3547,10 +4663,47 @@
           ctx.restore();
         }
 
+        // Trick Shot Hint Arrow (calm gold arrow pointing from source ball to target ball)
+        if (mode === 'idle' && stageHintMove) {
+          const hx1 = boardOffX + (stageHintMove.x1 + 0.5) * tileSize;
+          const hy1 = boardOffY + (stageHintMove.y1 + 0.5) * tileSize;
+          const hx2 = boardOffX + (stageHintMove.x2 + 0.5) * tileSize;
+          const hy2 = boardOffY + (stageHintMove.y2 + 0.5) * tileSize;
+          const ang = Math.atan2(hy2 - hy1, hx2 - hx1);
+          const headLen = Math.max(11, tileSize * 0.18);
+          const sx1 = hx1 + Math.cos(ang) * tileSize * 0.16;
+          const sy1 = hy1 + Math.sin(ang) * tileSize * 0.16;
+          const ex2 = hx2 - Math.cos(ang) * tileSize * 0.22;
+          const ey2 = hy2 - Math.sin(ang) * tileSize * 0.22;
+
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = 'rgba(24, 34, 30, 0.78)';
+          ctx.lineWidth = 7.5;
+          ctx.beginPath(); ctx.moveTo(sx1, sy1); ctx.lineTo(ex2, ey2); ctx.stroke();
+
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 4.2;
+          ctx.beginPath(); ctx.moveTo(sx1, sy1); ctx.lineTo(ex2, ey2); ctx.stroke();
+
+          ctx.fillStyle = '#F59E0B';
+          ctx.strokeStyle = 'rgba(24, 34, 30, 0.8)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(ex2 + Math.cos(ang) * 4, ey2 + Math.sin(ang) * 4);
+          ctx.lineTo(ex2 - headLen * Math.cos(ang - 0.52), ey2 - headLen * Math.sin(ang - 0.52));
+          ctx.lineTo(ex2 - headLen * Math.cos(ang + 0.52), ey2 - headLen * Math.sin(ang + 0.52));
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
         // Subtle circular hover highlight when idle
         if (mode === 'idle' && hoverCell && !selectedCell && !dragState) {
           const { x, y } = hoverCell;
-          if (board[y] && board[y][x]) {
+          if (board[y] && board[y][x] && board[y][x] !== -2) {
             ctx.save();
             ctx.beginPath();
             ctx.arc(boardOffX + (x + 0.5) * tileSize, boardOffY + (y + 0.5) * tileSize, tileSize * 0.455, 0, Math.PI * 2);
@@ -3656,15 +4809,15 @@
         const dx = e.clientX - dragState.startX;
         const dy = e.clientY - dragState.startY;
         const val = board[dragState.y] ? board[dragState.y][dragState.x] : 0;
-        if (val) {
+        if (val && val !== -2) {
           dragState.offsetX = dx;
           dragState.offsetY = dy;
         }
         const thresh = Math.max(16, tileSize * 0.26);
-        if (Math.hypot(dx, dy) >= thresh) {
+        if (val && val !== -2 && Math.hypot(dx, dy) >= thresh) {
           dragState.fired = true;
           let nx = dragState.x, ny = dragState.y;
-          if (gameMode === 'diag') {
+          if (isDiagActive()) {
             const ang = Math.atan2(dy, dx);
             const sector = Math.round(ang / (Math.PI / 4));
             const sdx = Math.round(Math.cos(sector * (Math.PI / 4)));
@@ -3703,6 +4856,12 @@
         }
 
         const val = board[y] ? board[y][x] : 0;
+        if (val === -2) {
+          sound.playLocked();
+          lockedBounce = { x, y, life: 0.22 };
+          ritzSpeechEl.textContent = '木製バンパーは固定クッションだよ。斜めショットで回り込んでね！';
+          return;
+        }
         if (val) {
           selectedCell = { x, y };
           sound.playSelect();
@@ -3731,7 +4890,7 @@
           } else if (isPrimeNum(val)) {
             ritzSpeechEl.textContent = `素数 ${val}番球：同じ ${val} どうしで消すと素数ボーナス＆波及！`;
           } else {
-            ritzSpeechEl.textContent = gameMode === 'diag'
+            ritzSpeechEl.textContent = isDiagActive()
               ? `${val}番球：斜めを含むプレビューが出ている球をタップ（またはドラッグ）すると割れるよ。`
               : `${val}番球：プレビューが出ている隣球をタップ（またはドラッグ）すると割れるよ。`;
           }
@@ -3743,7 +4902,13 @@
       canvas.addEventListener('pointercancel', () => { dragState = null; });
       canvas.addEventListener('pointerleave', () => { hoverCell = null; });
 
-      // Menu & Game Button Events
+      // Menu, Stage Select & Game Button Events
+      if (btnStartStage) {
+        btnStartStage.addEventListener('click', () => { sound.playSelect(); openStageSelect(); });
+      }
+      if (btnStageBackMenu) {
+        btnStageBackMenu.addEventListener('click', () => { sound.playSelect(); openMenu(); });
+      }
       btnStartScore.addEventListener('click', () => { sound.playSelect(); startScoreGame('normal'); });
       if (btnStartDiag) {
         btnStartDiag.addEventListener('click', () => { sound.playSelect(); startScoreGame('diag'); });
@@ -3751,7 +4916,8 @@
       btnMenu.addEventListener('click', () => {
         if (mode === 'animating' || mode === 'celebrating') return;
         sound.playSelect();
-        openMenu();
+        if (gameMode === 'stage') openStageSelect();
+        else openMenu();
       });
       btnMenuMute.addEventListener('click', toggleMute);
       btnMenuHelp.addEventListener('click', () => { sound.playSelect(); renderHelpModal(); helpModal.classList.remove('hidden'); });
@@ -3767,9 +4933,13 @@
       btnCloseHelp.addEventListener('click', () => helpModal.classList.add('hidden'));
       helpModal.addEventListener('click', (e) => { if (e.target === helpModal) helpModal.classList.add('hidden'); });
 
+      if (btnUndo) btnUndo.addEventListener('click', undoTrickMove);
+      if (btnHint) btnHint.addEventListener('click', showTrickHint);
+
       btnReset.addEventListener('click', () => {
         sound.playSelect();
-        startScoreGame();
+        if (gameMode === 'stage' && activeStage) startStageGame(activeStage.id);
+        else startScoreGame();
       });
 
       btnMute.addEventListener('click', toggleMute);
@@ -3777,12 +4947,29 @@
 
       overlayLeftBtn.addEventListener('click', () => {
         sound.playSelect();
-        openMenu();
+        if (gameMode === 'stage' && activeStage) {
+          if (pendingResult && pendingResult.stageFail && activeStage.isTrick && stageUndoStack.length > 0) {
+            undoTrickMove();
+          } else {
+            openStageSelect();
+          }
+        } else {
+          openMenu();
+        }
       });
 
       overlayRightBtn.addEventListener('click', () => {
         sound.playSelect();
-        startScoreGame();
+        if (gameMode === 'stage' && activeStage) {
+          if (pendingResult && pendingResult.stageCleared) {
+            if (activeStage.id < STAGES.length) startStageGame(activeStage.id + 1);
+            else openStageSelect();
+          } else {
+            startStageGame(activeStage.id);
+          }
+        } else {
+          startScoreGame();
+        }
       });
 
       window.addEventListener('keydown', (e) => {
@@ -3790,11 +4977,19 @@
           if (e.key === 'Escape') helpModal.classList.add('hidden');
           return;
         }
+        if (screen === 'stageSelect' && e.key === 'Escape') {
+          openMenu();
+          return;
+        }
         if (screen !== 'game') return;
         const k = e.key.toLowerCase();
         if (k === 'r') {
           e.preventDefault();
-          startScoreGame();
+          if (gameMode === 'stage' && activeStage) startStageGame(activeStage.id);
+          else startScoreGame();
+        } else if (k === 'z' && gameMode === 'stage' && activeStage && activeStage.isTrick) {
+          e.preventDefault();
+          undoTrickMove();
         } else if (selectedCell && mode === 'idle') {
           const { x, y } = selectedCell;
           if (e.key === 'ArrowLeft' && x > 0) { e.preventDefault(); executeSwap(x, y, x - 1, y); }
