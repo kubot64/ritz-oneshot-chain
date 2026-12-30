@@ -403,6 +403,36 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .ss-st-trick-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .ss-st-stars {
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      color: #D97706;
+      line-height: 1;
+    }
+    .ss-st-stars .star-off {
+      color: var(--muted);
+      opacity: 0.42;
+    }
+    .ss-st-best {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .ss-st-best.is-perfect {
+      color: #B45309;
+    }
+    html.dark .ss-st-best.is-perfect {
+      color: #FCD34D;
+    }
 
     .dock-actions {
       display: inline-flex;
@@ -755,6 +785,47 @@
       font-weight: 700;
       color: var(--muted);
       text-align: center;
+    }
+
+    .ov-stars-box {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(245, 158, 11, 0.10);
+      border: 1.5px solid rgba(217, 119, 6, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    html.dark .ov-stars-box {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+    .ov-stars-row {
+      font-size: 24px;
+      letter-spacing: 5px;
+      line-height: 1.1;
+      color: #D97706;
+    }
+    html.dark .ov-stars-row { color: #FBBF24; }
+    .ov-stars-row .star-off {
+      color: var(--muted);
+      opacity: 0.36;
+    }
+    .ov-stars-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #D97706;
+      color: #FFFDF8;
+    }
+    .ov-stars-note {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
     }
 
     .overlay-stats {
@@ -1220,6 +1291,11 @@
             </div>
             <div id="overlayProgressSub" class="ov-progress-sub hidden"></div>
           </div>
+          <div id="overlayStarsBox" class="ov-stars-box hidden">
+            <div id="overlayStarsRow" class="ov-stars-row">★★★</div>
+            <div id="overlayStarsBadge" class="ov-stars-badge hidden"></div>
+            <div id="overlayStarsNote" class="ov-stars-note"></div>
+          </div>
           <div class="overlay-stats">
             <div>
               <div id="overlayStat1Label" class="ov-label">SCORE</div>
@@ -1347,8 +1423,8 @@
           intro: '金色の「連鎖!」プレビューを狙ってみよう！ 3連鎖以上 を 1回 きめたらクリアだよ。',
         },
         {
-          id: 4, area: 1, name: '波及の一撃', isTrick: true, isDiag: false, gridW: 6, gridH: 6, parMoves: 3,
-          goal: { type: 'clearAll', target: 10 }, goalShort: '全消し (3手)',
+          id: 4, area: 1, name: '波及の一撃', isTrick: true, isDiag: false, gridW: 6, gridH: 6, parMoves: 4,
+          goal: { type: 'clearAll', target: 10 }, goalShort: '全消し (目安4手)',
           allowWild: false,
           fixedGrid: [
             [0, 0, 0, 0, 0, 0],
@@ -1358,7 +1434,7 @@
             [0, 6, 3, 9, 6, 0],
             [0, 12, 4, 6, 3, 0],
           ],
-          intro: '【トリックショット #1】補充なし！ 割り算とショックウェーブで全10球をポケットしよう（目安3手）。',
+          intro: '【トリックショット #1】補充なし！ 割り算とショックウェーブで全10球をポケットしよう（目安4手・隠し3手ルートあり！）。',
         },
 
         // --- AREA 2: ★手球と×2 (6x6, 4-dir) ---
@@ -1381,8 +1457,8 @@
           intro: '3連鎖か3球同時消去で「★全消し手球」が降るよ！ ★手球をぶつけて 1回 一斉ポケットしよう。',
         },
         {
-          id: 8, area: 2, name: '★手球フィニッシュ', isTrick: true, isDiag: false, gridW: 6, gridH: 6, parMoves: 3,
-          goal: { type: 'clearAll', target: 10 }, goalShort: '全消し (3手)',
+          id: 8, area: 2, name: '★手球フィニッシュ', isTrick: true, isDiag: false, gridW: 6, gridH: 6, parMoves: 4,
+          goal: { type: 'clearAll', target: 10 }, goalShort: '全消し (目安4手)',
           allowWild: false,
           fixedGrid: [
             [0, 0, 0, 0, 0, 0],
@@ -1392,7 +1468,7 @@
             [0, 8, 3, 6, 8, 0],
             [0, -1, 12, 4, 2, 0],
           ],
-          intro: '【トリックショット #2】補充なし！ 盤面を整えてから「★全消し手球」で残りの球を一掃しよう（目安3手）。',
+          intro: '【トリックショット #2】補充なし！ 盤面を整えてから「★全消し手球」で一掃しよう（目安4手・隠し3手ルートあり！）。',
         },
 
         // --- AREA 3: 孤立素数とチョーク枠 (6x6, 4-dir) ---
@@ -1417,8 +1493,8 @@
           intro: '11・13番球が混ざる盤面で、8マスのチョーク枠をすべて掃除しよう！ ★手球が頼りになるよ。',
         },
         {
-          id: 12, area: 3, name: '素数ブレイク', isTrick: true, isDiag: false, gridW: 6, gridH: 6, parMoves: 3,
-          goal: { type: 'clearAll', target: 12 }, goalShort: '全消し (3手)',
+          id: 12, area: 3, name: '素数ブレイク', isTrick: true, isDiag: false, gridW: 6, gridH: 6, parMoves: 4,
+          goal: { type: 'clearAll', target: 12 }, goalShort: '全消し (目安4手)',
           allowWild: false,
           fixedGrid: [
             [0, 0, 0, 0, 0, 0],
@@ -1428,7 +1504,7 @@
             [0, 6, 3, 9, 13, 0],
             [0, 12, 4, 3, -1, 0],
           ],
-          intro: '【トリックショット #3】補充なし！ 孤立した 11 と 13 を★手球と落下連鎖で全12球ポケットしよう（目安3手）。',
+          intro: '【トリックショット #3】補充なし！ 孤立した 11 と 13 を★手球と落下連鎖で全12球ポケットしよう（目安4手・隠し3手ルートあり！）。',
         },
 
         // --- AREA 4: 斜め8方向 & バンパー (5x5, 8-dir) ---
@@ -1453,8 +1529,8 @@
           intro: '11・13・17番球も参戦する8方向ステージ！ 8方向ショックウェーブを活かして 6連鎖以上 を 1回 きめよう。',
         },
         {
-          id: 16, area: 4, name: 'リッツの完全制覇', isTrick: true, isDiag: true, gridW: 5, gridH: 5, parMoves: 2,
-          goal: { type: 'clearAll', target: 14 }, goalShort: '全消し (2手)',
+          id: 16, area: 4, name: 'リッツの完全制覇', isTrick: true, isDiag: true, gridW: 5, gridH: 5, parMoves: 3,
+          goal: { type: 'clearAll', target: 14 }, goalShort: '全消し (目安3手)',
           allowWild: false,
           fixedGrid: [
             [0, 0, 0, 0, 0],
@@ -1463,7 +1539,7 @@
             [12, 4, 8, 4, 12],
             [2, 9, 3, 6, 2],
           ],
-          intro: '【最終トリックショット】斜め8方向・バンパー越しの集大成！ たった 2手 で全14球を大連鎖ポケットしよう！',
+          intro: '【最終トリックショット】斜め8方向・バンパー越しの集大成！ 目安3手（隠し2手・7連鎖！）で全14球をポケットしよう！',
         },
       ];
 
@@ -2744,6 +2820,7 @@
         highScore: 0, bestScoreChain: 0, bestPrimeClears: 0,
         diagHighScore: 0, diagBestChain: 0, diagBestPrimeClears: 0,
         clearedStages: [],
+        trickBestMoves: {},
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2759,6 +2836,9 @@
               diagBestChain: p.diagBestChain || 0,
               diagBestPrimeClears: p.diagBestPrimeClears || 0,
               clearedStages: Array.isArray(p.clearedStages) ? p.clearedStages : [],
+              trickBestMoves: (p.trickBestMoves && typeof p.trickBestMoves === 'object' && !Array.isArray(p.trickBestMoves))
+                ? { ...p.trickBestMoves }
+                : {},
             };
           }
         }
@@ -2778,6 +2858,54 @@
           return true;
         }
         return false;
+      }
+      function getTrickBestMoves(id) {
+        if (!saveData.trickBestMoves) return 0;
+        const v = Number(saveData.trickBestMoves[String(id)]);
+        return Number.isFinite(v) && v > 0 ? v : 0;
+      }
+      function calcTrickStars(stage, moves) {
+        if (!stage || !stage.isTrick || !moves || moves <= 0) return 0;
+        const par = stage.parMoves || 4;
+        if (moves < par) return 3;
+        if (moves <= par) return 2;
+        return 1;
+      }
+      function getStageTrickStars(stage) {
+        if (!stage || !stage.isTrick) return 0;
+        const best = getTrickBestMoves(stage.id);
+        if (best > 0) return calcTrickStars(stage, best);
+        return isStageCleared(stage.id) ? 1 : 0;
+      }
+      function renderStarsHtml(count) {
+        const n = Math.max(0, Math.min(3, count || 0));
+        let html = '';
+        for (let i = 0; i < 3; i++) {
+          html += i < n ? '★' : '<span class="star-off">☆</span>';
+        }
+        return html;
+      }
+      function recordTrickBestMoves(id, moves) {
+        if (!saveData.trickBestMoves || typeof saveData.trickBestMoves !== 'object') {
+          saveData.trickBestMoves = {};
+        }
+        const key = String(id);
+        const prevBest = getTrickBestMoves(id);
+        const isNewBest = prevBest === 0 || moves < prevBest;
+        if (isNewBest) {
+          saveData.trickBestMoves[key] = moves;
+          persistSave();
+        }
+        return { prevBest, bestMoves: isNewBest ? moves : prevBest, isNewBest };
+      }
+      function getTotalTrickStars() {
+        let earned = 0, max = 0;
+        for (const st of STAGES) {
+          if (!st.isTrick) continue;
+          max += 3;
+          earned += getStageTrickStars(st);
+        }
+        return { earned, max };
       }
       function nextUnclearedStageId() {
         for (const st of STAGES) {
@@ -2927,6 +3055,10 @@
       const overlayProgressPctEl = document.getElementById('overlayProgressPct');
       const overlayProgressFillEl = document.getElementById('overlayProgressFill');
       const overlayProgressSubEl = document.getElementById('overlayProgressSub');
+      const overlayStarsBoxEl = document.getElementById('overlayStarsBox');
+      const overlayStarsRowEl = document.getElementById('overlayStarsRow');
+      const overlayStarsBadgeEl = document.getElementById('overlayStarsBadge');
+      const overlayStarsNoteEl = document.getElementById('overlayStarsNote');
       const overlayStat1Label = document.getElementById('overlayStat1Label');
       const overlayStat2Label = document.getElementById('overlayStat2Label');
       const overlayChainEl = document.getElementById('overlayChain');
@@ -3110,7 +3242,10 @@
       function renderStageSelect() {
         const clearedCount = (saveData.clearedStages || []).length;
         const nextId = nextUnclearedStageId();
-        if (ssClearCountEl) ssClearCountEl.textContent = `クリア ${clearedCount} / ${STAGES.length}`;
+        const trickStars = getTotalTrickStars();
+        if (ssClearCountEl) {
+          ssClearCountEl.textContent = `クリア ${clearedCount} / ${STAGES.length} ・ ★ ${trickStars.earned} / ${trickStars.max}`;
+        }
         if (!stageAreaListEl) return;
         stageAreaListEl.innerHTML = '';
 
@@ -3144,10 +3279,23 @@
                 : isNext
                   ? '<span class="ss-st-badge is-next">NEXT</span>'
                   : '';
+            let trickMetaHtml = '';
+            if (st.isTrick) {
+              const stars = getStageTrickStars(st);
+              const best = getTrickBestMoves(st.id);
+              const bestLabel = best > 0 ? `最短 ${best}手` : `目安 ${st.parMoves}手`;
+              trickMetaHtml = `
+                <div class="ss-st-trick-meta">
+                  <span class="ss-st-stars" aria-label="評価 星${stars}">${renderStarsHtml(stars)}</span>
+                  <span class="ss-st-best${stars === 3 ? ' is-perfect' : ''}">${bestLabel}</span>
+                </div>
+              `;
+            }
             btn.innerHTML = `
               <div class="ss-st-top"><span>STAGE ${st.id}</span>${badgeHtml}</div>
               <div class="ss-st-name">${st.name}</div>
               <div class="ss-st-goal">${st.goalShort}</div>
+              ${trickMetaHtml}
             `;
             btn.addEventListener('click', () => {
               sound.playSelect();
@@ -3540,9 +3688,13 @@
           movesLeftTextEl.textContent = gi ? gi.valueText : `${validPairs} 組`;
           turnCountTextEl.textContent = String(scoreTurnsPlayed);
           if (turnCountWrapEl) {
-            turnCountWrapEl.innerHTML = activeStage.isTrick
-              ? `手数 <b id="turnCountText">${scoreTurnsPlayed}</b>（目安${activeStage.parMoves || 3}）`
-              : `経過 <b id="turnCountText">${scoreTurnsPlayed}</b> 手`;
+            if (activeStage.isTrick) {
+              const bestM = getTrickBestMoves(activeStage.id);
+              const bestPart = bestM > 0 ? ` / 最短${bestM}` : '';
+              turnCountWrapEl.innerHTML = `手数 <b id="turnCountText">${scoreTurnsPlayed}</b>（目安${activeStage.parMoves || 4}${bestPart}）`;
+            } else {
+              turnCountWrapEl.innerHTML = `経過 <b id="turnCountText">${scoreTurnsPlayed}</b> 手`;
+            }
           }
           movesPillEl.classList.toggle('is-zero', validPairs <= 2 && !(gi && gi.done));
 
@@ -3952,16 +4104,39 @@
           const gi = getStageGoalInfo();
           if (gi && gi.done) {
             const firstClear = markStageCleared(activeStage.id);
+            let trickStars = 0;
+            let trickRec = null;
+            if (activeStage.isTrick) {
+              trickStars = calcTrickStars(activeStage, scoreTurnsPlayed);
+              trickRec = recordTrickBestMoves(activeStage.id, scoreTurnsPlayed);
+            }
             mode = 'celebrating';
             celebrateTimer = 0.65;
             ritzMood = 'clear';
             sound.playClear();
             triggerFlash('#FEF3C7', 0.11);
-            spawnConfettiBurst(36);
-            ritzSpeechEl.textContent = activeStage.isTrick
-              ? `全消しクリア！！ ${scoreTurnsPlayed}手で鮮やかにきまったね！`
-              : `Stage ${activeStage.id}「${activeStage.name}」クリア！ 次のステージへ進もう！`;
-            pendingResult = { stageCleared: true, firstClear, isTrick: activeStage.isTrick };
+            spawnConfettiBurst(trickStars === 3 ? 48 : 36);
+            if (activeStage.isTrick) {
+              const par = activeStage.parMoves || 4;
+              if (trickStars === 3) {
+                ritzSpeechEl.textContent = `★★★ 隠しショートカット達成！！ 目安(${par}手)を切る ${scoreTurnsPlayed}手で鮮やかに全消し！`;
+              } else if (trickStars === 2) {
+                ritzSpeechEl.textContent = `★★☆ 目安通りの ${scoreTurnsPlayed}手で全消しクリア！ さらに短い隠しルートもあるよ…！`;
+              } else {
+                ritzSpeechEl.textContent = `★☆☆ 全消しクリア！ 目安の ${par}手以内を目指してみよう！`;
+              }
+            } else {
+              ritzSpeechEl.textContent = `Stage ${activeStage.id}「${activeStage.name}」クリア！ 次のステージへ進もう！`;
+            }
+            pendingResult = {
+              stageCleared: true,
+              firstClear,
+              isTrick: activeStage.isTrick,
+              trickStars,
+              bestMoves: trickRec ? trickRec.bestMoves : 0,
+              prevBest: trickRec ? trickRec.prevBest : 0,
+              isNewBest: trickRec ? trickRec.isNewBest : false,
+            };
             updateHud();
             return;
           }
@@ -4072,19 +4247,47 @@
 
       function showOverlay(opts) {
         stageOverlayEl.classList.remove('hidden');
+        if (overlayStarsBoxEl) overlayStarsBoxEl.classList.add('hidden');
         if (gameMode === 'stage' && activeStage) {
           if (opts.stageCleared) {
             setOverlayProgress(null);
             const clearedTotal = (saveData.clearedStages || []).length;
             const allCleared = clearedTotal >= STAGES.length;
             const isLast = activeStage.id >= STAGES.length;
-            overlayEmojiEl.textContent = allCleared ? '👑' : activeStage.isTrick ? '⚡' : '🎉';
+            overlayEmojiEl.textContent = allCleared ? '👑' : (activeStage.isTrick && opts.trickStars === 3) ? '🌟' : activeStage.isTrick ? '⚡' : '🎉';
             overlayTitleEl.textContent = allCleared ? 'ALL 16 STAGES CLEAR!' : `STAGE ${activeStage.id} CLEAR!`;
             overlayDescEl.textContent = `${activeStage.name}（${activeStage.goalShort}）クリア！`;
+
+            if (activeStage.isTrick && overlayStarsBoxEl) {
+              const stars = opts.trickStars || calcTrickStars(activeStage, scoreTurnsPlayed);
+              const bestMoves = opts.bestMoves || getTrickBestMoves(activeStage.id) || scoreTurnsPlayed;
+              const par = activeStage.parMoves || 4;
+              overlayStarsBoxEl.classList.remove('hidden');
+              overlayStarsRowEl.innerHTML = renderStarsHtml(stars);
+              if (opts.isNewBest) {
+                overlayStarsBadgeEl.textContent = opts.prevBest > 0
+                  ? `NEW BEST! 最少手数更新（${opts.prevBest}手 → ${scoreTurnsPlayed}手）`
+                  : `最短記録を登録！（${scoreTurnsPlayed}手）`;
+                overlayStarsBadgeEl.classList.remove('hidden');
+              } else {
+                overlayStarsBadgeEl.textContent = '';
+                overlayStarsBadgeEl.classList.add('hidden');
+              }
+              if (stars === 3) {
+                overlayStarsNoteEl.textContent = `隠しショートカット達成！（最短 ${bestMoves}手 / 目安 ${par}手）`;
+              } else if (stars === 2) {
+                overlayStarsNoteEl.textContent = `最短 ${bestMoves}手（${par - 1}手以下で ★★★！）`;
+              } else {
+                overlayStarsNoteEl.textContent = `最短 ${bestMoves}手（${par}手以内で ★★☆！）`;
+              }
+            }
+
             overlayStat1Label.textContent = 'MOVES';
-            overlayStat2Label.textContent = 'MAX CHAIN';
+            overlayStat2Label.textContent = activeStage.isTrick ? 'BEST MOVES' : 'MAX CHAIN';
             overlayChainEl.textContent = `${scoreTurnsPlayed} 手`;
-            overlayMovesEl.textContent = `${maxChainThisRun} 連鎖`;
+            overlayMovesEl.textContent = activeStage.isTrick
+              ? `${opts.bestMoves || getTrickBestMoves(activeStage.id) || scoreTurnsPlayed} 手`
+              : `${maxChainThisRun} 連鎖`;
             overlayNextUnlockEl.textContent = allCleared
               ? `全16ステージ制覇！（クリア ${clearedTotal} / ${STAGES.length}）`
               : `クリア進捗：${clearedTotal} / ${STAGES.length} 面`;
