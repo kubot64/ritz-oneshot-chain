@@ -864,6 +864,158 @@
     .ov-btn-pri { background: var(--primary); color: var(--primary-ink); }
     .ov-btn-pri:hover { background: var(--primary-hover); }
 
+    /* Survival Level-Up 3-Choice Upgrade Overlay & Board Target Banner */
+    .upgrade-card {
+      width: 100%;
+      max-width: 344px;
+      background: var(--surface);
+      border: 1.5px solid rgba(217, 119, 6, 0.55);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: left;
+      box-shadow: var(--modal-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    html.dark .upgrade-card { border-color: rgba(251, 191, 36, 0.5); }
+    .upgrade-head {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .upgrade-badge {
+      align-self: center;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #B97B14, #D97706);
+      color: #FFFDF8;
+    }
+    .upgrade-title {
+      margin: 2px 0 0;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .upgrade-sub {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .upgrade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .upgrade-choice-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .upgrade-choice-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-2);
+    }
+    .upgrade-choice-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .upgrade-choice-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .upgrade-choice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .upgrade-choice-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .upgrade-choice-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .upgrade-choice-tag.is-target {
+      color: #0F6B7A;
+      border-color: rgba(15, 107, 122, 0.35);
+      background: rgba(15, 107, 122, 0.10);
+    }
+    html.dark .upgrade-choice-tag.is-target {
+      color: #5CC6D9;
+      border-color: rgba(92, 198, 217, 0.35);
+      background: rgba(92, 198, 217, 0.14);
+    }
+    .upgrade-choice-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .upgrade-target-banner {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      max-width: calc(100% - 20px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px 6px 12px;
+      border-radius: 999px;
+      background: rgba(20, 33, 29, 0.92);
+      color: #FFFDF8;
+      border: 1.5px solid #F59E0B;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .upgrade-target-back {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 253, 248, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFDF8;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .upgrade-target-back:hover { background: rgba(255, 255, 255, 0.24); }
+
     /* Bottom Dock */
     .dock {
       display: flex;
@@ -1313,6 +1465,24 @@
             <button id="overlayRightBtn" type="button" class="press ov-btn ov-btn-pri">もう一回遊ぶ</button>
           </div>
         </div>
+      </div>
+
+      <!-- Survival Level-Up 3-Choice Upgrade Overlay -->
+      <div id="upgradeOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="レベルアップ強化選択">
+        <div class="upgrade-card pop">
+          <div class="upgrade-head">
+            <span id="upgradeBadge" class="upgrade-badge">LEVEL UP!</span>
+            <h2 id="upgradeTitle" class="upgrade-title">Lv.2 作戦を選ぼう</h2>
+            <p id="upgradeSub" class="upgrade-sub">3つの強化から1つを選ぶと、すぐ盤面に反映されます</p>
+          </div>
+          <div id="upgradeChoiceList" class="upgrade-list"></div>
+        </div>
+      </div>
+
+      <!-- Floating Banner While Selecting Target Ball on Board -->
+      <div id="upgradeTargetBanner" class="upgrade-target-banner hidden">
+        <span id="upgradeTargetText">球をタップしてください</span>
+        <button id="btnUpgradeBack" type="button" class="upgrade-target-back">← 選び直す</button>
       </div>
     </main>
 
@@ -2942,6 +3112,11 @@
       let runStartHighScore = 0;
       let scoreLevel = 1;
       let lastAnnouncedLv = 1;
+      let lastUpgradeLv = 1;
+      let pendingUpgradeLevels = [];
+      let activeUpgradeLv = 0;
+      let activeUpgradeChoices = [];
+      let activeUpgradeTarget = null; // { choice, remainingPicks } | null
       let scoreTurnsPlayed = 0;
       let primesClearedThisRun = 0;
       let maxChainThisRun = 0;
@@ -2952,7 +3127,7 @@
       let stageChalkTotal = 0;
       let stageUndoStack = [];
       let stageHintMove = null; // { x1, y1, x2, y2 } | null
-      let mode = 'idle'; // 'idle' | 'animating' | 'celebrating' | 'result'
+      let mode = 'idle'; // 'idle' | 'animating' | 'celebrating' | 'result' | 'upgradeChoice' | 'upgradeTarget'
       let selectedCell = null; // { x, y }
       let hoverCell = null; // { x, y }
       let dragState = null; // { x, y, startX, startY, offsetX, offsetY, fired }
@@ -3066,6 +3241,15 @@
       const overlayNextUnlockEl = document.getElementById('overlayNextUnlock');
       const overlayLeftBtn = document.getElementById('overlayLeftBtn');
       const overlayRightBtn = document.getElementById('overlayRightBtn');
+
+      const upgradeOverlayEl = document.getElementById('upgradeOverlay');
+      const upgradeBadgeEl = document.getElementById('upgradeBadge');
+      const upgradeTitleEl = document.getElementById('upgradeTitle');
+      const upgradeSubEl = document.getElementById('upgradeSub');
+      const upgradeChoiceListEl = document.getElementById('upgradeChoiceList');
+      const upgradeTargetBannerEl = document.getElementById('upgradeTargetBanner');
+      const upgradeTargetTextEl = document.getElementById('upgradeTargetText');
+      const btnUpgradeBack = document.getElementById('btnUpgradeBack');
 
       const helpModal = document.getElementById('helpModal');
       const btnCloseHelp = document.getElementById('btnCloseHelp');
@@ -3231,6 +3415,7 @@
         screen = 'menu';
         mode = 'idle';
         activeTimeline = null;
+        clearUpgradeUi();
         stageOverlayEl.classList.add('hidden');
         stageSelectScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
@@ -3312,6 +3497,7 @@
         screen = 'stageSelect';
         mode = 'idle';
         activeTimeline = null;
+        clearUpgradeUi();
         stageOverlayEl.classList.add('hidden');
         menuScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
@@ -3553,6 +3739,8 @@
         runStartHighScore = getModeBestScore();
         scoreLevel = 1;
         lastAnnouncedLv = 1;
+        lastUpgradeLv = 1;
+        clearUpgradeUi();
         scoreTurnsPlayed = 0;
         primesClearedThisRun = 0;
         maxChainThisRun = 0;
@@ -3596,6 +3784,8 @@
         runStartHighScore = 0;
         scoreLevel = 1;
         lastAnnouncedLv = 1;
+        lastUpgradeLv = 1;
+        clearUpgradeUi();
         scoreTurnsPlayed = 0;
         primesClearedThisRun = 0;
         maxChainThisRun = 0;
@@ -4077,6 +4267,413 @@
         prepareCurrentPhase();
       }
 
+      // =========================================================
+      // 8B. SURVIVAL LEVEL-UP 3-CHOICE UPGRADES (Pick One of Three)
+      // =========================================================
+      const LEVEL_UPGRADE_POOL = [
+        {
+          id: 'place_x2',
+          icon: '✖️',
+          name: '×2 ボーナス付与',
+          kind: 'target',
+          picks: 2,
+          tag: '盤面2球',
+          desc: '好きな通常球を2つ選んで「×2」を付ける（商にも引き継ぎ・得点2倍）',
+          targetPrompt: (rem) => `✖️ ×2を付ける球をタップ（あと ${rem} 球）`,
+          canTarget: (g, sg, x, y) => g[y][x] > 0 && sg[y][x] !== 'x2',
+          isEligible: (g, sg) => countUpgradeTargets(g, sg, (gg, sgg, x, y) => gg[y][x] > 0 && sgg[y][x] !== 'x2') >= 1,
+          applyTarget: (x, y) => {
+            specBoard[y][x] = 'x2';
+            visualSpecGrid = cloneSpecGrid(specBoard);
+            sound.playBonusMove();
+            spawnRing(x, y, '#D97706', 1.4, 0.34);
+            spawnParticles(x, y, '#FDE68A', 10, 3.2, 'star', 2.6);
+            spawnFloatText(x, y, '×2!', '#FDE68A', true);
+            return `${board[y][x]}番球に「×2」を付けたよ！`;
+          },
+        },
+        {
+          id: 'grant_wild',
+          icon: '★',
+          name: '★全消し手球を配置',
+          kind: 'target',
+          picks: 1,
+          tag: '盤面1球',
+          desc: '好きな球を1つ選んで白い「★全消し手球」に変える（同番を一斉ポケット）',
+          targetPrompt: () => '★ 全消し手球に変える球を1つタップ',
+          canTarget: (g, sg, x, y) => g[y][x] > 0,
+          isEligible: (g, sg) => countDivideSpecials(g, sg).wild < 1 && countUpgradeTargets(g, sg, (gg, _s, x, y) => gg[y][x] > 0) >= 1,
+          applyTarget: (x, y) => {
+            board[y][x] = -1;
+            specBoard[y][x] = '';
+            visualGrid = cloneNumGrid(board);
+            visualSpecGrid = cloneSpecGrid(specBoard);
+            sound.playBonusMove();
+            spawnRing(x, y, '#CFA032', 1.6, 0.36);
+            spawnParticles(x, y, '#FEF08A', 14, 3.6, 'star', 2.4);
+            spawnFloatText(x, y, '★手球!', '#FEF08A', true);
+            return '選んだマスに「★全消し手球」を置いたよ！ 狙った数字を一掃しよう。';
+          },
+        },
+        {
+          id: 'purge_prime',
+          icon: '🔴',
+          name: '孤立素数を1つ消去',
+          kind: 'target',
+          picks: 1,
+          tag: '盤面1球',
+          desc: '盤面の孤立素数（11〜23）を1つ選んで直接ポケット！＋1,500点ボーナス',
+          targetPrompt: () => '🔴 消したい孤立素数（11〜23）をタップ',
+          canTarget: (g, _sg, x, y) => g[y][x] >= 11 && isPrimeNum(g[y][x]),
+          isEligible: (g, sg) => countUpgradeTargets(g, sg, (gg, _s, x, y) => gg[y][x] >= 11 && isPrimeNum(gg[y][x])) >= 1,
+          applyTarget: (x, y) => {
+            const pVal = board[y][x];
+            board[y][x] = 0;
+            specBoard[y][x] = '';
+            applyGravityDivide(board, specBoard);
+            refillDivideBoard(board, specBoard, scoreLevel, 0, false, null, false);
+            visualGrid = cloneNumGrid(board);
+            visualSpecGrid = cloneSpecGrid(specBoard);
+            score += 1500;
+            primesClearedThisRun++;
+            scoreLevel = calcScoreLevel(score);
+            recordModeStats();
+            sound.playTargetHit();
+            spawnRing(x, y, '#CFA032', 1.55, 0.34);
+            spawnParticles(x, y, '#FCA5A5', 14, 3.8, 'star', 3.0);
+            spawnFloatText(x, y, `${pVal}消去 +1,500`, '#FEF08A', true);
+            return `孤立素数 ${pVal}番球を直接ポケットして +1,500点！ 盤面がスッキリしたね。`;
+          },
+        },
+        {
+          id: 'make_12',
+          icon: '🎱',
+          name: '12番×2 チューン',
+          kind: 'target',
+          picks: 1,
+          tag: '盤面1球',
+          desc: '好きな球を1つ選んで、2・3・4・6と割れる「12番（×2付き）」に変換',
+          targetPrompt: () => '🎱 「12番×2」に変える球を1つタップ',
+          canTarget: (g, sg, x, y) => g[y][x] > 0 && !(g[y][x] === 12 && sg[y][x] === 'x2'),
+          isEligible: (g, sg) => countUpgradeTargets(g, sg, (gg, sgg, x, y) => gg[y][x] > 0 && !(gg[y][x] === 12 && sgg[y][x] === 'x2')) >= 1,
+          applyTarget: (x, y) => {
+            board[y][x] = 12;
+            specBoard[y][x] = 'x2';
+            visualGrid = cloneNumGrid(board);
+            visualSpecGrid = cloneSpecGrid(specBoard);
+            sound.playBonusMove();
+            spawnRing(x, y, '#0F766E', 1.5, 0.34);
+            spawnParticles(x, y, '#5EEAD4', 12, 3.4, 'star', 2.6);
+            spawnFloatText(x, y, '12 ×2!', '#FEF08A', true);
+            return '選んだ球を「12番×2」にチューンしたよ！ 2・3・4・6どれとでも割れるよ。';
+          },
+        },
+        {
+          id: 'pair_shuffle',
+          icon: '🔀',
+          name: 'テーブル再配置',
+          kind: 'instant',
+          tag: '即時発動',
+          desc: '盤面の球をシャッフルして動かせるペアを増やす（ピンチ打開に最適）',
+          isEligible: () => true,
+          applyInstant: () => {
+            const cells = [];
+            for (let y = 0; y < GRID_H; y++) {
+              for (let x = 0; x < GRID_W; x++) {
+                if (board[y][x] !== -2) cells.push({ v: board[y][x], s: specBoard[y][x] });
+              }
+            }
+            const curPairs = countDividePairs(board);
+            let bestG = cloneNumGrid(board);
+            let bestSG = cloneSpecGrid(specBoard);
+            let bestPairs = curPairs;
+            for (let attempt = 0; attempt < 28; attempt++) {
+              const shuffled = cells.slice();
+              for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+              }
+              const cg = cloneNumGrid(board);
+              const csg = cloneSpecGrid(specBoard);
+              let k = 0;
+              for (let y = 0; y < GRID_H; y++) {
+                for (let x = 0; x < GRID_W; x++) {
+                  if (cg[y][x] !== -2) {
+                    cg[y][x] = shuffled[k].v;
+                    csg[y][x] = shuffled[k].s;
+                    k++;
+                  }
+                }
+              }
+              const p = countDividePairs(cg);
+              if (p > bestPairs || (attempt === 0 && bestPairs === curPairs)) {
+                bestPairs = p;
+                bestG = cg;
+                bestSG = csg;
+              }
+            }
+            board = bestG;
+            specBoard = bestSG;
+            visualGrid = cloneNumGrid(board);
+            visualSpecGrid = cloneSpecGrid(specBoard);
+            sound.playBonusMove();
+            triggerFlash('#CCFBF1', 0.09);
+            spawnFloatText((GRID_W - 1) / 2, (GRID_H - 1) / 2, `シャッフル！ ${bestPairs}組`, '#FEF08A', true);
+            return `テーブルを再配置したよ！ 動かせるペアが ${bestPairs} 組になったよ。`;
+          },
+        },
+        {
+          id: 'halve_big',
+          icon: '⚡',
+          name: '大偶数ハーフカット',
+          kind: 'instant',
+          tag: '即時発動',
+          desc: '8・10・12・14番球を最大3球まとめて ÷2 カット！ 連鎖の種を作り +1,200点',
+          isEligible: (g) => {
+            let cnt = 0;
+            for (let y = 0; y < GRID_H; y++) {
+              for (let x = 0; x < GRID_W; x++) {
+                if (g[y][x] >= 8 && g[y][x] % 2 === 0) cnt++;
+              }
+            }
+            return cnt >= 2;
+          },
+          applyInstant: () => {
+            const cands = [];
+            for (let y = 0; y < GRID_H; y++) {
+              for (let x = 0; x < GRID_W; x++) {
+                if (board[y][x] >= 8 && board[y][x] % 2 === 0) {
+                  cands.push({ x, y, val: board[y][x] });
+                }
+              }
+            }
+            cands.sort((a, b) => b.val - a.val);
+            const chosen = cands.slice(0, 3);
+            for (const c of chosen) {
+              board[c.y][c.x] = c.val / 2;
+              spawnTileFlash(c.x, c.y, '#FDE68A', 0.28);
+              spawnRing(c.x, c.y, '#D97706', 1.35, 0.30);
+              spawnParticles(c.x, c.y, '#FEF08A', 8, 3.0, 'star', 2.8);
+              spawnFloatText(c.x, c.y, `÷2→${c.val / 2}`, '#FEF08A', true);
+            }
+            visualGrid = cloneNumGrid(board);
+            visualSpecGrid = cloneSpecGrid(specBoard);
+            score += 1200;
+            scoreLevel = calcScoreLevel(score);
+            recordModeStats();
+            sound.playTargetHit();
+            return `大きい偶数 ${chosen.length}球を半分にカットして +1,200点！ 連鎖を狙いやすくなったよ。`;
+          },
+        },
+      ];
+
+      function countUpgradeTargets(g, sg, pred) {
+        let n = 0;
+        for (let y = 0; y < GRID_H; y++) {
+          for (let x = 0; x < GRID_W; x++) {
+            if (pred(g, sg, x, y)) n++;
+          }
+        }
+        return n;
+      }
+
+      function clearUpgradeUi() {
+        pendingUpgradeLevels = [];
+        activeUpgradeLv = 0;
+        activeUpgradeChoices = [];
+        activeUpgradeTarget = null;
+        if (upgradeOverlayEl) upgradeOverlayEl.classList.add('hidden');
+        if (upgradeTargetBannerEl) upgradeTargetBannerEl.classList.add('hidden');
+      }
+
+      function queueNewLevelUpgrades() {
+        if (gameMode === 'stage') return;
+        const curLv = calcScoreLevel(score);
+        if (curLv > lastUpgradeLv) {
+          for (let lv = lastUpgradeLv + 1; lv <= curLv; lv++) {
+            pendingUpgradeLevels.push(lv);
+          }
+          lastUpgradeLv = curLv;
+          lastAnnouncedLv = curLv;
+        }
+      }
+
+      function pickThreeUpgradeChoices() {
+        const eligible = LEVEL_UPGRADE_POOL.filter((u) => u.isEligible(board, specBoard));
+        const pool = eligible.slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        return pool.slice(0, 3);
+      }
+
+      function renderUpgradeOverlay() {
+        if (!upgradeOverlayEl || !upgradeChoiceListEl) return;
+        upgradeBadgeEl.textContent = `LEVEL UP! Lv.${activeUpgradeLv}`;
+        upgradeTitleEl.textContent = `Lv.${activeUpgradeLv} 強化を1つ選ぼう`;
+        upgradeSubEl.textContent = scoreLevelDesc(activeUpgradeLv) + ' — 選んだ効果はすぐ盤面に反映されます';
+        upgradeChoiceListEl.innerHTML = '';
+
+        for (const ch of activeUpgradeChoices) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'press upgrade-choice-btn';
+          btn.dataset.upgradeId = ch.id;
+          const isTarget = ch.kind === 'target';
+          btn.innerHTML = `
+            <span class="upgrade-choice-icon">${ch.icon}</span>
+            <span class="upgrade-choice-body">
+              <span class="upgrade-choice-top">
+                <span class="upgrade-choice-name">${ch.name}</span>
+                <span class="upgrade-choice-tag${isTarget ? ' is-target' : ''}">${ch.tag}</span>
+              </span>
+              <span class="upgrade-choice-desc">${ch.desc}</span>
+            </span>
+          `;
+          btn.addEventListener('click', () => selectUpgradeChoice(ch));
+          upgradeChoiceListEl.appendChild(btn);
+        }
+        upgradeOverlayEl.classList.remove('hidden');
+      }
+
+      function openNextLevelUpgrade() {
+        if (pendingUpgradeLevels.length === 0) {
+          finalizeSurvivalTurn();
+          return;
+        }
+        activeUpgradeLv = pendingUpgradeLevels.shift();
+        activeUpgradeChoices = pickThreeUpgradeChoices();
+        activeUpgradeTarget = null;
+        selectedCell = null;
+        dragState = null;
+        mode = 'upgradeChoice';
+        ritzMood = 'excited';
+        sound.playBonusMove();
+        triggerFlash('#FEF3C7', 0.08);
+        ritzSpeechEl.textContent = `${levelUnlockSpeech(activeUpgradeLv)} 3択から作戦を1つ選ぼう！`;
+        if (upgradeTargetBannerEl) upgradeTargetBannerEl.classList.add('hidden');
+        renderUpgradeOverlay();
+        updateHud();
+      }
+
+      function updateUpgradeTargetBanner() {
+        if (!upgradeTargetBannerEl || !activeUpgradeTarget) return;
+        const { choice, remainingPicks, committed } = activeUpgradeTarget;
+        upgradeTargetTextEl.textContent = choice.targetPrompt(remainingPicks);
+        if (btnUpgradeBack) btnUpgradeBack.classList.toggle('hidden', !!committed);
+        upgradeTargetBannerEl.classList.remove('hidden');
+      }
+
+      function selectUpgradeChoice(choice) {
+        if (mode !== 'upgradeChoice') return;
+        sound.playSelect();
+        if (upgradeOverlayEl) upgradeOverlayEl.classList.add('hidden');
+
+        if (choice.kind === 'instant') {
+          const speech = choice.applyInstant();
+          queueNewLevelUpgrades();
+          finishActiveUpgrade(speech);
+          return;
+        }
+
+        const available = countUpgradeTargets(board, specBoard, choice.canTarget);
+        const picks = Math.min(choice.picks || 1, available);
+        if (picks <= 0) {
+          finishActiveUpgrade('対象になる球がなかったよ。次のターンへ進もう！');
+          return;
+        }
+        activeUpgradeTarget = { choice, remainingPicks: picks, committed: false };
+        mode = 'upgradeTarget';
+        ritzMood = 'thinking';
+        ritzSpeechEl.textContent = choice.targetPrompt(picks);
+        updateUpgradeTargetBanner();
+        updateHud();
+      }
+
+      function handleUpgradeTargetTap(x, y) {
+        if (mode !== 'upgradeTarget' || !activeUpgradeTarget) return;
+        const { choice } = activeUpgradeTarget;
+        if (!choice.canTarget(board, specBoard, x, y)) {
+          sound.playLocked();
+          lockedBounce = { x, y, life: 0.22 };
+          return;
+        }
+        const speech = choice.applyTarget(x, y);
+        activeUpgradeTarget.committed = true;
+        activeUpgradeTarget.remainingPicks--;
+        queueNewLevelUpgrades();
+
+        const stillAvailable = activeUpgradeTarget.remainingPicks > 0
+          && countUpgradeTargets(board, specBoard, choice.canTarget) > 0;
+        if (stillAvailable) {
+          ritzSpeechEl.textContent = `${speech} もう1球選んでね！`;
+          updateUpgradeTargetBanner();
+          updateHud();
+          return;
+        }
+        finishActiveUpgrade(speech);
+      }
+
+      function finishActiveUpgrade(speech) {
+        activeUpgradeTarget = null;
+        if (upgradeTargetBannerEl) upgradeTargetBannerEl.classList.add('hidden');
+        if (pendingUpgradeLevels.length > 0) {
+          openNextLevelUpgrade();
+          return;
+        }
+        finalizeSurvivalTurn(speech);
+      }
+
+      function finalizeSurvivalTurn(overrideSpeech = '') {
+        const validPairs = countDividePairs(board);
+
+        // --- SCORE ATTACK: Survival Game Over when zero valid pairs remain ---
+        if (validPairs === 0) {
+          const isNewRecord = score > runStartHighScore;
+          recordModeStats();
+
+          mode = 'celebrating';
+          celebrateTimer = 0.6;
+          ritzMood = isNewRecord ? 'clear' : 'oops';
+          if (isNewRecord) {
+            sound.playClear();
+            triggerFlash('#FEF3C7', 0.10);
+            spawnConfettiBurst(30);
+            ritzSpeechEl.textContent = `動かせるペアが0組！ ハイスコア更新の ${score.toLocaleString('ja-JP')} 点（${scoreTurnsPlayed}手）だったよ。`;
+          } else {
+            sound.playFail();
+            ritzSpeechEl.textContent = `動かせるペアがなくなったよ。${scoreTurnsPlayed}手生き残って ${score.toLocaleString('ja-JP')} 点だったよ。`;
+          }
+          pendingResult = { isNewRecord };
+          updateHud();
+          return;
+        }
+
+        const bigLabel = gameMode === 'diag' ? '4球同時消去' : '3球同時消去';
+        if (overrideSpeech) {
+          ritzSpeechEl.textContent = overrideSpeech;
+        } else if (scoreLevel > lastAnnouncedLv) {
+          lastAnnouncedLv = scoreLevel;
+          ritzSpeechEl.textContent = levelUnlockSpeech(scoreLevel);
+        } else if (pendingResult && pendingResult.wildRewarded) {
+          const why = pendingResult.bigClearsThisTurn > 0 ? bigLabel : `${pendingResult.chains}連鎖`;
+          ritzSpeechEl.textContent = `${why}のご褒美で「★全消し手球」が降ってきたよ！ 狙った数字を盤面から一掃しよう。`;
+        } else if (validPairs <= 2) {
+          ritzSpeechEl.textContent = `ピンチ！ 動かせるペアが残り ${validPairs} 組だよ。同数波及や★手球で盤面を広げよう！`;
+        } else if (pendingResult && pendingResult.chains >= 3) {
+          ritzSpeechEl.textContent = `${pendingResult.chains}連鎖（+${pendingResult.totalGained.toLocaleString('ja-JP')}点）！ 爽快なドミノ連鎖！`;
+        } else if (pendingResult && pendingResult.totalWaveSplits > 0) {
+          ritzSpeechEl.textContent = `割り算波及で ${pendingResult.totalWaveSplits} 球カット（+${pendingResult.totalGained.toLocaleString('ja-JP')}点）！`;
+        } else if (pendingResult && pendingResult.totalGained > 0) {
+          ritzSpeechEl.textContent = `+${pendingResult.totalGained.toLocaleString('ja-JP')} 点。同数ペアを消すと隣の倍数も一気に割れるよ。`;
+        }
+
+        mode = 'idle';
+        ritzMood = 'thinking';
+        updateHud();
+      }
+
       function finishSwapAnimation() {
         activeTimeline = null;
         if (pendingResult) {
@@ -4177,48 +4774,14 @@
           return;
         }
 
-        // --- SCORE ATTACK: Survival Game Over when zero valid pairs remain ---
-        if (validPairs === 0) {
-          const isNewRecord = score > runStartHighScore;
-          recordModeStats();
-
-          mode = 'celebrating';
-          celebrateTimer = 0.6;
-          ritzMood = isNewRecord ? 'clear' : 'oops';
-          if (isNewRecord) {
-            sound.playClear();
-            triggerFlash('#FEF3C7', 0.10);
-            spawnConfettiBurst(30);
-            ritzSpeechEl.textContent = `動かせるペアが0組！ ハイスコア更新の ${score.toLocaleString('ja-JP')} 点（${scoreTurnsPlayed}手）だったよ。`;
-          } else {
-            sound.playFail();
-            ritzSpeechEl.textContent = `動かせるペアがなくなったよ。${scoreTurnsPlayed}手生き残って ${score.toLocaleString('ja-JP')} 点だったよ。`;
-          }
-          pendingResult = { isNewRecord };
-          updateHud();
+        // --- SCORE ATTACK: Offer Level-Up 3-Choice Upgrade BEFORE Game Over check ---
+        queueNewLevelUpgrades();
+        if (pendingUpgradeLevels.length > 0) {
+          openNextLevelUpgrade();
           return;
         }
 
-        const bigLabel = gameMode === 'diag' ? '4球同時消去' : '3球同時消去';
-        if (scoreLevel > lastAnnouncedLv) {
-          lastAnnouncedLv = scoreLevel;
-          ritzSpeechEl.textContent = levelUnlockSpeech(scoreLevel);
-        } else if (pendingResult && pendingResult.wildRewarded) {
-          const why = pendingResult.bigClearsThisTurn > 0 ? bigLabel : `${pendingResult.chains}連鎖`;
-          ritzSpeechEl.textContent = `${why}のご褒美で「★全消し手球」が降ってきたよ！ 狙った数字を盤面から一掃しよう。`;
-        } else if (validPairs <= 2) {
-          ritzSpeechEl.textContent = `ピンチ！ 動かせるペアが残り ${validPairs} 組だよ。同数波及や★手球で盤面を広げよう！`;
-        } else if (pendingResult && pendingResult.chains >= 3) {
-          ritzSpeechEl.textContent = `${pendingResult.chains}連鎖（+${pendingResult.totalGained.toLocaleString('ja-JP')}点）！ 爽快なドミノ連鎖！`;
-        } else if (pendingResult && pendingResult.totalWaveSplits > 0) {
-          ritzSpeechEl.textContent = `割り算波及で ${pendingResult.totalWaveSplits} 球カット（+${pendingResult.totalGained.toLocaleString('ja-JP')}点）！`;
-        } else if (pendingResult && pendingResult.totalGained > 0) {
-          ritzSpeechEl.textContent = `+${pendingResult.totalGained.toLocaleString('ja-JP')} 点。同数ペアを消すと隣の倍数も一気に割れるよ。`;
-        }
-
-        mode = 'idle';
-        ritzMood = 'thinking';
-        updateHud();
+        finalizeSurvivalTurn();
       }
 
       function setOverlayProgress(cfg) {
@@ -5186,6 +5749,34 @@
           ctx.restore();
         }
 
+        // Upgrade target-selection highlights on board
+        if (mode === 'upgradeTarget' && activeUpgradeTarget) {
+          const { choice } = activeUpgradeTarget;
+          const pulse = 0.5 + 0.5 * Math.sin(timeSec * 6.5);
+          ctx.save();
+          for (let y = 0; y < GRID_H; y++) {
+            for (let x = 0; x < GRID_W; x++) {
+              const cx = boardOffX + (x + 0.5) * tileSize;
+              const cy = boardOffY + (y + 0.5) * tileSize;
+              const ok = choice.canTarget(board, specBoard, x, y);
+              if (ok) {
+                const isHov = hoverCell && hoverCell.x === x && hoverCell.y === y;
+                ctx.beginPath();
+                ctx.arc(cx, cy, tileSize * (isHov ? 0.475 : 0.445 + pulse * 0.025), 0, Math.PI * 2);
+                ctx.strokeStyle = isHov ? '#FDE68A' : '#F59E0B';
+                ctx.lineWidth = isHov ? 3.5 : 2.6;
+                ctx.stroke();
+              } else if (board[y] && board[y][x]) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, tileSize * 0.43, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.46)';
+                ctx.fill();
+              }
+            }
+          }
+          ctx.restore();
+        }
+
         // Subtle circular hover highlight when idle
         if (mode === 'idle' && hoverCell && !selectedCell && !dragState) {
           const { x, y } = hoverCell;
@@ -5276,8 +5867,12 @@
 
       canvas.addEventListener('pointerdown', (e) => {
         if (!sound.muted) sound.unlock();
-        if (mode !== 'idle') return;
         const cell = getGridCellFromEvent(e);
+        if (mode === 'upgradeTarget') {
+          if (cell) handleUpgradeTargetTap(cell.x, cell.y);
+          return;
+        }
+        if (mode !== 'idle') return;
         if (!cell) return;
         try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
         dragState = {
@@ -5458,9 +6053,25 @@
         }
       });
 
+      if (btnUpgradeBack) {
+        btnUpgradeBack.addEventListener('click', () => {
+          if (mode !== 'upgradeTarget' || !activeUpgradeTarget || activeUpgradeTarget.committed) return;
+          sound.playSelect();
+          activeUpgradeTarget = null;
+          if (upgradeTargetBannerEl) upgradeTargetBannerEl.classList.add('hidden');
+          mode = 'upgradeChoice';
+          ritzMood = 'excited';
+          renderUpgradeOverlay();
+        });
+      }
+
       window.addEventListener('keydown', (e) => {
         if (!helpModal.classList.contains('hidden')) {
           if (e.key === 'Escape') helpModal.classList.add('hidden');
+          return;
+        }
+        if (mode === 'upgradeTarget' && activeUpgradeTarget && !activeUpgradeTarget.committed && e.key === 'Escape') {
+          btnUpgradeBack.click();
           return;
         }
         if (screen === 'stageSelect' && e.key === 'Escape') {
