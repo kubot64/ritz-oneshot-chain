@@ -1436,13 +1436,49 @@
         return cnt;
       }
 
-      function randBallVal(level, customPool) {
-        if (customPool && customPool.length) {
-          return customPool[Math.floor(Math.random() * customPool.length)];
-        }
+      // Subtle survival comeback refill tuning (The Comeback)
+      // Active only in Survival mode when movable pairs are at or below pairThreshold.
+      const SURVIVAL_COMEBACK_CONFIG = {
+        pairThreshold: 2,          // Pinch condition: movable pairs <= 2
+        assistChance: 0.24,        // Per-empty-cell probability to bias toward a connecting ball
+        maxAssistedPerRefill: 1,   // Cap assisted balls per refill pass so help stays subtle & deadlocks remain possible
+        sameNumberWeight: 0.35,    // Probability of preferring an exact neighbor match vs divisible/divisor
+      };
+
+      function getActiveBallPool(level, customPool) {
+        if (customPool && customPool.length) return customPool;
         const table = gameMode === 'diag' ? LEVEL_POOLS_DIAG : LEVEL_POOLS;
-        const pool = table[Math.max(1, Math.min(5, level || 1))] || table[1];
+        return table[Math.max(1, Math.min(5, level || 1))] || table[1];
+      }
+
+      function randBallVal(level, customPool) {
+        const pool = getActiveBallPool(level, customPool);
         return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function pickComebackBallVal(level, neighborVals, banned) {
+        if (!neighborVals || neighborVals.length === 0) return 0;
+        const pool = getActiveBallPool(level, null);
+        const divisibleCands = [];
+        const sameCands = [];
+        for (const v of pool) {
+          if (banned.has(v)) {
+            sameCands.push(v);
+            continue;
+          }
+          for (const nb of neighborVals) {
+            if (canDivideVals(v, nb)) {
+              divisibleCands.push(v);
+              break;
+            }
+          }
+        }
+        const pickSame = sameCands.length > 0 && (
+          divisibleCands.length === 0 || Math.random() < SURVIVAL_COMEBACK_CONFIG.sameNumberWeight
+        );
+        const bucket = pickSame ? sameCands : divisibleCands;
+        if (bucket.length === 0) return 0;
+        return bucket[Math.floor(Math.random() * bucket.length)];
       }
 
       function canDivideVals(a, b) {
@@ -1665,15 +1701,20 @@
         return drops;
       }
 
-      function refillDivideBoard(g, sg, level, forcedUnlockLv = 0, rewardWild = false, stageOpts = null) {
+      function refillDivideBoard(g, sg, level, forcedUnlockLv = 0, rewardWild = false, stageOpts = null, comebackEligible = null) {
         const drops = [];
         const counts = countDivideSpecials(g, sg);
         const dirs = activeDirs();
         let forcedUsed = false;
         let wildSpawned = false;
+        let comebackAssisted = 0;
         const customPool = stageOpts && stageOpts.pool ? stageOpts.pool : null;
         const x2Rate = stageOpts && typeof stageOpts.x2Rate === 'number' ? stageOpts.x2Rate : (level >= 2 ? 0.11 : 0);
         const allowWild = stageOpts ? !!stageOpts.allowWild : true;
+        const preRefillPairs = !stageOpts ? countDividePairs(g) : Infinity;
+        const isPinch = !stageOpts
+          && preRefillPairs <= SURVIVAL_COMEBACK_CONFIG.pairThreshold
+          && (comebackEligible === null || comebackEligible === true);
 
         for (let x = 0; x < GRID_W; x++) {
           const emptyYs = [];
@@ -1685,10 +1726,12 @@
           for (let idx = 0; idx < emptyYs.length; idx++) {
             const y = emptyYs[idx];
             const banned = new Set();
+            const neighborVals = [];
             for (const [dx, dy] of dirs) {
               const nx = x + dx, ny = y + dy;
               if (nx >= 0 && nx < GRID_W && ny >= 0 && ny < GRID_H && g[ny][nx] > 0) {
                 banned.add(g[ny][nx]);
+                neighborVals.push(g[ny][nx]);
               }
             }
 
@@ -1698,11 +1741,13 @@
               if (!banned.has(cand)) { val = cand; break; }
             }
             let spec = '';
+            let specialForced = false;
 
             if (allowWild && rewardWild && !wildSpawned && counts.wild < 1) {
               val = -1;
               counts.wild++;
               wildSpawned = true;
+              specialForced = true;
             } else if (!stageOpts && !forcedUsed && forcedUnlockLv === 2 && counts.x2 < 4) {
               spec = 'x2';
               counts.x2++;
@@ -1710,12 +1755,28 @@
             } else if (!stageOpts && !forcedUsed && forcedUnlockLv === 3) {
               val = gameMode === 'diag' ? 19 : 13;
               forcedUsed = true;
+              specialForced = true;
             } else if (!stageOpts && !forcedUsed && forcedUnlockLv === 4 && gameMode === 'diag') {
               val = 23;
               forcedUsed = true;
+              specialForced = true;
             } else if (x2Rate > 0 && Math.random() < x2Rate && counts.x2 < 4) {
               spec = 'x2';
               counts.x2++;
+            }
+
+            if (
+              isPinch
+              && !specialForced
+              && comebackAssisted < SURVIVAL_COMEBACK_CONFIG.maxAssistedPerRefill
+              && neighborVals.length > 0
+              && Math.random() < SURVIVAL_COMEBACK_CONFIG.assistChance
+            ) {
+              const assistedVal = pickComebackBallVal(level, neighborVals, banned);
+              if (assistedVal > 0) {
+                val = assistedVal;
+                comebackAssisted++;
+              }
             }
 
             g[y][x] = val;
@@ -1723,7 +1784,7 @@
             drops.push({ x, fromY: -(idx + 1), toY: y, val, spec, isRefill: true });
           }
         }
-        return { drops, wildSpawned };
+        return { drops, wildSpawned, comebackAssisted };
       }
 
       function floodSameNumber(g, startX, startY) {
@@ -1807,6 +1868,8 @@
         const noRefill = !!(stageOpts && stageOpts.noRefill);
         const allowWild = stageOpts ? !!stageOpts.allowWild : true;
         const targetValGoal = stageOpts && stageOpts.targetVal ? stageOpts.targetVal : 0;
+        const comebackEligibleTurn = !stageOpts && countDividePairs(origGrid) <= SURVIVAL_COMEBACK_CONFIG.pairThreshold;
+        let comebackAssistedTotal = 0;
 
         const timeline = [];
         let chains = 0;
@@ -2144,8 +2207,14 @@
           const curLv = calcScoreLevel(runningScore);
           const gravDrops = applyGravityDivide(g, sg);
           const refillRes = noRefill
-            ? { drops: [], wildSpawned: false }
-            : refillDivideBoard(g, sg, curLv, pendingUnlockLv, allowWild && rewardWildQueued && !wildRewarded, stageOpts);
+            ? { drops: [], wildSpawned: false, comebackAssisted: 0 }
+            : refillDivideBoard(
+                g, sg, curLv, pendingUnlockLv,
+                allowWild && rewardWildQueued && !wildRewarded,
+                stageOpts,
+                comebackEligibleTurn && comebackAssistedTotal === 0
+              );
+          if (refillRes.comebackAssisted) comebackAssistedTotal += refillRes.comebackAssisted;
           if (refillRes.drops.length > 0) pendingUnlockLv = 0;
           if (refillRes.wildSpawned) {
             wildRewarded = true;
@@ -2177,6 +2246,7 @@
           totalGained,
           finalScore: runningScore,
           wildRewarded,
+          comebackAssisted: comebackAssistedTotal,
           primesCleared,
           bigClearsThisTurn,
           totalWaveSplits,
