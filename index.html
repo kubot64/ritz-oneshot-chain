@@ -763,12 +763,12 @@
         <div class="ritz-title-row">
           <h1 id="stageTitle" class="stage-name">スコアアタック Lv.1（次Lvまで 1,500）</h1>
           <div class="mini-stats">
-            <span id="targetSumBadge" class="target-sum-badge" title="同じ色で消した数字の合計をこの数にそろえると大ボーナス＆+1手">目標 <b id="targetSumVal">10</b></span>
+            <span id="targetSumBadge" class="target-sum-badge" title="同じ色で消した数字の合計をこの数にそろえると大ボーナス＆+1手">目標 <b id="targetSumVal">15</b></span>
             <span title="ピッタリ達成回数"><span class="dim">★</span><span id="targetHitsVal">0</span></span>
             <span title="最大連鎖"><span class="dim">CHAIN</span> <span id="chainReadout">0</span></span>
           </div>
         </div>
-        <p id="ritzSpeech" class="speech">同じ色の数字を足して「10」ピッタリを狙ってみよう。</p>
+        <p id="ritzSpeech" class="speech">同じ色の数字を足して「15」ピッタリを狙ってみよう。</p>
       </div>
     </div>
 
@@ -826,7 +826,7 @@
       </div>
       <ol class="help-steps">
         <li><b>1.</b><span><b>上下左右に隣り合う2マス</b>を入れ替え、同じ色の宝石をタテかヨコに<b>3つ以上</b>そろえて消します（同じ色でも数字が違う宝石どうしは入れ替えできます）。</span></li>
-        <li><b>2.</b><span>宝石には<b>1〜5の数字</b>が入っています。消した1まとまりの合計が<b>「目標」ピッタリ</b>になると大ボーナス（+800×連鎖）＆<b>残り手数 +1</b>！</span></li>
+        <li><b>2.</b><span>宝石には<b>1〜9の数字</b>が入っています。消した1まとまりの合計が<b>「目標」ピッタリ</b>（初回15・以降14〜22）になると大ボーナス（+800×連鎖）＆<b>残り手数 +1</b>！</span></li>
         <li><b>3.</b><span>消すと上から新しい宝石がランダムに降って追加連鎖が発生します。<b>3連鎖以上</b>でも残り手数が回復し、スコアでレベルが上がるとギミックも登場します。</span></li>
       </ol>
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding-top:4px;border-top:1px solid var(--line);">
@@ -846,7 +846,7 @@
       // =========================================================
 
       const GIMMICK_GUIDE = [
-        { lv: 1, icon: '💎', name: '数字つき宝石（1〜5 / 4色）', desc: '同じ色を3つ以上そろえて消去。消した1まとまりの数字合計を「目標」ピッタリにすると大ボーナス（+800×連鎖）＆残り手数+1！' },
+        { lv: 1, icon: '💎', name: '数字つき宝石（1〜9 / 4色）', desc: '同じ色を3つ以上そろえて消去。消した1まとまりの数字合計を「目標」（14〜22）ピッタリにすると大ボーナス（+800×連鎖）＆残り手数+1！' },
         { lv: 2, icon: '❄️', name: '氷の宝石（Lv.2〜）', desc: '動かせず凍ったままでは揃わない。隣で3つそろえると解凍して通常宝石になる（中の数字はそのまま）。' },
         { lv: 3, icon: '🪨', name: 'おじゃま石（Lv.3〜）', desc: '動かせる無色ブロック（数字なし）。隣で3つそろえると一緒にくだけてボーナス点が入る。' },
         { lv: 4, icon: '⛓️', name: '鎖の宝石（Lv.4〜）', desc: '直接動かせないが重力で落下する。同じ色の宝石とそろえて消せ、数字もそのまま計算に使える。' },
@@ -863,8 +863,8 @@
       const COLORS_4 = ['R', 'B', 'Y', 'G'];
       const ICE_4 = ['r', 'b', 'y', 'g'];
       const CHAINED_4 = ['1', '2', '3', '4'];
-      const SCORE_NUM_POOL = [1, 2, 2, 3, 3, 3, 4, 4, 5];
-      const TARGET_CANDIDATES = [8, 9, 10, 11, 12];
+      const SCORE_NUM_POOL = [1, 2, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9];
+      const TARGET_CANDIDATES = [14, 15, 16, 17, 18, 20, 21, 22];
 
       function randJewelNum() {
         return SCORE_NUM_POOL[Math.floor(Math.random() * SCORE_NUM_POOL.length)];
@@ -1074,7 +1074,7 @@
           const sums = findImmediateMatchSums(g, ng);
           if (sums.size > 0) {
             if (!fallback) fallback = { grid: g, nums: ng };
-            if (sums.has(10)) return { grid: g, nums: ng };
+            if (sums.has(15)) return { grid: g, nums: ng };
           }
         }
         if (fallback) return fallback;
@@ -1582,7 +1582,7 @@
       let scoreMovesLeft = SCORE_START_MOVES;
       let scoreLevel = 1;
       let scoreTurnsPlayed = 0;
-      let targetSum = 10;
+      let targetSum = 15;
       let targetHitsThisRun = 0;
       let maxChainThisRun = 0;
       let liveChain = 0;
@@ -1704,49 +1704,60 @@
         }
       }
 
+      // Calm matte ceramic jewel palettes (Light & Dark tuned for zero eye strain)
       const BLOCK_COLORS = {
-        R: { main: '#DF5E68', light: '#F9B4BA', dark: '#A53540', glow: '#FFF3F4' },
-        B: { main: '#2E7EC4', light: '#8CC9F2', dark: '#1A5287', glow: '#F0F7FD' },
-        Y: { main: '#E8B738', light: '#FCE89D', dark: '#A37610', glow: '#FEFBE8' },
-        G: { main: '#389E74', light: '#9ADDBB', dark: '#1E694B', glow: '#EFFAF4' },
+        R: { main: '#D47B82', light: '#F3C7CB', dark: '#A64D56', glow: '#FAF0F1' },
+        B: { main: '#5D93C2', light: '#C2DCF2', dark: '#3A6B99', glow: '#EFF6FC' },
+        Y: { main: '#D4AC4C', light: '#F4E1A6', dark: '#9C781E', glow: '#FCF8EB' },
+        G: { main: '#57A382', light: '#BEE3D1', dark: '#327559', glow: '#EFF8F3' },
+      };
+
+      const JEWEL_LIGHT = {
+        R: { top: '#F5CDD1', bot: '#E7AAB0', border: '#C47079', ink: '#6F1E27', inner: 'rgba(255,255,255,0.22)' },
+        B: { top: '#CBE2F6', bot: '#A8CBEB', border: '#5D91BF', ink: '#153F66', inner: 'rgba(255,255,255,0.24)' },
+        Y: { top: '#F7E7B2', bot: '#E9CF7E', border: '#BF9735', ink: '#5E4108', inner: 'rgba(255,255,255,0.24)' },
+        G: { top: '#C7E7D6', bot: '#A2D4BC', border: '#539676', ink: '#144D36', inner: 'rgba(255,255,255,0.22)' },
+      };
+
+      const JEWEL_DARK = {
+        R: { top: '#864A52', bot: '#6D3840', border: '#B4717A', ink: '#FBF0F1', inner: 'rgba(255,255,255,0.08)' },
+        B: { top: '#3B6082', bot: '#2D4D6B', border: '#6C9AC4', ink: '#EEF6FC', inner: 'rgba(255,255,255,0.08)' },
+        Y: { top: '#826932', bot: '#6B5524', border: '#BEA057', ink: '#FCF7E8', inner: 'rgba(255,255,255,0.08)' },
+        G: { top: '#366B56', bot: '#295644', border: '#63A389', ink: '#EEF9F3', inner: 'rgba(255,255,255,0.08)' },
       };
 
       function getPalette() {
         if (isDarkMode()) {
           return {
-            boardBg: '#121E28',
-            boardStroke: '#283A48',
-            cellA: '#172632',
-            cellB: '#1A2B38',
-            floorLine: '#385266',
-            stoneTop: '#475569',
-            stoneSide: '#1E293B',
-            stoneLine: '#64748B',
-            ojamaTop: '#C4B7A6',
-            ojamaSide: '#8C7E6D',
-            ojamaCrack: '#4A3F35',
-            iceFill: 'rgba(125, 211, 252, 0.34)',
+            dark: true,
+            jewels: JEWEL_DARK,
+            boardBg: '#16212B',
+            boardStroke: '#283846',
+            cellA: '#1B2834',
+            cellB: '#1D2B38',
+            floorLine: '#344B5E',
+            ojamaTop: '#A89D8F',
+            ojamaSide: '#7A7063',
+            ojamaCrack: '#3D352E',
+            iceFill: 'rgba(147, 197, 253, 0.24)',
             iceStroke: '#7DD3FC',
-            selectRing: '#22D3EE',
-            hintStroke: '#FBBF24',
+            selectRing: '#38BDF8',
           };
         }
         return {
-          boardBg: '#EFE7DA',
-          boardStroke: '#D5C8B4',
-          cellA: '#FBF7F0',
-          cellB: '#F4EDE1',
-          floorLine: '#B8A994',
-          stoneTop: '#64748B',
-          stoneSide: '#334155',
-          stoneLine: '#94A3B8',
-          ojamaTop: '#D4C7B4',
-          ojamaSide: '#9A8B78',
-          ojamaCrack: '#574B3E',
-          iceFill: 'rgba(186, 230, 253, 0.45)',
-          iceStroke: '#0284C7',
-          selectRing: '#0E7490',
-          hintStroke: '#D97706',
+          dark: false,
+          jewels: JEWEL_LIGHT,
+          boardBg: '#EAE3D8',
+          boardStroke: '#D6CCBC',
+          cellA: '#F4EFE7',
+          cellB: '#F0EAE0',
+          floorLine: '#C4B8A6',
+          ojamaTop: '#CFC4B4',
+          ojamaSide: '#A49786',
+          ojamaCrack: '#5E5347',
+          iceFill: 'rgba(186, 230, 253, 0.36)',
+          iceStroke: '#3888B5',
+          selectRing: '#1E6F8C',
         };
       }
 
@@ -1830,7 +1841,7 @@
         scoreMovesLeft = SCORE_START_MOVES;
         scoreLevel = 1;
         scoreTurnsPlayed = 0;
-        targetSum = 10;
+        targetSum = 15;
         targetHitsThisRun = 0;
         maxChainThisRun = 0;
         liveChain = 0;
@@ -1841,7 +1852,7 @@
         resetJuice();
 
         stageOverlayEl.classList.add('hidden');
-        ritzSpeechEl.textContent = '20手スタート。同じ色の数字を足して「10」ピッタリを狙ってみよう。';
+        ritzSpeechEl.textContent = '20手スタート。同じ色の数字を足して「15」ピッタリを狙ってみよう。';
         setTip(defaultTipText(), false);
         updateHud();
         resizeCanvas();
@@ -2016,19 +2027,17 @@
         } else if (ph.kind === 'match') {
           bumpCombo(ph.chain);
           sound.playChain(ph.chain);
-          hitstopTimer = (ph.chain >= 2 || ph.stepTargetHits > 0) ? 0.048 : 0.03;
+          hitstopTimer = (ph.chain >= 2 || ph.stepTargetHits > 0) ? 0.036 : 0.022;
           if (ph.chain >= 2) {
-            shakeTime = 0.14; shakeMag = Math.min(8, 3 + ph.chain * 1.4);
-            triggerFlash('#FFFFFF', ph.chain >= 3 ? 0.24 : 0.14);
+            shakeTime = 0.09; shakeMag = Math.min(2.6, 1.0 + ph.chain * 0.45);
           }
           let sumX = 0, sumY = 0;
           for (const c of ph.cells) {
             sumX += c.x; sumY += c.y;
             const bc = BLOCK_COLORS[c.col] || BLOCK_COLORS.B;
-            spawnTileFlash(c.x, c.y, bc.glow, 0.28);
-            spawnParticles(c.x, c.y, bc.main, 10, 3.4, 'shard', 6.2);
-            spawnParticles(c.x, c.y, '#FFFFFF', 4, 2.4, 'star', 2.8);
-            spawnRing(c.x, c.y, bc.light, 1.05, 0.24);
+            spawnTileFlash(c.x, c.y, bc.glow, 0.22);
+            spawnParticles(c.x, c.y, bc.main, 6, 2.8, 'shard', 5.4);
+            spawnRing(c.x, c.y, bc.main, 0.95, 0.22);
           }
 
           if (ph.cells.length > 0) {
@@ -2049,10 +2058,10 @@
                 if (grp.isTargetHit) {
                   targetHitsThisRun++;
                   sound.playTargetHit();
-                  triggerFlash('#FEF08A', 0.28);
-                  spawnConfettiBurst(18);
-                  spawnRing(grp.avgX, grp.avgY, '#FDE047', 1.8, 0.36);
-                  spawnFloatText(grp.avgX, Math.max(0.5, grp.avgY - 0.55), `${expr} ★ PERFECT!`, '#FDE047', true);
+                  triggerFlash('#FEF3C7', 0.09);
+                  spawnConfettiBurst(12);
+                  spawnRing(grp.avgX, grp.avgY, '#D4AC4C', 1.5, 0.32);
+                  spawnFloatText(grp.avgX, Math.max(0.5, grp.avgY - 0.55), `${expr} ★ PERFECT!`, '#FDE68A', true);
                   hitMsg = `ピッタリ ${grp.targetVal}！（${expr}） ボーナス +${grp.bonusPts.toLocaleString('ja-JP')}！`;
                 } else {
                   spawnFloatText(grp.avgX, Math.max(0.45, grp.avgY - 0.45), expr, '#E2E8F0', false);
@@ -2074,21 +2083,20 @@
           if (ph.thaws.length > 0) {
             sound.playThaw();
             for (const th of ph.thaws) {
-              spawnTileFlash(th.x, th.y, '#E0F2FE', 0.3);
-              spawnParticles(th.x, th.y, pal.iceStroke, 12, 3.5, 'shard', 5.8);
-              spawnRing(th.x, th.y, pal.iceStroke, 1.15, 0.26);
+              spawnTileFlash(th.x, th.y, '#E0F2FE', 0.24);
+              spawnParticles(th.x, th.y, pal.iceStroke, 8, 3.0, 'shard', 5.2);
+              spawnRing(th.x, th.y, pal.iceStroke, 1.0, 0.24);
               spawnFloatText(th.x, th.y, '解凍', pal.iceStroke, false);
             }
           }
           if (ph.brokenOjama && ph.brokenOjama.length > 0) {
             sound.playRockBreak();
-            shakeTime = Math.max(shakeTime, 0.12);
-            shakeMag = Math.max(shakeMag, 4.5);
+            shakeTime = Math.max(shakeTime, 0.08);
+            shakeMag = Math.max(shakeMag, 2.2);
             for (const oj of ph.brokenOjama) {
-              spawnTileFlash(oj.x, oj.y, pal.ojamaTop, 0.28);
-              spawnParticles(oj.x, oj.y, pal.ojamaTop, 11, 3.8, 'shard', 6.8);
-              spawnParticles(oj.x, oj.y, pal.ojamaSide, 6, 3.0, 'circle', 6.2);
-              spawnRing(oj.x, oj.y, pal.ojamaTop, 1.15, 0.25);
+              spawnTileFlash(oj.x, oj.y, pal.ojamaTop, 0.22);
+              spawnParticles(oj.x, oj.y, pal.ojamaTop, 8, 3.2, 'shard', 6.0);
+              spawnRing(oj.x, oj.y, pal.ojamaTop, 1.0, 0.22);
               spawnFloatText(oj.x, oj.y, 'BREAK', pal.ojamaTop, false);
             }
           }
@@ -2132,7 +2140,7 @@
           if (pendingResult.bonusMoves > 0) {
             scoreMovesLeft = Math.min(SCORE_MAX_MOVES, scoreMovesLeft + pendingResult.bonusMoves);
             sound.playBonusMove();
-            spawnFloatText(3.5, 2.2, `+${pendingResult.bonusMoves}手 BONUS!`, '#89ECC2', true);
+            spawnFloatText(3.5, 2.2, `+${pendingResult.bonusMoves}手 BONUS!`, '#A7F3D0', true);
           }
         }
 
@@ -2148,8 +2156,8 @@
           ritzMood = isNewRecord ? 'clear' : 'thinking';
           if (isNewRecord) {
             sound.playClear();
-            triggerFlash('#FEF9C3', 0.36);
-            spawnConfettiBurst(52);
+            triggerFlash('#FEF3C7', 0.12);
+            spawnConfettiBurst(34);
             ritzSpeechEl.textContent = `ハイスコア更新！ ${score.toLocaleString('ja-JP')} 点だったよ。`;
           } else {
             sound.playClear();
@@ -2382,94 +2390,47 @@
         else drawOctagonPath(c, r * 0.92, 0.28);
       }
 
-      function drawJewelFacetBlock(c, col, r, bc, t, hasNum = false) {
-        // Soft ambient drop shadow
+      function drawJewelFacetBlock(c, col, r, jp) {
+        // Soft subtle ambient shadow
         c.save();
-        c.translate(0, r * 0.09);
-        c.fillStyle = 'rgba(15, 23, 42, 0.18)';
+        c.translate(0, r * 0.06);
+        c.fillStyle = 'rgba(15, 23, 42, 0.09)';
         traceJewelSilhouette(c, col, r);
         c.fill();
         c.restore();
 
-        const grad = c.createLinearGradient(-r, -r, r, r);
-        grad.addColorStop(0, bc.light);
-        grad.addColorStop(0.46, bc.main);
-        grad.addColorStop(1, bc.dark);
+        // Calm vertical matte satin fill (no harsh high-contrast diagonal glare)
+        const grad = c.createLinearGradient(0, -r, 0, r);
+        grad.addColorStop(0, jp.top);
+        grad.addColorStop(1, jp.bot);
 
         traceJewelSilhouette(c, col, r);
         c.fillStyle = grad;
         c.fill();
-        c.strokeStyle = bc.dark;
-        c.lineWidth = Math.max(1.3, r * 0.075);
+        c.strokeStyle = jp.border;
+        c.lineWidth = Math.max(1.4, r * 0.062);
         c.stroke();
 
+        // Single quiet inner table tint (no noisy crisscross white wireframes, no blinking sparkles)
         if (col === 'R') {
-          // Ruby diamond table & bevel lines
-          drawDiamondPath(c, r * 0.52);
-          c.fillStyle = hasNum ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.22)';
-          c.fill();
-          c.strokeStyle = 'rgba(255, 255, 255, 0.44)';
-          c.lineWidth = Math.max(1, r * 0.045);
-          c.stroke();
-          c.beginPath();
-          c.moveTo(0, -r * 0.95); c.lineTo(0, -r * 0.52);
-          c.moveTo(r * 0.95, 0); c.lineTo(r * 0.52, 0);
-          c.moveTo(0, r * 0.95); c.lineTo(0, r * 0.52);
-          c.moveTo(-r * 0.95, 0); c.lineTo(-r * 0.52, 0);
-          c.stroke();
+          drawDiamondPath(c, r * 0.62);
         } else if (col === 'B') {
-          // Sapphire round cut with specular highlight
           c.beginPath();
-          c.arc(0, 0, r * 0.56, 0, Math.PI * 2);
-          c.fillStyle = hasNum ? 'rgba(255, 255, 255, 0.13)' : 'rgba(255, 255, 255, 0.18)';
-          c.fill();
-          c.strokeStyle = 'rgba(255, 255, 255, 0.46)';
-          c.lineWidth = Math.max(1, r * 0.045);
-          c.stroke();
-          c.beginPath();
-          c.ellipse(-r * 0.3, -r * 0.34, r * 0.22, r * 0.11, -0.6, 0, Math.PI * 2);
-          c.fillStyle = 'rgba(255, 255, 255, 0.65)';
-          c.fill();
+          c.arc(0, 0, r * 0.64, 0, Math.PI * 2);
         } else if (col === 'Y') {
-          // Topaz octagon with subtle 4-point star facet behind digit
-          drawStarPath(c, 0, 0, 4, r * 0.58, r * 0.26);
-          c.fillStyle = hasNum ? 'rgba(255, 255, 255, 0.28)' : 'rgba(255, 255, 255, 0.82)';
-          c.fill();
-          c.strokeStyle = 'rgba(255, 255, 255, 0.42)';
-          c.lineWidth = Math.max(0.9, r * 0.04);
-          c.stroke();
+          drawOctagonPath(c, r * 0.64, 0.56);
         } else {
-          // Emerald step-cut square
-          drawOctagonPath(c, r * 0.56, 0.28);
-          c.fillStyle = hasNum ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.22)';
-          c.fill();
-          c.strokeStyle = 'rgba(255, 255, 255, 0.48)';
-          c.lineWidth = Math.max(1, r * 0.045);
-          c.stroke();
-          c.beginPath();
-          c.moveTo(-r * 0.56, -r * 0.32);
-          c.lineTo(-r * 0.32, -r * 0.56);
-          c.strokeStyle = 'rgba(255, 255, 255, 0.7)';
-          c.lineWidth = Math.max(1.2, r * 0.055);
-          c.lineCap = 'round';
-          c.stroke();
+          drawOctagonPath(c, r * 0.64, 0.28);
         }
-
-        // Gentle rhythmic facet glint near upper-left bevel
-        const phase = col === 'R' ? 0 : col === 'B' ? 1.5 : col === 'Y' ? 3.1 : 4.6;
-        const pulse = 0.5 + 0.5 * Math.sin(t * 2.1 + phase);
-        if (pulse > 0.78) {
-          c.fillStyle = `rgba(255, 255, 255, ${(pulse - 0.78) * 2.8})`;
-          drawStarPath(c, -r * 0.44, -r * 0.44, 4, r * 0.18, r * 0.05);
-          c.fill();
-        }
+        c.fillStyle = jp.inner;
+        c.fill();
       }
 
       function drawBlockAt(c, ch, px, py, s, pal, t, opts = {}) {
         if (ch === '.') return;
         const { matchGlow = 0, ojamaCrackGlow = 0, scaleX = 1, scaleY = 1, num = 0 } = opts;
         const cx = px + s / 2, cy = py + s / 2;
-        const m = Math.max(3, s * 0.08);
+        const m = Math.max(3.5, s * 0.102);
         const bw = s - m * 2, bh = s - m * 2;
         const rad = Math.max(7, s * 0.19);
 
@@ -2480,32 +2441,28 @@
         // Movable Ojama Cracked Stone 'O'
         if (ch === 'O') {
           if (ojamaCrackGlow > 0) {
-            c.translate(Math.sin(ojamaCrackGlow * 45) * 2.5, 0);
+            c.translate(Math.sin(ojamaCrackGlow * 28) * 1.6, 0);
           }
           drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh, rad);
           c.fillStyle = pal.ojamaSide; c.fill();
-          drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh - Math.max(3, s * 0.08), rad * 0.92);
+          drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh - Math.max(2.5, s * 0.065), rad * 0.92);
           c.fillStyle = pal.ojamaTop; c.fill();
-          drawRoundedRect(c, -bw / 2 + 4, -bh / 2 + 3, bw - 8, bh * 0.24, rad * 0.5);
-          c.fillStyle = 'rgba(255,255,255,0.28)'; c.fill();
           c.strokeStyle = pal.ojamaCrack;
-          c.lineWidth = Math.max(2, s * 0.048);
+          c.lineWidth = Math.max(1.8, s * 0.044);
           c.lineCap = 'round';
           c.lineJoin = 'round';
           c.beginPath();
-          c.moveTo(-bw * 0.24, -bh * 0.32);
+          c.moveTo(-bw * 0.22, -bh * 0.3);
           c.lineTo(-bw * 0.04, -bh * 0.08);
-          c.lineTo(-bw * 0.14, bh * 0.08);
-          c.lineTo(bw * 0.1, bh * 0.3);
+          c.lineTo(-bw * 0.13, bh * 0.08);
+          c.lineTo(bw * 0.1, bh * 0.28);
           c.moveTo(-bw * 0.04, -bh * 0.08);
-          c.lineTo(bw * 0.22, -bh * 0.16);
-          c.moveTo(-bw * 0.14, bh * 0.08);
-          c.lineTo(-bw * 0.3, bh * 0.18);
+          c.lineTo(bw * 0.2, -bh * 0.15);
           c.stroke();
 
           if (ojamaCrackGlow > 0) {
             drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh, rad);
-            c.fillStyle = `rgba(255, 255, 255, ${0.32 + 0.4 * ojamaCrackGlow})`;
+            c.fillStyle = `rgba(255, 255, 255, ${0.28 * Math.sin(ojamaCrackGlow * Math.PI)})`;
             c.fill();
           }
           c.restore();
@@ -2516,42 +2473,38 @@
         const isIce = !!THAW_MAP[ch];
         const isChained = CHAINED_SET.has(ch);
         const col = isIce ? THAW_MAP[ch] : COLOR_OF[ch];
-        const bc = BLOCK_COLORS[col] || BLOCK_COLORS.B;
+        const jp = (pal.jewels && pal.jewels[col]) || JEWEL_LIGHT.B;
 
         const jewelR = (isIce ? bw * 0.78 : bw) / 2;
-        drawJewelFacetBlock(c, col, jewelR, bc, t, num > 0);
+        drawJewelFacetBlock(c, col, jewelR, jp);
 
-        // Centered bold numeral (1-5) for Make Target arithmetic
+        // Clean unstroked high-contrast numeral (1-9) — zero double-edge halo
         if (num > 0) {
-          const fontSize = Math.max(13, Math.round(jewelR * 1.02));
-          c.font = `900 ${fontSize}px ui-rounded, "Hiragino Maru Gothic ProN", "Segoe UI", system-ui, sans-serif`;
+          const fontSize = Math.max(14, Math.round(jewelR * 1.04));
+          c.font = `800 ${fontSize}px ui-rounded, "Hiragino Maru Gothic ProN", "Segoe UI", system-ui, sans-serif`;
           c.textAlign = 'center';
           c.textBaseline = 'middle';
-          c.lineJoin = 'round';
-          c.lineWidth = Math.max(2.8, jewelR * 0.17);
-          c.strokeStyle = bc.dark;
-          const dy = isChained ? -jewelR * 0.1 : 1;
-          c.strokeText(String(num), 0, dy);
-          c.fillStyle = '#FFFFFF';
+          const dy = isChained ? -jewelR * 0.12 : 1;
+          c.fillStyle = jp.ink;
           c.fillText(String(num), 0, dy);
         }
 
-        // Chained lock bar ('1','2','3','4') — positioned along lower rim when numbered so digit stays clear
+        // Chained lock bar ('1','2','3','4') — along lower rim so numeral stays unobstructed
         if (isChained) {
-          const barY = num > 0 ? bh * 0.31 : 0;
-          c.strokeStyle = '#1E293B';
-          c.lineWidth = Math.max(3.2, s * 0.078);
+          const barY = num > 0 ? bh * 0.32 : 0;
+          c.strokeStyle = '#334155';
+          c.lineWidth = Math.max(3, s * 0.072);
           c.beginPath(); c.moveTo(-bw / 2 + 3, barY); c.lineTo(bw / 2 - 3, barY); c.stroke();
           c.strokeStyle = '#CBD5E1';
-          c.lineWidth = Math.max(1.8, s * 0.042);
+          c.lineWidth = Math.max(1.6, s * 0.038);
           c.setLineDash([s * 0.1, s * 0.06]);
           c.beginPath(); c.moveTo(-bw / 2 + 4, barY); c.lineTo(bw / 2 - 4, barY); c.stroke();
           c.setLineDash([]);
-          c.fillStyle = '#334155';
+          c.fillStyle = '#475569';
           c.strokeStyle = '#E2E8F0';
-          c.lineWidth = 1.2;
+          c.lineWidth = 1.1;
           for (const sx of [-bw / 2 + 4, bw / 2 - 4]) {
-            drawRoundedRect(c, sx - 3.2, barY - s * 0.1, 6.4, s * 0.2, 2.5);
+            drawRoundedRect(c, sx - 3, barY - s * 0.09, 6, s * 0.18, 2.5);
             c.fill(); c.stroke();
           }
         }
@@ -2560,23 +2513,23 @@
         if (isIce) {
           drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh, rad * 0.9);
           c.fillStyle = pal.iceFill; c.fill();
-          c.strokeStyle = pal.iceStroke; c.lineWidth = Math.max(2.2, s * 0.055); c.stroke();
-          c.strokeStyle = 'rgba(255,255,255,0.86)';
-          c.lineWidth = Math.max(1.5, s * 0.032);
+          c.strokeStyle = pal.iceStroke; c.lineWidth = Math.max(2, s * 0.05); c.stroke();
+          c.strokeStyle = 'rgba(255,255,255,0.72)';
+          c.lineWidth = Math.max(1.3, s * 0.028);
           c.lineCap = 'round';
           c.beginPath();
-          c.moveTo(-bw * 0.34, -bh * 0.14); c.lineTo(-bw * 0.12, -bh * 0.36);
-          c.moveTo(bw * 0.14, bh * 0.34); c.lineTo(bw * 0.34, bh * 0.14);
+          c.moveTo(-bw * 0.34, -bh * 0.16); c.lineTo(-bw * 0.16, -bh * 0.34);
+          c.moveTo(bw * 0.16, bh * 0.34); c.lineTo(bw * 0.34, bh * 0.16);
           c.stroke();
         }
 
-        // Match flash glow overlay
+        // Smooth gentle match glow (no rapid 3-cycle strobe)
         if (matchGlow > 0) {
           traceJewelSilhouette(c, col, jewelR);
-          c.fillStyle = `rgba(255, 255, 255, ${0.42 + 0.42 * Math.sin(matchGlow * Math.PI * 3)})`;
+          c.fillStyle = `rgba(255, 255, 255, ${0.38 * Math.sin(matchGlow * Math.PI)})`;
           c.fill();
-          c.strokeStyle = '#FFFFFF';
-          c.lineWidth = 2.5;
+          c.strokeStyle = `rgba(255, 255, 255, ${0.75 * Math.sin(matchGlow * Math.PI)})`;
+          c.lineWidth = 2;
           c.stroke();
         }
 
