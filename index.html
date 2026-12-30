@@ -545,6 +545,11 @@
       background: var(--warn-bg);
       color: var(--warn-ink);
     }
+    .moves-left-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
     .moves-label { font-size: 12px; color: var(--muted); font-weight: 700; }
     .moves-pill.is-zero .moves-label { color: var(--warn-ink); }
     .moves-num {
@@ -552,6 +557,13 @@
       font-size: 15px;
       font-weight: 800;
     }
+    .moves-turn {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .moves-pill.is-zero .moves-turn { color: var(--warn-ink); opacity: 0.85; }
 
     .dock-btn {
       height: 42px;
@@ -795,16 +807,16 @@
     <div class="menu-hero">
       <canvas id="menuRitzCanvas" width="84" height="84" class="menu-portrait" aria-label="リッツ"></canvas>
       <h1 class="menu-title">リッツの割り算ビリヤード</h1>
-      <p class="menu-sub">割り切れる球をぶつけて削る・6×6割り算＆連鎖パズル</p>
+      <p class="menu-sub">割り切れる球をぶつけて削る・2〜15ビリヤード割り算＆連鎖</p>
     </div>
 
     <div class="menu-cards">
       <button id="btnStartScore" type="button" class="press menu-card is-primary">
         <div class="menu-card-head">
           <span class="menu-card-title">▶ スコアアタックをはじめる</span>
-          <span class="menu-badge">6×6 割り算×連鎖</span>
+          <span class="menu-badge">6×6・2〜15サバイバル</span>
         </div>
-        <p class="menu-card-desc">時間制限なしの20手スタート。隣り合う割り切れる2球をぶつけると割り算（例：12÷4→3）、同じ数どうしは消滅！ 商や落下で同じ数がくっつくと連鎖します。</p>
+        <p class="menu-card-desc">手数制限なし・動かせるペアがなくなるまで続く6×6サバイバル。隣り合う割り切れる2球をぶつけると割り算（12÷4→3）、同じ数どうしは消滅！ Lv上昇で孤立素数「11」「13」が登場します。</p>
         <div class="menu-card-stats">
           <span>BEST <span id="menuBestScore">0</span></span>
           <span>MAX <span id="menuBestChain">0</span> 連鎖</span>
@@ -814,19 +826,19 @@
 
       <div class="menu-gimmicks" aria-label="登場するギミック早見">
         <div class="menu-gm-item">
+          <span class="gl-tag gl-wild">★</span>
+          <span class="menu-gm-name">万能手球</span>
+          <span class="menu-gm-sub">3連鎖・3球消しで出現</span>
+        </div>
+        <div class="menu-gm-item">
           <span class="gl-tag gl-x2">×2</span>
           <span class="menu-gm-name">得点2倍</span>
           <span class="menu-gm-sub">Lv.2〜 / 商へ引き継ぎ</span>
         </div>
         <div class="menu-gm-item">
-          <span class="gl-tag gl-wild">★</span>
-          <span class="menu-gm-name">万能手球</span>
-          <span class="menu-gm-sub">Lv.3〜 / どの球も即消去</span>
-        </div>
-        <div class="menu-gm-item">
-          <span class="gl-tag gl-goal">24〜36</span>
-          <span class="menu-gm-name">大数お宝球</span>
-          <span class="menu-gm-sub">Lv.4〜 / 連続割りで高得点</span>
+          <span class="gl-tag gl-neg">11・13</span>
+          <span class="menu-gm-name">孤立素数</span>
+          <span class="menu-gm-sub">Lv.2〜 / 同数か★で消去</span>
         </div>
       </div>
     </div>
@@ -864,13 +876,13 @@
       <canvas id="ritzPortrait" width="52" height="52" class="portrait" aria-label="リッツ"></canvas>
       <div class="ritz-info">
         <div class="ritz-title-row">
-          <h1 id="stageTitle" class="stage-name">スコアアタック Lv.1（次Lvまで 1,500）</h1>
+          <h1 id="stageTitle" class="stage-name">サバイバル Lv.1（次Lvまで 3,000）</h1>
           <div class="mini-stats">
             <span id="targetSumBadge" class="target-sum-badge" title="素数ペア（2・3・5・7・11・13）を消した回数">素数 <b id="targetHitsVal">0</b></span>
             <span title="最大連鎖"><span class="dim">CHAIN</span> <span id="chainReadout">0</span></span>
           </div>
         </div>
-        <p id="ritzSpeech" class="speech">割り切れる2球をぶつけてみて。球をタップすると割れる先が見えるよ。</p>
+        <p id="ritzSpeech" class="speech">動かせるペアがなくなるまで挑戦！ 球をタップすると割れる先が見えるよ。</p>
       </div>
     </div>
 
@@ -883,7 +895,7 @@
         <div class="overlay-card pop">
           <div id="overlayEmoji" class="overlay-emoji">🎱</div>
           <div>
-            <h2 id="overlayTitle" class="overlay-title">FINISH!</h2>
+            <h2 id="overlayTitle" class="overlay-title">NO MORE MOVES!</h2>
             <p id="overlayDesc" class="overlay-desc"></p>
           </div>
           <div class="overlay-stats">
@@ -909,18 +921,21 @@
     <!-- Bottom Action Dock -->
     <div class="dock">
       <div id="movesPill" class="moves-pill">
-        <span class="moves-label">残り手数</span>
-        <span id="movesLeftText" class="moves-num">20 手</span>
+        <span class="moves-left-group">
+          <span class="moves-label">動かせるペア</span>
+          <span id="movesLeftText" class="moves-num">12 組</span>
+        </span>
+        <span class="moves-turn">経過 <b id="turnCountText">0</b> 手</span>
       </div>
       <button id="btnReset" type="button" class="press dock-btn" title="新規ゲーム (R)">↻ 新規ゲーム</button>
     </div>
 
     <!-- Always-Visible Interactive Gimmick Legend Bar -->
     <div id="gimmickLegend" class="gimmick-legend" aria-label="ルール早見（タップで詳細ルールを開く）">
-      <button type="button" class="gl-pill is-active" data-guide="div"><span class="gl-tag gl-goal">÷</span><span>割れる2球をぶつける</span></button>
-      <button type="button" class="gl-pill is-active" data-guide="same"><span class="gl-tag gl-neg">同数</span><span>消去＆自動連鎖</span></button>
+      <button type="button" class="gl-pill is-active" data-guide="div"><span class="gl-tag gl-goal">÷</span><span>2〜15 割れる2球</span></button>
+      <button type="button" id="glPillWild" class="gl-pill is-active" data-guide="wild"><span class="gl-tag gl-wild">★</span><span>3連鎖/3球で万能手球</span></button>
       <button type="button" id="glPillX2" class="gl-pill is-locked" data-guide="x2"><span class="gl-tag gl-x2">×2</span><span>得点2倍</span><span class="gl-lv">Lv.2</span></button>
-      <button type="button" id="glPillWild" class="gl-pill is-locked" data-guide="wild"><span class="gl-tag gl-wild">★</span><span>万能手球</span><span class="gl-lv">Lv.3</span></button>
+      <button type="button" id="glPillPrime" class="gl-pill is-locked" data-guide="prime"><span class="gl-tag gl-neg">11・13</span><span id="glPrimeText">孤立素数</span><span class="gl-lv">Lv.2</span></button>
     </div>
   </div>
 
@@ -932,13 +947,13 @@
         <button id="btnCloseHelp" type="button" class="press modal-close" aria-label="閉じる">✕</button>
       </div>
       <ol class="help-steps">
-        <li><b>1.</b><span>上下左右に隣り合う<b>割り切れる2球</b>をドラッグ（またはタップ）でぶつけます。たとえば <b>12</b> と <b>4</b> をぶつけると <b>3</b> になります。</span></li>
-        <li><b>2.</b><span><b>同じ数字どうし</b>（例：3 と 3）をぶつけると両方消滅！ 割り算でできた数字が隣と同じ数になると<b>自動で連鎖消去</b>し、落下で同じ数がくっついてもさらに連鎖します。</span></li>
-        <li><b>3.</b><span><b>3連鎖以上</b>または<b>3球同時消去</b>で残り手数が回復（+1〜+2手）。素数（2・3・5・7など）のペア消しにはボーナス点が付きます。</span></li>
+        <li><b>1.</b><span>上下左右に隣り合う<b>割り切れる2球</b>をドラッグ（またはタップ）でぶつけます（例：<b>12</b> と <b>4</b> → <b>3</b>）。登場する数字は本物のビリヤードと同じ <b>2〜15番球</b> です。</span></li>
+        <li><b>2.</b><span><b>同じ数字どうし</b>をぶつけると消滅し、割り算の商や落下で同じ数がくっつくと<b>自動連鎖</b>！ <b>3連鎖以上</b>または<b>3球同時消去</b>で、どの球も消せる<b>白い★手球</b>が降ってきます。</span></li>
+        <li><b>3.</b><span>手数制限はなく、<b>動かせるペアが0組になると終了</b>です。Lv.2で「11」、Lv.3で「13」など倍数のない孤立素数が増えていくため、同数ペアや★手球でさばくのが高得点のカギです。</span></li>
       </ol>
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding-top:4px;border-top:1px solid var(--line);">
-        <span>ビリヤード球の種類とギミック</span>
-        <span id="gimmickProgress" style="font-family:ui-monospace,monospace;color:var(--muted);">Lv.1 〜 Lv.4</span>
+        <span>ビリヤード球の種類とレベル進行</span>
+        <span id="gimmickProgress" style="font-family:ui-monospace,monospace;color:var(--muted);">Lv.1 〜 Lv.5</span>
       </div>
       <ul id="gimmickGuideList" class="guide-list"></ul>
     </div>
@@ -954,34 +969,25 @@
       const GRID_W = 6, GRID_H = 6;
 
       const GIMMICK_GUIDE = [
-        { lv: 1, icon: '🎱', name: 'ソリッド球（2〜8）＆ストライプ球（9〜18）', desc: '数字ごとに色と柄が違うビリヤード球。隣り合う割り切れる2球をぶつけると割り算（12÷4→3）、同じ数どうしは消滅＆自動連鎖！' },
-        { lv: 2, icon: '✖️', name: '×2 ボーナス球（Lv.2〜）', desc: '右上に「×2」が付いた球。割り算しても「商」に×2が引き継がれ、消去までずっと得点が2倍（2球合体なら4倍）！' },
-        { lv: 3, icon: '★', name: '白い★手球・キューボール（Lv.3〜）', desc: 'どの数字の球にぶつけても即ペア消去できる万能球。孤立した素数（7・11・13）の救出に便利！' },
-        { lv: 4, icon: '👑', name: '大数お宝球（20〜36 / Lv.4〜）', desc: '2本帯のハイスコア球。たとえば 36÷3→12→12÷4→3 のように何段階も割って大連鎖と高得点を狙えます。' },
+        { lv: 1, icon: '🎱', name: 'ソリッド球（2〜8）＆ストライプ球（9〜15）', desc: '本物のビリヤードと同じ2〜15番球。隣り合う割り切れる2球をぶつけると割り算（12÷4→3）、同じ数どうしは消滅＆自動連鎖！' },
+        { lv: 1, icon: '★', name: '白い★万能手球（3連鎖・3球消し報酬）', desc: '3連鎖以上または3球同時消去で上から降ってくる救出球（盤面最大2球）。どの数字にぶつけても即消去できます！' },
+        { lv: 2, icon: '✖️', name: '×2 ボーナス球（Lv.2〜）', desc: '右上に「×2」が付いた球。割り算しても商に×2が引き継がれ、消去まで得点が2倍（2球合体なら4倍）！' },
+        { lv: 2, icon: '🔴', name: '11番球・13番球（孤立素数 / Lv.2・3〜）', desc: '2〜15の中に倍数を持たない素数球。Lv.2で「11」、Lv.3で「13」が登場し、Lv.4以降は出現率が上昇。同数ペアか★手球でさばこう！' },
       ];
 
       // =========================================================
-      // 2. DIVIDE BILLIARDS ENGINE (6x6, COLLIDE TO DIVIDE & CHAIN)
+      // 2. DIVIDE BILLIARDS ENGINE (6x6, 2-15 SURVIVAL & CHAIN)
       // =========================================================
-      const SCORE_START_MOVES = 20;
-      const SCORE_MAX_MOVES = 30;
-      const PRIME_SET = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31]);
+      const PRIME_SET = new Set([2, 3, 5, 7, 11, 13]);
 
-      // Weighted pools for rich, satisfying divisor networks (zero tedious deadlocks)
-      const BASE_NUM_POOL = [
-        2, 2, 2,
-        3, 3, 3,
-        4, 4,
-        5, 5,
-        6, 6,
-        7,
-        8, 8,
-        9, 9,
-        10,
-        12, 12,
-        14, 15, 16, 18,
-      ];
-      const TREASURE_NUM_POOL = [20, 24, 24, 27, 28, 30, 32, 36];
+      // Authentic billiard 2..15 pools with progressive isolated-prime (11, 13) pressure
+      const LEVEL_POOLS = {
+        1: [2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 12, 12, 14, 14, 15, 15],
+        2: [2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 11, 12, 12, 14, 15],
+        3: [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 11, 12, 13, 13, 14, 15],
+        4: [2, 2, 3, 3, 4, 5, 5, 6, 7, 7, 8, 9, 10, 11, 11, 11, 12, 13, 13, 13, 14, 15],
+        5: [2, 3, 4, 5, 5, 6, 7, 7, 8, 9, 10, 11, 11, 11, 11, 12, 13, 13, 13, 13, 14, 15],
+      };
 
       function isPrimeNum(n) { return PRIME_SET.has(n); }
       function cloneNumGrid(g) { return g ? g.map((r) => r.slice()) : null; }
@@ -991,10 +997,8 @@
       }
 
       function randBallVal(level) {
-        if (level >= 4 && Math.random() < 0.22) {
-          return TREASURE_NUM_POOL[Math.floor(Math.random() * TREASURE_NUM_POOL.length)];
-        }
-        return BASE_NUM_POOL[Math.floor(Math.random() * BASE_NUM_POOL.length)];
+        const pool = LEVEL_POOLS[Math.max(1, Math.min(5, level || 1))] || LEVEL_POOLS[1];
+        return pool[Math.floor(Math.random() * pool.length)];
       }
 
       function canDivideVals(a, b) {
@@ -1024,7 +1028,6 @@
         }
         const hi = Math.max(a, b), lo = Math.min(a, b);
         const q = hi / lo;
-        // Check if quotient q at (x2, y2) immediately touches another q (auto-chain!)
         let willChain = false;
         for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
           const nx = x2 + dx, ny = y2 + dy;
@@ -1038,14 +1041,19 @@
         };
       }
 
-      function hasAnyDivideMove(g) {
+      function countDividePairs(g) {
+        let pairs = 0;
         for (let y = 0; y < GRID_H; y++) {
           for (let x = 0; x < GRID_W; x++) {
-            if (x + 1 < GRID_W && canDivideCells(g, x, y, x + 1, y)) return true;
-            if (y + 1 < GRID_H && canDivideCells(g, x, y, x, y + 1)) return true;
+            if (x + 1 < GRID_W && canDivideCells(g, x, y, x + 1, y)) pairs++;
+            if (y + 1 < GRID_H && canDivideCells(g, x, y, x, y + 1)) pairs++;
           }
         }
-        return false;
+        return pairs;
+      }
+
+      function hasAnyDivideMove(g) {
+        return countDividePairs(g) > 0;
       }
 
       function countDivideSpecials(g, sg) {
@@ -1075,15 +1083,7 @@
               g[y][x] = val;
             }
           }
-          // Count divisible moves to ensure a rich, lively opening table
-          let moves = 0;
-          for (let y = 0; y < GRID_H; y++) {
-            for (let x = 0; x < GRID_W; x++) {
-              if (x + 1 < GRID_W && canDivideCells(g, x, y, x + 1, y)) moves++;
-              if (y + 1 < GRID_H && canDivideCells(g, x, y, x, y + 1)) moves++;
-            }
-          }
-          if (moves >= 12) return { grid: g, specs: createEmptySpecGrid() };
+          if (countDividePairs(g) >= 12) return { grid: g, specs: createEmptySpecGrid() };
         }
         const g = Array.from({ length: GRID_H }, (_, y) =>
           Array.from({ length: GRID_W }, (_, x) => [2, 6, 3, 12, 4, 8][(x + y * 2) % 6])
@@ -1113,10 +1113,11 @@
         return drops;
       }
 
-      function refillDivideBoard(g, sg, level, forcedUnlockLv = 0) {
+      function refillDivideBoard(g, sg, level, forcedUnlockLv = 0, rewardWild = false) {
         const drops = [];
         const counts = countDivideSpecials(g, sg);
         let forcedUsed = false;
+        let wildSpawned = false;
 
         for (let x = 0; x < GRID_W; x++) {
           let emptyCount = 0;
@@ -1127,7 +1128,6 @@
           if (emptyCount === 0) continue;
 
           for (let y = emptyCount - 1; y >= 0; y--) {
-            // Avoid spawning immediate identical neighbors with already-settled adjacent cells
             const banned = new Set();
             if (y + 1 < GRID_H && g[y + 1][x] > 0) banned.add(g[y + 1][x]);
             if (x > 0 && g[y][x - 1] > 0) banned.add(g[y][x - 1]);
@@ -1140,26 +1140,20 @@
             }
             let spec = '';
 
-            if (!forcedUsed && forcedUnlockLv === 2 && counts.x2 < 4) {
+            if (rewardWild && !wildSpawned && counts.wild < 2) {
+              val = -1;
+              counts.wild++;
+              wildSpawned = true;
+            } else if (!forcedUsed && forcedUnlockLv === 2 && counts.x2 < 4) {
               spec = 'x2';
               counts.x2++;
               forcedUsed = true;
-            } else if (!forcedUsed && forcedUnlockLv === 3 && counts.wild < 2) {
-              val = -1;
-              counts.wild++;
+            } else if (!forcedUsed && forcedUnlockLv === 3) {
+              val = 13;
               forcedUsed = true;
-            } else if (!forcedUsed && forcedUnlockLv === 4) {
-              val = TREASURE_NUM_POOL[Math.floor(Math.random() * TREASURE_NUM_POOL.length)];
-              forcedUsed = true;
-            } else {
-              const roll = Math.random();
-              if (level >= 3 && roll < 0.06 && counts.wild < 2) {
-                val = -1;
-                counts.wild++;
-              } else if (level >= 2 && roll < 0.16 && counts.x2 < 4) {
-                spec = 'x2';
-                counts.x2++;
-              }
+            } else if (level >= 2 && Math.random() < 0.11 && counts.x2 < 4) {
+              spec = 'x2';
+              counts.x2++;
             }
 
             g[y][x] = val;
@@ -1167,7 +1161,7 @@
             drops.push({ x, fromY: y - emptyCount, toY: y, val, spec, isRefill: true });
           }
         }
-        return drops;
+        return { drops, wildSpawned };
       }
 
       function floodSameNumber(g, startX, startY) {
@@ -1194,23 +1188,26 @@
       }
 
       function calcScoreLevel(sc) {
-        if (sc >= 8000) return 4;
-        if (sc >= 4000) return 3;
-        if (sc >= 1500) return 2;
+        if (sc >= 55000) return 5;
+        if (sc >= 25000) return 4;
+        if (sc >= 10000) return 3;
+        if (sc >= 3000) return 2;
         return 1;
       }
 
       function scoreLevelDesc(lv) {
-        if (lv === 1) return '2〜18の球';
-        if (lv === 2) return '×2球登場';
-        if (lv === 3) return '★万能手球登場';
-        return '大数お宝球(20〜36)';
+        if (lv === 1) return '2〜15（11・13なし）';
+        if (lv === 2) return '11＆×2登場';
+        if (lv === 3) return '13登場';
+        if (lv === 4) return '11・13増量';
+        return '極限サバイバル';
       }
 
       function levelUnlockSpeech(lv) {
-        if (lv === 2) return 'Lv.2！ 右上に「×2」が付いた球が登場したよ（商にも引き継がれるよ）。';
-        if (lv === 3) return 'Lv.3！ どの球にぶつけても即消去できる「白い★手球」が登場したよ。';
-        if (lv === 4) return 'Lv.4！ 24や36など「大数お宝球」解禁！ 何回も割って高得点を狙おう。';
+        if (lv === 2) return 'Lv.2！ 「11番球（孤立素数）」と「×2球」が登場したよ。3連鎖で★手球を呼べるよ！';
+        if (lv === 3) return 'Lv.3！ 「13番球（孤立素数）」が解禁。11と13を同数ペアか★手球でさばこう！';
+        if (lv === 4) return 'Lv.4！ 11・13の出現率がアップ。連鎖で★手球を補充しながら粘ろう！';
+        if (lv === 5) return 'Lv.5 極限サバイバル！ 11・13がさらに増えるよ、どこまで伸ばせるかな！';
         return '';
       }
 
@@ -1229,6 +1226,8 @@
         let totalGained = 0;
         let primesCleared = 0;
         let triplesThisTurn = 0;
+        let rewardWildQueued = false;
+        let wildRewarded = false;
         const multTable = [0, 1, 2, 4, 7, 11, 16];
 
         // Phase 1: Slide ball A into adjacent ball B
@@ -1322,7 +1321,10 @@
             const isPrime = isPrimeNum(q);
             const isTriple = qCluster.length >= 3;
             if (isPrime) primesCleared++;
-            if (isTriple) triplesThisTurn++;
+            if (isTriple) {
+              triplesThisTurn++;
+              rewardWildQueued = true;
+            }
             const cMult = chains < multTable.length ? multTable[chains] : chains * 3;
             const base = (qCluster.length * 180 + (isPrime ? 280 : 0) + (isTriple ? 350 : 0) + q * 10) * cMult;
             const pts = base * mult2;
@@ -1359,13 +1361,18 @@
           const beforeFallSpecs = cloneSpecGrid(sg);
           const curLv = calcScoreLevel(runningScore);
           const gravDrops = applyGravityDivide(g, sg);
-          const refillDrops = refillDivideBoard(g, sg, curLv, pendingUnlockLv);
-          if (refillDrops.length > 0) pendingUnlockLv = 0;
-          const allDrops = gravDrops.concat(refillDrops);
+          const refillRes = refillDivideBoard(g, sg, curLv, pendingUnlockLv, rewardWildQueued && !wildRewarded);
+          if (refillRes.drops.length > 0) pendingUnlockLv = 0;
+          if (refillRes.wildSpawned) {
+            wildRewarded = true;
+            rewardWildQueued = false;
+          }
+          const allDrops = gravDrops.concat(refillRes.drops);
           if (allDrops.length > 0) {
             timeline.push({
               kind: 'fall',
               drops: allDrops,
+              wildSpawned: refillRes.wildSpawned,
               beforeGrid: beforeFall,
               afterGrid: cloneNumGrid(g),
               beforeSpecs: beforeFallSpecs,
@@ -1373,7 +1380,6 @@
             });
           }
 
-          // Check if any fallen ball (from gravity) now touches an identical number!
           if (gravDrops.length === 0) break;
           const visitedKeys = new Set();
           const foundClusters = [];
@@ -1390,6 +1396,7 @@
           if (foundClusters.length === 0) break;
 
           chains++;
+          if (chains >= 3 && !wildRewarded) rewardWildQueued = true;
           const beforePop = cloneNumGrid(g);
           const beforePopSpecs = cloneSpecGrid(sg);
           const popCells = [];
@@ -1409,7 +1416,10 @@
             const isPrime = isPrimeNum(val);
             const isTriple = cl.length >= 3;
             if (isPrime) primesCleared++;
-            if (isTriple) triplesThisTurn++;
+            if (isTriple) {
+              triplesThisTurn++;
+              if (!wildRewarded) rewardWildQueued = true;
+            }
             const base = (cl.length * 180 + (isPrime ? 280 : 0) + (isTriple ? 350 : 0) + val * 10) * cMult;
             const pts = base * mult2;
             stepPts += pts;
@@ -1442,16 +1452,13 @@
           });
         }
 
-        const chainBonusMoves = chains >= 5 ? 2 : chains >= 3 ? 1 : 0;
-        const tripleBonusMoves = triplesThisTurn > 0 ? 1 : 0;
-        const bonusMoves = Math.min(3, chainBonusMoves + tripleBonusMoves);
         return {
           finalGrid: g,
           finalSpecs: sg,
           chains,
           totalGained,
           finalScore: runningScore,
-          bonusMoves,
+          wildRewarded,
           primesCleared,
           triplesThisTurn,
           timeline,
@@ -1761,7 +1768,7 @@
       // =========================================================
       // 4. STATE & PERSISTENCE
       // =========================================================
-      const STORAGE_KEY = 'ritz_divide_chain_v1';
+      const STORAGE_KEY = 'ritz_divide_billiards_v2';
       let saveData = { highScore: 0, bestScoreChain: 0, bestPrimeClears: 0 };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1788,7 +1795,6 @@
       let visualSpecGrid = [];
       let score = 0;
       let runStartHighScore = 0;
-      let scoreMovesLeft = SCORE_START_MOVES;
       let scoreLevel = 1;
       let lastAnnouncedLv = 1;
       let scoreTurnsPlayed = 0;
@@ -1858,10 +1864,12 @@
 
       const movesPillEl = document.getElementById('movesPill');
       const movesLeftTextEl = document.getElementById('movesLeftText');
+      const turnCountTextEl = document.getElementById('turnCountText');
       const btnReset = document.getElementById('btnReset');
       const gimmickLegendEl = document.getElementById('gimmickLegend');
       const glPillX2El = document.getElementById('glPillX2');
-      const glPillWildEl = document.getElementById('glPillWild');
+      const glPillPrimeEl = document.getElementById('glPillPrime');
+      const glPrimeTextEl = document.getElementById('glPrimeText');
 
       const stageOverlayEl = document.getElementById('stageOverlay');
       const overlayEmojiEl = document.getElementById('overlayEmoji');
@@ -1914,7 +1922,7 @@
         }
       }
 
-      // Per-number calm satin-matte billiard ball styles (Solids 2-8, Stripes 9-18, Double-Band Treasure 20-36, ★ Cue Ball)
+      // Authentic calm satin-matte billiard ball styles (Solids 2-8, Stripes 9-15, ★ Cue Ball)
       const BALL_COLORS = {
         blue:     { main: '#3B77B6', top: '#5B96D0', bot: '#28588E', border: '#224C7A', glow: '#EBF4FC' },
         red:      { main: '#C4535A', top: '#DB7379', bot: '#99373E', border: '#822C33', glow: '#FCEEEF' },
@@ -1924,9 +1932,6 @@
         maroon:   { main: '#944352', top: '#B1606E', bot: '#6E2C39', border: '#5A212C', glow: '#F9EEF0' },
         charcoal: { main: '#353E48', top: '#525E6C', bot: '#20262D', border: '#181C22', glow: '#EDF1F5' },
         gold:     { main: '#CFA032', top: '#E3BA54', bot: '#A57C1C', border: '#8A6614', glow: '#FCF8EB' },
-        teal:     { main: '#2F828E', top: '#4EA0AC', bot: '#1E626C', border: '#184F57', glow: '#EBF7F9' },
-        indigo:   { main: '#54649C', top: '#7383B8', bot: '#3B497A', border: '#2E3A63', glow: '#EFF1F9' },
-        coral:    { main: '#CA6856', top: '#DF8776', bot: '#A14A3B', border: '#873C2F', glow: '#FBF0EE' },
       };
 
       const NUMBER_STYLE_MAP = {
@@ -1938,7 +1943,7 @@
         6:  { pattern: 'solid',  ...BALL_COLORS.green },
         7:  { pattern: 'solid',  ...BALL_COLORS.maroon },
         8:  { pattern: 'solid',  ...BALL_COLORS.charcoal },
-        // Stripes (9..18) — ivory shell with horizontal colored stripe band
+        // Stripes (9..15) — classic billiard ivory shell with horizontal colored band
         9:  { pattern: 'stripe', ...BALL_COLORS.gold },
         10: { pattern: 'stripe', ...BALL_COLORS.blue },
         11: { pattern: 'stripe', ...BALL_COLORS.red },
@@ -1946,22 +1951,11 @@
         13: { pattern: 'stripe', ...BALL_COLORS.orange },
         14: { pattern: 'stripe', ...BALL_COLORS.green },
         15: { pattern: 'stripe', ...BALL_COLORS.maroon },
-        16: { pattern: 'stripe', ...BALL_COLORS.teal },
-        17: { pattern: 'stripe', ...BALL_COLORS.indigo },
-        18: { pattern: 'stripe', ...BALL_COLORS.coral },
-        // Treasure Double-Band Balls (20..36, Lv.4+) — champagne ivory + dual bands + gold ring
-        20: { pattern: 'double', ...BALL_COLORS.orange },
-        24: { pattern: 'double', ...BALL_COLORS.purple },
-        27: { pattern: 'double', ...BALL_COLORS.maroon },
-        28: { pattern: 'double', ...BALL_COLORS.teal },
-        30: { pattern: 'double', ...BALL_COLORS.green },
-        32: { pattern: 'double', ...BALL_COLORS.blue },
-        36: { pattern: 'double', ...BALL_COLORS.red },
       };
 
       const FALLBACK_COLOR_LIST = [
         BALL_COLORS.blue, BALL_COLORS.red, BALL_COLORS.purple,
-        BALL_COLORS.orange, BALL_COLORS.green, BALL_COLORS.teal, BALL_COLORS.gold,
+        BALL_COLORS.orange, BALL_COLORS.green, BALL_COLORS.maroon, BALL_COLORS.gold,
       ];
 
       function getBilliardStyle(val) {
@@ -1977,7 +1971,7 @@
         }
         if (NUMBER_STYLE_MAP[val]) return NUMBER_STYLE_MAP[val];
         const col = FALLBACK_COLOR_LIST[Math.abs(val || 0) % FALLBACK_COLOR_LIST.length];
-        return { pattern: val >= 20 ? 'double' : val >= 9 ? 'stripe' : 'solid', ...col };
+        return { pattern: val >= 9 ? 'stripe' : 'solid', ...col };
       }
 
       function getPalette() {
@@ -2052,17 +2046,22 @@
       }
 
       function syncGimmickLegend() {
-        const items = [
-          { el: glPillX2El, lv: 2 },
-          { el: glPillWildEl, lv: 3 },
-        ];
-        for (const it of items) {
-          if (!it.el) continue;
-          const unlocked = scoreLevel >= it.lv;
-          it.el.classList.toggle('is-active', unlocked);
-          it.el.classList.toggle('is-locked', !unlocked);
-          const lvSpan = it.el.querySelector('.gl-lv');
-          if (lvSpan) lvSpan.classList.toggle('hidden', unlocked);
+        if (glPillX2El) {
+          const u2 = scoreLevel >= 2;
+          glPillX2El.classList.toggle('is-active', u2);
+          glPillX2El.classList.toggle('is-locked', !u2);
+          const lvSpan = glPillX2El.querySelector('.gl-lv');
+          if (lvSpan) lvSpan.classList.toggle('hidden', u2);
+        }
+        if (glPillPrimeEl) {
+          const uP = scoreLevel >= 2;
+          glPillPrimeEl.classList.toggle('is-active', uP);
+          glPillPrimeEl.classList.toggle('is-locked', !uP);
+          const lvSpan = glPillPrimeEl.querySelector('.gl-lv');
+          if (lvSpan) lvSpan.classList.toggle('hidden', uP);
+          if (glPrimeTextEl) {
+            glPrimeTextEl.textContent = scoreLevel >= 4 ? '増量中' : scoreLevel === 3 ? '11・13登場' : scoreLevel === 2 ? '11登場' : '孤立素数';
+          }
         }
       }
 
@@ -2083,9 +2082,10 @@
       }
 
       function nextScoreLevelTarget(lv) {
-        if (lv === 1) return 1500;
-        if (lv === 2) return 4000;
-        if (lv === 3) return 8000;
+        if (lv === 1) return 3000;
+        if (lv === 2) return 10000;
+        if (lv === 3) return 25000;
+        if (lv === 4) return 55000;
         return null;
       }
 
@@ -2098,7 +2098,6 @@
         visualSpecGrid = cloneSpecGrid(specBoard);
         score = 0;
         runStartHighScore = saveData.highScore || 0;
-        scoreMovesLeft = SCORE_START_MOVES;
         scoreLevel = 1;
         lastAnnouncedLv = 1;
         scoreTurnsPlayed = 0;
@@ -2112,7 +2111,7 @@
         resetJuice();
 
         stageOverlayEl.classList.add('hidden');
-        ritzSpeechEl.textContent = '20手スタート。隣り合う割り切れる2球をぶつけてみて（球をタップすると割れる先が見えるよ）。';
+        ritzSpeechEl.textContent = '動かせるペアがなくなるまで挑戦！ 3連鎖か3球消しで「白い★手球」が降ってくるよ。';
         updateHud();
         resizeCanvas();
       }
@@ -2122,12 +2121,15 @@
         bestScoreValEl.textContent = Math.max(saveData.highScore || 0, score).toLocaleString('ja-JP');
         const nextT = nextScoreLevelTarget(scoreLevel);
         const lvSub = nextT ? `次Lvまで ${Math.max(0, nextT - score).toLocaleString('ja-JP')}` : scoreLevelDesc(scoreLevel);
-        stageTitleEl.textContent = `スコアアタック Lv.${scoreLevel}（${lvSub}）`;
+        stageTitleEl.textContent = `サバイバル Lv.${scoreLevel}（${lvSub}）`;
         targetHitsValEl.textContent = String(primesClearedThisRun);
         chainReadoutEl.textContent = String(Math.max(liveChain, maxChainThisRun));
 
-        movesLeftTextEl.textContent = `${scoreMovesLeft} 手`;
-        movesPillEl.classList.toggle('is-zero', scoreMovesLeft <= 3);
+        const activeGrid = (mode === 'animating' && visualGrid.length) ? visualGrid : board;
+        const validPairs = activeGrid.length ? countDividePairs(activeGrid) : 0;
+        movesLeftTextEl.textContent = `${validPairs} 組`;
+        turnCountTextEl.textContent = String(scoreTurnsPlayed);
+        movesPillEl.classList.toggle('is-zero', validPairs <= 3);
         syncGimmickLegend();
 
         btnReset.disabled = mode === 'animating' || mode === 'celebrating';
@@ -2141,7 +2143,7 @@
           li.innerHTML = `<div style="font-size:18px;line-height:1;">${g.icon}</div><div><div class="guide-name">${g.name}</div><div class="guide-desc">${g.desc}</div></div>`;
           gimmickGuideListEl.appendChild(li);
         }
-        gimmickProgressEl.textContent = `Lv.1 〜 Lv.4`;
+        gimmickProgressEl.textContent = `Lv.1 〜 Lv.5`;
       }
 
       // =========================================================
@@ -2153,7 +2155,6 @@
 
       function executeSwap(x1, y1, x2, y2) {
         if (mode !== 'idle') return;
-        if (scoreMovesLeft <= 0) return;
         if (!canSwapPair(x1, y1, x2, y2)) {
           sound.playLocked();
           lockedBounce = { x: x2, y: y2, life: 0.24 };
@@ -2168,7 +2169,6 @@
         const res = simulateDivideTimeline(board, specBoard, x1, y1, x2, y2, score);
         if (!res) return;
 
-        scoreMovesLeft = Math.max(0, scoreMovesLeft - 1);
         scoreTurnsPlayed++;
 
         selectedCell = null;
@@ -2274,7 +2274,6 @@
           visualSpecGrid = cloneSpecGrid(ph.beforeSpecs);
           sound.playSwap();
         } else if (ph.kind === 'divide') {
-          // Immediately morph into quotient q at impact with crisp billiard clack
           visualGrid = cloneNumGrid(ph.afterGrid);
           visualSpecGrid = cloneSpecGrid(ph.afterSpecs);
           sound.playClack(1.04);
@@ -2307,7 +2306,6 @@
         const ph = activeTimeline[timelineIdx];
 
         if (ph.kind === 'collide') {
-          // If colliding directly into a pop (same number or ★ cue ball), fire crisp billiard clack right on contact
           const nextPh = activeTimeline[timelineIdx + 1];
           if (nextPh && nextPh.kind === 'pop') {
             sound.playClack(1.18);
@@ -2316,6 +2314,12 @@
           sound.playDrop();
           for (const d of ph.drops) {
             landingSquash.push({ x: d.x, y: d.toY, life: 0.13, maxLife: 0.13 });
+          }
+          if (ph.wildSpawned) {
+            sound.playBonusMove();
+            const wd = ph.drops.find((d) => d.val === -1 && d.isRefill);
+            spawnFloatText(wd ? wd.x : 2.5, wd ? Math.max(0.6, wd.toY) : 1.0, '★手球 出現!', '#FDE68A', true);
+            if (wd) spawnRing(wd.x, wd.toY, '#CFA032', 1.3, 0.3);
           }
         } else if (ph.kind === 'pop') {
           bumpCombo(ph.chain);
@@ -2407,15 +2411,12 @@
             dirtySave = true;
           }
           if (dirtySave) persistSave();
-
-          if (pendingResult.bonusMoves > 0) {
-            scoreMovesLeft = Math.min(SCORE_MAX_MOVES, scoreMovesLeft + pendingResult.bonusMoves);
-            sound.playBonusMove();
-            spawnFloatText(2.5, 2.0, `+${pendingResult.bonusMoves}手 BONUS!`, '#A7F3D0', true);
-          }
         }
 
-        if (scoreMovesLeft <= 0) {
+        const validPairs = countDividePairs(board);
+
+        // Survival Game Over when zero valid pairs remain
+        if (validPairs === 0) {
           const isNewRecord = score > runStartHighScore;
           if (score > (saveData.highScore || 0)) saveData.highScore = score;
           if (maxChainThisRun > (saveData.bestScoreChain || 0)) saveData.bestScoreChain = maxChainThisRun;
@@ -2423,38 +2424,32 @@
           persistSave();
 
           mode = 'celebrating';
-          celebrateTimer = 0.55;
-          ritzMood = isNewRecord ? 'clear' : 'thinking';
+          celebrateTimer = 0.6;
+          ritzMood = isNewRecord ? 'clear' : 'oops';
           if (isNewRecord) {
             sound.playClear();
             triggerFlash('#FEF3C7', 0.11);
             spawnConfettiBurst(30);
-            ritzSpeechEl.textContent = `ハイスコア更新！ ${score.toLocaleString('ja-JP')} 点だったよ。`;
+            ritzSpeechEl.textContent = `動かせるペアが0組！ ハイスコア更新の ${score.toLocaleString('ja-JP')} 点（${scoreTurnsPlayed}手）だったよ。`;
           } else {
-            sound.playClear();
-            ritzSpeechEl.textContent = `お疲れさま。合計 ${score.toLocaleString('ja-JP')} 点（素数ペア ${primesClearedThisRun}回）だったよ。`;
+            sound.playFail();
+            ritzSpeechEl.textContent = `動かせるペアがなくなったよ。${scoreTurnsPlayed}手生き残って ${score.toLocaleString('ja-JP')} 点だったよ。`;
           }
           pendingResult = { isNewRecord };
           updateHud();
           return;
         }
 
-        // Defensive deadlock guard
-        if (!hasAnyDivideMove(board)) {
-          const fresh = generateDivideStartState();
-          board = fresh.grid;
-          specBoard = fresh.specs;
-          visualGrid = cloneNumGrid(board);
-          visualSpecGrid = cloneSpecGrid(specBoard);
-          ritzSpeechEl.textContent = '割り切れるペアがなくなったから、テーブルの球を並べ直したよ。';
-        } else if (scoreLevel > lastAnnouncedLv) {
+        if (scoreLevel > lastAnnouncedLv) {
           lastAnnouncedLv = scoreLevel;
           ritzSpeechEl.textContent = levelUnlockSpeech(scoreLevel);
-        } else if (pendingResult && pendingResult.bonusMoves > 0) {
-          const why = pendingResult.triplesThisTurn > 0 ? '3球同時消去＆連鎖' : `${pendingResult.chains}連鎖`;
-          ritzSpeechEl.textContent = `${why}ボーナスで残り手数 +${pendingResult.bonusMoves}！`;
+        } else if (pendingResult && pendingResult.wildRewarded) {
+          const why = pendingResult.triplesThisTurn > 0 ? '3球同時消去' : `${pendingResult.chains}連鎖`;
+          ritzSpeechEl.textContent = `${why}のご褒美で「白い★手球」が降ってきたよ！ 孤立した球の救出に使おう。`;
+        } else if (validPairs <= 2) {
+          ritzSpeechEl.textContent = `ピンチ！ 動かせるペアが残り ${validPairs} 組だよ。同数ペアや★手球で盤面を広げよう！`;
         } else if (pendingResult && pendingResult.chains >= 2) {
-          ritzSpeechEl.textContent = `${pendingResult.chains}連鎖で +${pendingResult.totalGained.toLocaleString('ja-JP')} 点。次も連鎖を狙ってみよう。`;
+          ritzSpeechEl.textContent = `${pendingResult.chains}連鎖で +${pendingResult.totalGained.toLocaleString('ja-JP')} 点。3連鎖か3球消しで★手球が降るよ。`;
         } else if (pendingResult && pendingResult.totalGained > 0) {
           ritzSpeechEl.textContent = `+${pendingResult.totalGained.toLocaleString('ja-JP')} 点。商が隣と同じ数になる割り算を探すと連鎖するよ。`;
         }
@@ -2467,8 +2462,8 @@
       function showOverlay(opts) {
         stageOverlayEl.classList.remove('hidden');
         overlayEmojiEl.textContent = opts.isNewRecord ? '🏆' : '🎱';
-        overlayTitleEl.textContent = opts.isNewRecord ? 'NEW HIGH SCORE!' : 'FINISH!';
-        overlayDescEl.textContent = `到達 Lv.${scoreLevel}・素数ペア ${primesClearedThisRun} 回（${scoreTurnsPlayed} 手プレイ）`;
+        overlayTitleEl.textContent = opts.isNewRecord ? 'NEW HIGH SCORE!' : 'NO MORE MOVES!';
+        overlayDescEl.textContent = `到達 Lv.${scoreLevel}・${scoreTurnsPlayed} 手生存・素数ペア ${primesClearedThisRun} 回`;
         overlayStat1Label.textContent = 'SCORE';
         overlayStat2Label.textContent = 'MAX CHAIN';
         overlayChainEl.textContent = `${score.toLocaleString('ja-JP')}`;
