@@ -135,20 +135,20 @@
     .menu-cards {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .menu-card {
       width: 100%;
       text-align: left;
-      padding: 15px 16px;
-      border-radius: 16px;
+      padding: 13px 15px;
+      border-radius: 15px;
       border: 1px solid var(--line);
       background: var(--surface);
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
     .menu-card:hover { background: var(--surface-2); }
 
@@ -156,9 +156,22 @@
       background: var(--primary);
       color: var(--primary-ink);
       border-color: var(--primary);
-      padding: 18px 16px;
+      padding: 14px 15px;
     }
     .menu-card.is-primary:hover { background: var(--primary-hover); }
+
+    .menu-card.is-diag {
+      border-color: rgba(185, 123, 20, 0.55);
+      background: var(--surface);
+    }
+    .menu-card.is-diag .menu-badge {
+      background: rgba(185, 123, 20, 0.16);
+      color: #9A640A;
+    }
+    html.dark .menu-card.is-diag .menu-badge {
+      background: rgba(232, 184, 74, 0.2);
+      color: #F6D887;
+    }
 
     .menu-card-head {
       display: flex;
@@ -813,14 +826,27 @@
     <div class="menu-cards">
       <button id="btnStartScore" type="button" class="press menu-card is-primary">
         <div class="menu-card-head">
-          <span class="menu-card-title">▶ スコアアタックをはじめる</span>
-          <span class="menu-badge">6×6・2〜15サバイバル</span>
+          <span class="menu-card-title">▶ 4方向モード（6×6 標準）</span>
+          <span class="menu-badge">2〜15 サバイバル</span>
         </div>
-        <p class="menu-card-desc">手数制限なし・動かせるペアがなくなるまで続く6×6サバイバル。割り切れる2球をぶつけて割り算！ 同じ数を消すと隣の倍数まで衝撃波で一斉カットされ、爽快なドミノ大連鎖が起きます。</p>
+        <p class="menu-card-desc">縦横4方向の本格サバイバル。同数消しの割り算波及＆3連鎖で★全消し手球が出現します。</p>
         <div class="menu-card-stats">
           <span>BEST <span id="menuBestScore">0</span></span>
           <span>MAX <span id="menuBestChain">0</span> 連鎖</span>
-          <span>素数ペア最高 <span id="menuBestTargets">0</span> 回</span>
+          <span>素数ペア <span id="menuBestTargets">0</span></span>
+        </div>
+      </button>
+
+      <button id="btnStartDiag" type="button" class="press menu-card is-diag">
+        <div class="menu-card-head">
+          <span class="menu-card-title">▶ 斜めありモード（5×5・8方向）</span>
+          <span class="menu-badge">8方向 爆連鎖</span>
+        </div>
+        <p class="menu-card-desc">縦横＋斜めの8方向ショット＆8方向波及で大連鎖！ 高Lvで孤立素数「17・19・23」も参戦します。</p>
+        <div class="menu-card-stats">
+          <span>BEST <span id="menuDiagBestScore">0</span></span>
+          <span>MAX <span id="menuDiagBestChain">0</span> 連鎖</span>
+          <span>素数ペア <span id="menuDiagBestTargets">0</span></span>
         </div>
       </button>
 
@@ -828,7 +854,7 @@
         <div class="menu-gm-item">
           <span class="gl-tag gl-wild">★</span>
           <span class="menu-gm-name">全消し手球</span>
-          <span class="menu-gm-sub">3連鎖・3球で出現</span>
+          <span class="menu-gm-sub">大連鎖で同番一掃</span>
         </div>
         <div class="menu-gm-item">
           <span class="gl-tag gl-x2">×2</span>
@@ -850,7 +876,7 @@
     </div>
   </section>
 
-  <!-- Main Gameplay Screen (6x6 Divide Billiards Board) -->
+  <!-- Main Gameplay Screen (Divide Billiards Board) -->
   <div id="gameScreen" class="shell is-score hidden">
     <!-- Compact Single-Row Top Bar -->
     <header class="topbar">
@@ -878,7 +904,7 @@
         <div class="ritz-title-row">
           <h1 id="stageTitle" class="stage-name">サバイバル Lv.1（次Lvまで 5,000）</h1>
           <div class="mini-stats">
-            <span id="targetSumBadge" class="target-sum-badge" title="素数ペア（2・3・5・7・11・13）を消した回数">素数 <b id="targetHitsVal">0</b></span>
+            <span id="targetSumBadge" class="target-sum-badge" title="素数ペアを消した回数">素数 <b id="targetHitsVal">0</b></span>
             <span title="最大連鎖"><span class="dim">CHAIN</span> <span id="chainReadout">0</span></span>
           </div>
         </div>
@@ -886,7 +912,7 @@
       </div>
     </div>
 
-    <!-- Main 6x6 Billiard Table -->
+    <!-- Main Billiard Table -->
     <main class="board-wrap">
       <canvas id="gameCanvas"></canvas>
 
@@ -932,10 +958,10 @@
 
     <!-- Always-Visible Interactive Gimmick Legend Bar -->
     <div id="gimmickLegend" class="gimmick-legend" aria-label="ルール早見（タップで詳細ルールを開く）">
-      <button type="button" class="gl-pill is-active" data-guide="wave"><span class="gl-tag gl-goal">波及</span><span>同数消しで隣倍数÷</span></button>
-      <button type="button" id="glPillWild" class="gl-pill is-active" data-guide="wild"><span class="gl-tag gl-wild">★</span><span>3連鎖/3球で同番全消</span></button>
+      <button type="button" class="gl-pill is-active" data-guide="wave"><span class="gl-tag gl-goal">波及</span><span id="glWaveText">同数消しで隣倍数÷</span></button>
+      <button type="button" id="glPillWild" class="gl-pill is-active" data-guide="wild"><span class="gl-tag gl-wild">★</span><span id="glWildText">3連鎖/3球で同番全消</span></button>
       <button type="button" id="glPillX2" class="gl-pill is-locked" data-guide="x2"><span class="gl-tag gl-x2">×2</span><span>得点2倍</span><span class="gl-lv">Lv.2</span></button>
-      <button type="button" id="glPillPrime" class="gl-pill is-locked" data-guide="prime"><span class="gl-tag gl-neg">11・13</span><span id="glPrimeText">孤立素数</span><span class="gl-lv">Lv.2</span></button>
+      <button type="button" id="glPillPrime" class="gl-pill is-locked" data-guide="prime"><span id="glPrimeTag" class="gl-tag gl-neg">11・13</span><span id="glPrimeText">孤立素数</span><span class="gl-lv">Lv.2</span></button>
     </div>
   </div>
 
@@ -943,13 +969,13 @@
   <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="あそびかた・ギミック図鑑">
     <div class="modal-sheet pop">
       <div class="modal-head">
-        <h2>あそびかた ＆ 球の種類</h2>
+        <h2>あそびかた ＆ モード比較</h2>
         <button id="btnCloseHelp" type="button" class="press modal-close" aria-label="閉じる">✕</button>
       </div>
       <ol class="help-steps">
-        <li><b>1.</b><span>上下左右に隣り合う<b>割り切れる2球</b>をドラッグ（またはタップ）でぶつけます（例：<b>12</b> と <b>4</b> → <b>3</b>）。登場する数字は本物のビリヤードと同じ <b>2〜15番球</b> です。</span></li>
-        <li><b>2.</b><span><b>同じ数字どうし</b>（例：3 と 3）を消すと<b>割り算ショックウェーブ</b>が発生！ 隣にいる倍数（6・9・12・15）も一斉に ÷3 カットされ、そのままドミノ大連鎖につながります。</span></li>
-        <li><b>3.</b><span><b>3連鎖以上</b>または<b>3球同時消去</b>で、ぶつけた数字を<b>盤面からすべて一斉消去</b>できる<b>白い★手球</b>が出現！ 動かせるペアが0組になるまでハイスコアを目指そう。</span></li>
+        <li><b>1.</b><span>隣り合う<b>割り切れる2球</b>をドラッグ（またはタップ）でぶつけます（例：<b>12</b> と <b>4</b> → <b>3</b>）。<b>4方向モード（6×6）</b>は縦横のみ、<b>斜めありモード（5×5）</b>は斜めを含む全8方向にぶつけられます。</span></li>
+        <li><b>2.</b><span><b>同じ数字どうし</b>（例：3 と 3）を消すと<b>割り算ショックウェーブ</b>が発生！ 周囲の倍数（6・9・12・15）も一斉に ÷3 カットされ、そのままドミノ大連鎖につながります。</span></li>
+        <li><b>3.</b><span>大連鎖（4方向は3連鎖/3球・斜めありは4連鎖/4球）で、ぶつけた数字を<b>盤面からすべて一斉消去</b>できる<b>白い★手球</b>が出現！ 動かせるペアが0組になるまでハイスコアを目指そう。</span></li>
       </ol>
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding-top:4px;border-top:1px solid var(--line);">
         <span>ビリヤード球の種類とレベル進行</span>
@@ -964,29 +990,52 @@
       'use strict';
 
       // =========================================================
-      // 1. DIVIDE BILLIARDS GUIDE & CORE CONSTANTS (6x6)
+      // 1. DIVIDE BILLIARDS GUIDE & CORE CONSTANTS (6x6 4-dir / 5x5 8-dir)
       // =========================================================
-      const GRID_W = 6, GRID_H = 6;
+      let GRID_W = 6, GRID_H = 6;
+      let gameMode = 'normal'; // 'normal' (6x6, 4-dir) | 'diag' (5x5, 8-dir)
+
+      const DIRS_4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      const DIRS_8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+      const HALF_DIRS_4 = [[1, 0], [0, 1]];
+      const HALF_DIRS_8 = [[1, 0], [0, 1], [1, 1], [-1, 1]];
+
+      function activeDirs() { return gameMode === 'diag' ? DIRS_8 : DIRS_4; }
+      function activeHalfDirs() { return gameMode === 'diag' ? HALF_DIRS_8 : HALF_DIRS_4; }
+      function isAdjacentCell(x1, y1, x2, y2) {
+        const dx = Math.abs(x1 - x2), dy = Math.abs(y1 - y2);
+        if (dx === 0 && dy === 0) return false;
+        return gameMode === 'diag' ? (dx <= 1 && dy <= 1) : (dx + dy === 1);
+      }
 
       const GIMMICK_GUIDE = [
-        { lv: 1, icon: '🌊', name: '割り算ショックウェーブ（同数消しで波及）', desc: '同じ数字（例：3 と 3）を消すと、上下左右に隣接する倍数（6・9・12・15）も一斉に ÷3 カット！ そこからドミノ大連鎖が起きます。' },
-        { lv: 1, icon: '★', name: '白い★全消し手球（3連鎖・3球消し報酬）', desc: 'ぶつけた数字を盤面じゅうから一斉ポケットする必殺球（盤面最大1球）。孤立した11や13をまとめて一掃できます！' },
+        { lv: 1, icon: '🌊', name: '割り算ショックウェーブ（同数消しで波及）', desc: '同じ数字（例：3 と 3）を消すと、周囲の倍数（6・9・12・15）も一斉に ÷3 カット！ 斜めありモードでは斜めの倍数にも波及します。' },
+        { lv: 1, icon: '★', name: '白い★全消し手球（大連鎖報酬）', desc: '4方向は3連鎖/3球、斜めありは4連鎖/4球で出現（盤面最大1球）。ぶつけた数字を盤面じゅうから一斉ポケットします！' },
         { lv: 2, icon: '✖️', name: '×2 ボーナス球（Lv.2〜）', desc: '右上に「×2」が付いた球。割り算しても商に×2が引き継がれ、消去まで得点が2倍（2球合体なら4倍）！' },
-        { lv: 2, icon: '🔴', name: '11番球・13番球（孤立素数 / Lv.2・3〜）', desc: '2〜15の中に倍数を持たない素数球。ショックウェーブでも割れないため、同数ペアか★全消し手球でさばこう！' },
+        { lv: 2, icon: '🔴', name: '孤立素数（4方向: 11・13 / 斜めあり: 11〜23）', desc: '盤面内に倍数を持たない素数球。ショックウェーブでも割れないため、同数ペアか★全消し手球でさばこう！' },
       ];
 
       // =========================================================
-      // 2. DIVIDE BILLIARDS ENGINE (6x6, 2-15 SHOCKWAVE SURVIVAL)
+      // 2. DIVIDE BILLIARDS ENGINE (SHOCKWAVE SURVIVAL)
       // =========================================================
-      const PRIME_SET = new Set([2, 3, 5, 7, 11, 13]);
+      const PRIME_SET = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23]);
 
-      // Authentic billiard 2..15 pools with progressive isolated-prime (11, 13) pressure
+      // 4-dir (6x6) authentic billiard 2..15 pools
       const LEVEL_POOLS = {
         1: [2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 12, 12, 14, 14, 15, 15],
         2: [2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 11, 12, 12, 14, 15],
         3: [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 11, 11, 12, 13, 13, 13, 14, 15],
         4: [2, 3, 4, 5, 6, 7, 7, 8, 9, 10, 11, 11, 11, 11, 12, 13, 13, 13, 13, 14, 15],
         5: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 11, 11, 11, 12, 13, 13, 13, 13, 13, 14, 15],
+      };
+
+      // 8-dir Diagonal Mode (5x5) pools — adds 17, 19, 23 isolated primes at Lv.2-5 for balanced explosive survival
+      const LEVEL_POOLS_DIAG = {
+        1: [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 12, 14, 15],
+        2: [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 12, 14, 15, 11, 11, 13, 17],
+        3: [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9, 10, 12, 14, 15, 11, 11, 13, 13, 17, 19],
+        4: [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 9, 10, 12, 14, 15, 11, 11, 13, 13, 17, 17, 19, 23],
+        5: [2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 9, 10, 12, 14, 15, 11, 11, 13, 13, 17, 17, 19, 19, 23, 23],
       };
 
       function isPrimeNum(n) { return PRIME_SET.has(n); }
@@ -997,7 +1046,8 @@
       }
 
       function randBallVal(level) {
-        const pool = LEVEL_POOLS[Math.max(1, Math.min(5, level || 1))] || LEVEL_POOLS[1];
+        const table = gameMode === 'diag' ? LEVEL_POOLS_DIAG : LEVEL_POOLS;
+        const pool = table[Math.max(1, Math.min(5, level || 1))] || table[1];
         return pool[Math.floor(Math.random() * pool.length)];
       }
 
@@ -1013,13 +1063,14 @@
         const h = g.length, w = g[0].length;
         if (x1 < 0 || x1 >= w || y1 < 0 || y1 >= h) return false;
         if (x2 < 0 || x2 >= w || y2 < 0 || y2 >= h) return false;
-        if (Math.abs(x1 - x2) + Math.abs(y1 - y2) !== 1) return false;
+        if (!isAdjacentCell(x1, y1, x2, y2)) return false;
         return canDivideVals(g[y1][x1], g[y2][x2]);
       }
 
       function previewDivideMove(g, x1, y1, x2, y2) {
         if (!canDivideCells(g, x1, y1, x2, y2)) return null;
         const a = g[y1][x1], b = g[y2][x2];
+        const dirs = activeDirs();
         if (a === -1 || b === -1) {
           const target = a === -1 ? b : a;
           let cnt = 0;
@@ -1038,11 +1089,10 @@
           };
         }
         if (a === b) {
-          // Count adjacent multiples that will be split by the Division Shockwave!
           const seen = new Set([`${x1},${y1}`, `${x2},${y2}`]);
           let waveCount = 0;
           for (const [cx, cy] of [[x1, y1], [x2, y2]]) {
-            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            for (const [dx, dy] of dirs) {
               const nx = cx + dx, ny = cy + dy, k = `${nx},${ny}`;
               if (nx < 0 || nx >= GRID_W || ny < 0 || ny >= GRID_H || seen.has(k)) continue;
               const nv = g[ny][nx];
@@ -1062,7 +1112,7 @@
         const hi = Math.max(a, b), lo = Math.min(a, b);
         const q = hi / lo;
         let willChain = false;
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        for (const [dx, dy] of dirs) {
           const nx = x2 + dx, ny = y2 + dy;
           if (nx === x1 && ny === y1) continue;
           if (nx < 0 || nx >= GRID_W || ny < 0 || ny >= GRID_H) continue;
@@ -1076,10 +1126,12 @@
 
       function countDividePairs(g) {
         let pairs = 0;
+        const halfDirs = activeHalfDirs();
         for (let y = 0; y < GRID_H; y++) {
           for (let x = 0; x < GRID_W; x++) {
-            if (x + 1 < GRID_W && canDivideCells(g, x, y, x + 1, y)) pairs++;
-            if (y + 1 < GRID_H && canDivideCells(g, x, y, x, y + 1)) pairs++;
+            for (const [dx, dy] of halfDirs) {
+              if (canDivideCells(g, x, y, x + dx, y + dy)) pairs++;
+            }
           }
         }
         return pairs;
@@ -1101,6 +1153,7 @@
       }
 
       function generateDivideStartState() {
+        const minPairs = gameMode === 'diag' ? 14 : 12;
         for (let attempt = 0; attempt < 30; attempt++) {
           const g = Array.from({ length: GRID_H }, () => Array(GRID_W).fill(0));
           for (let y = 0; y < GRID_H; y++) {
@@ -1108,15 +1161,19 @@
               const banned = new Set();
               if (x > 0) banned.add(g[y][x - 1]);
               if (y > 0) banned.add(g[y - 1][x]);
+              if (gameMode === 'diag') {
+                if (x > 0 && y > 0) banned.add(g[y - 1][x - 1]);
+                if (x + 1 < GRID_W && y > 0) banned.add(g[y - 1][x + 1]);
+              }
               let val = randBallVal(1);
-              for (let tries = 0; tries < 12; tries++) {
+              for (let tries = 0; tries < 14; tries++) {
                 const cand = randBallVal(1);
                 if (!banned.has(cand)) { val = cand; break; }
               }
               g[y][x] = val;
             }
           }
-          if (countDividePairs(g) >= 12) return { grid: g, specs: createEmptySpecGrid() };
+          if (countDividePairs(g) >= minPairs) return { grid: g, specs: createEmptySpecGrid() };
         }
         const g = Array.from({ length: GRID_H }, (_, y) =>
           Array.from({ length: GRID_W }, (_, x) => [2, 6, 3, 12, 4, 8][(x + y * 2) % 6])
@@ -1149,6 +1206,7 @@
       function refillDivideBoard(g, sg, level, forcedUnlockLv = 0, rewardWild = false) {
         const drops = [];
         const counts = countDivideSpecials(g, sg);
+        const dirs = activeDirs();
         let forcedUsed = false;
         let wildSpawned = false;
 
@@ -1162,9 +1220,12 @@
 
           for (let y = emptyCount - 1; y >= 0; y--) {
             const banned = new Set();
-            if (y + 1 < GRID_H && g[y + 1][x] > 0) banned.add(g[y + 1][x]);
-            if (x > 0 && g[y][x - 1] > 0) banned.add(g[y][x - 1]);
-            if (x + 1 < GRID_W && g[y][x + 1] > 0) banned.add(g[y][x + 1]);
+            for (const [dx, dy] of dirs) {
+              const nx = x + dx, ny = y + dy;
+              if (nx >= 0 && nx < GRID_W && ny >= 0 && ny < GRID_H && g[ny][nx] > 0) {
+                banned.add(g[ny][nx]);
+              }
+            }
 
             let val = randBallVal(level);
             for (let t = 0; t < 12; t++) {
@@ -1182,7 +1243,10 @@
               counts.x2++;
               forcedUsed = true;
             } else if (!forcedUsed && forcedUnlockLv === 3) {
-              val = 13;
+              val = gameMode === 'diag' ? 19 : 13;
+              forcedUsed = true;
+            } else if (!forcedUsed && forcedUnlockLv === 4 && gameMode === 'diag') {
+              val = 23;
               forcedUsed = true;
             } else if (level >= 2 && Math.random() < 0.11 && counts.x2 < 4) {
               spec = 'x2';
@@ -1200,13 +1264,14 @@
       function floodSameNumber(g, startX, startY) {
         const val = g[startY][startX];
         if (!val || val <= 0) return [];
+        const dirs = activeDirs();
         const seen = new Set([`${startX},${startY}`]);
         const q = [[startX, startY]];
         const cells = [];
         while (q.length > 0) {
           const [cx, cy] = q.shift();
           cells.push({ x: cx, y: cy, val });
-          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          for (const [dx, dy] of dirs) {
             const nx = cx + dx, ny = cy + dy;
             if (nx < 0 || nx >= GRID_W || ny < 0 || ny >= GRID_H) continue;
             const key = `${nx},${ny}`;
@@ -1221,6 +1286,13 @@
       }
 
       function calcScoreLevel(sc) {
+        if (gameMode === 'diag') {
+          if (sc >= 1000000) return 5;
+          if (sc >= 400000) return 4;
+          if (sc >= 120000) return 3;
+          if (sc >= 30000) return 2;
+          return 1;
+        }
         if (sc >= 120000) return 5;
         if (sc >= 50000) return 4;
         if (sc >= 18000) return 3;
@@ -1229,6 +1301,13 @@
       }
 
       function scoreLevelDesc(lv) {
+        if (gameMode === 'diag') {
+          if (lv === 1) return '8方向 2〜15';
+          if (lv === 2) return '11・13・17＆×2';
+          if (lv === 3) return '19登場';
+          if (lv === 4) return '23登場';
+          return '極限8方向';
+        }
         if (lv === 1) return '2〜15（11・13なし）';
         if (lv === 2) return '11＆×2登場';
         if (lv === 3) return '13登場';
@@ -1237,6 +1316,13 @@
       }
 
       function levelUnlockSpeech(lv) {
+        if (gameMode === 'diag') {
+          if (lv === 2) return 'Lv.2！ 孤立素数「11・13・17」と「×2球」が登場したよ。4連鎖で★全消し手球を呼ぼう！';
+          if (lv === 3) return 'Lv.3！ 孤立素数「19番球」が参戦！ 斜め波及の大連鎖でさばこう。';
+          if (lv === 4) return 'Lv.4！ 孤立素数「23番球」解禁！ ★全消し手球でまとめて一掃しよう！';
+          if (lv === 5) return 'Lv.5 極限8方向！ 素数球が増量するよ、どこまで伸ばせるかな！';
+          return '';
+        }
         if (lv === 2) return 'Lv.2！ 孤立素数「11」と「×2球」が登場したよ。3連鎖で★全消し手球を呼べるよ！';
         if (lv === 3) return 'Lv.3！ 孤立素数「13」が解禁。波及大連鎖で★手球をためてまとめて一掃しよう！';
         if (lv === 4) return 'Lv.4！ 11・13の出現率がアップ。波及と★全消しで盤面を切り開こう！';
@@ -1250,6 +1336,8 @@
         const sg = cloneSpecGrid(origSpecs);
         const valA = g[y1][x1], valB = g[y2][x2];
         const specA = sg[y1][x1], specB = sg[y2][x2];
+        const dirs = activeDirs();
+        const wildThreshold = gameMode === 'diag' ? 4 : 3;
 
         const timeline = [];
         let chains = 0;
@@ -1269,7 +1357,7 @@
           if (lv > prevLevel) { pendingUnlockLv = lv; prevLevel = lv; }
         }
 
-        // Division Shockwave: clearing identical N balls divides adjacent multiples of N!
+        // Division Shockwave: clearing identical N balls divides adjacent multiples of N (4-dir or 8-dir)!
         function runDivisionWave(waveSources) {
           const hits = [];
           const seen = new Set();
@@ -1282,7 +1370,7 @@
             const div = src.val;
             if (!div || div <= 1) continue;
             for (const c of src.cells) {
-              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              for (const [dx, dy] of dirs) {
                 const nx = c.x + dx, ny = c.y + dy, k = `${nx},${ny}`;
                 if (nx < 0 || nx >= GRID_W || ny < 0 || ny >= GRID_H || seen.has(k)) continue;
                 const nv = g[ny][nx];
@@ -1291,7 +1379,6 @@
                   const q = nv / div;
                   const mult2 = sg[ny][nx] === 'x2' ? 2 : 1;
                   g[ny][nx] = q;
-                  // ×2 stays on the quotient ball!
                   const pts = (160 + nv * 14) * cMult * mult2;
                   wavePts += pts;
                   hits.push({
@@ -1345,7 +1432,7 @@
 
             anyPopped = true;
             chains++;
-            if (chains >= 3 && !wildRewarded) rewardWildQueued = true;
+            if (chains >= wildThreshold && !wildRewarded) rewardWildQueued = true;
 
             const beforePop = cloneNumGrid(g);
             const beforePopSpecs = cloneSpecGrid(sg);
@@ -1366,7 +1453,7 @@
               }
               waveSources.push({ val, cells: cl });
               const isPrime = isPrimeNum(val);
-              const isBig = cl.length >= 3;
+              const isBig = cl.length >= wildThreshold;
               if (isPrime) primesCleared++;
               if (isBig) {
                 bigClearsThisTurn++;
@@ -1423,7 +1510,7 @@
         let initialSeedCells = [];
 
         if (valA === -1 || valB === -1) {
-          // ★ CUE BALL TABLE BREAK: pocket ALL matching target numbers across the entire 6x6 table!
+          // ★ CUE BALL TABLE BREAK: pocket ALL matching target numbers across the entire table!
           const targetVal = valA === -1 ? valB : valA;
           const beforePop = cloneNumGrid(g);
           const beforePopSpecs = cloneSpecGrid(sg);
@@ -1480,7 +1567,6 @@
             afterSpecs: cloneSpecGrid(sg),
           });
         } else if (valA === valB) {
-          // Instant Equal Pair Vanish + Immediate Division Shockwave!
           const beforePop = cloneNumGrid(g);
           const beforePopSpecs = cloneSpecGrid(sg);
           g[y1][x1] = 0; g[y2][x2] = 0;
@@ -1513,7 +1599,6 @@
 
           initialSeedCells = runDivisionWave([{ val: valA, cells: pairCells }]);
         } else {
-          // Clean Division: merge into quotient q at (x2, y2)!
           const hi = Math.max(valA, valB), lo = Math.min(valA, valB);
           const q = hi / lo;
           const beforeDiv = cloneNumGrid(g);
@@ -1544,12 +1629,10 @@
           initialSeedCells = [{ x: x2, y: y2 }];
         }
 
-        // Resolve any pre-gravity quotient/shockwave cascades!
         if (initialSeedCells.length > 0) {
           resolveCascades(initialSeedCells);
         }
 
-        // Gravity + Refill + Gravity-Drop Cascade Loop
         let safety = 0;
         while (safety < 18) {
           safety++;
@@ -1959,7 +2042,10 @@
       // 4. STATE & PERSISTENCE
       // =========================================================
       const STORAGE_KEY = 'ritz_divide_billiards_v2';
-      let saveData = { highScore: 0, bestScoreChain: 0, bestPrimeClears: 0 };
+      let saveData = {
+        highScore: 0, bestScoreChain: 0, bestPrimeClears: 0,
+        diagHighScore: 0, diagBestChain: 0, diagBestPrimeClears: 0,
+      };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -1970,12 +2056,31 @@
               highScore: p.highScore || 0,
               bestScoreChain: p.bestScoreChain || 0,
               bestPrimeClears: p.bestPrimeClears || 0,
+              diagHighScore: p.diagHighScore || 0,
+              diagBestChain: p.diagBestChain || 0,
+              diagBestPrimeClears: p.diagBestPrimeClears || 0,
             };
           }
         }
       } catch (_) {}
       function persistSave() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData)); } catch (_) {}
+      }
+      function getModeBestScore() {
+        return gameMode === 'diag' ? (saveData.diagHighScore || 0) : (saveData.highScore || 0);
+      }
+      function recordModeStats() {
+        let dirty = false;
+        if (gameMode === 'diag') {
+          if (score > (saveData.diagHighScore || 0)) { saveData.diagHighScore = score; dirty = true; }
+          if (maxChainThisRun > (saveData.diagBestChain || 0)) { saveData.diagBestChain = maxChainThisRun; dirty = true; }
+          if (primesClearedThisRun > (saveData.diagBestPrimeClears || 0)) { saveData.diagBestPrimeClears = primesClearedThisRun; dirty = true; }
+        } else {
+          if (score > (saveData.highScore || 0)) { saveData.highScore = score; dirty = true; }
+          if (maxChainThisRun > (saveData.bestScoreChain || 0)) { saveData.bestScoreChain = maxChainThisRun; dirty = true; }
+          if (primesClearedThisRun > (saveData.bestPrimeClears || 0)) { saveData.bestPrimeClears = primesClearedThisRun; dirty = true; }
+        }
+        if (dirty) persistSave();
       }
 
       let screen = 'menu'; // 'menu' | 'game'
@@ -2026,9 +2131,13 @@
       const menuRitzCanvas = document.getElementById('menuRitzCanvas');
       const mCtx = menuRitzCanvas.getContext('2d');
       const btnStartScore = document.getElementById('btnStartScore');
+      const btnStartDiag = document.getElementById('btnStartDiag');
       const menuBestScoreEl = document.getElementById('menuBestScore');
       const menuBestChainEl = document.getElementById('menuBestChain');
       const menuBestTargetsEl = document.getElementById('menuBestTargets');
+      const menuDiagBestScoreEl = document.getElementById('menuDiagBestScore');
+      const menuDiagBestChainEl = document.getElementById('menuDiagBestChain');
+      const menuDiagBestTargetsEl = document.getElementById('menuDiagBestTargets');
       const btnMenuMute = document.getElementById('btnMenuMute');
       const btnMenuHelp = document.getElementById('btnMenuHelp');
       const btnMenuTheme = document.getElementById('btnMenuTheme');
@@ -2057,8 +2166,11 @@
       const turnCountTextEl = document.getElementById('turnCountText');
       const btnReset = document.getElementById('btnReset');
       const gimmickLegendEl = document.getElementById('gimmickLegend');
+      const glWaveTextEl = document.getElementById('glWaveText');
+      const glWildTextEl = document.getElementById('glWildText');
       const glPillX2El = document.getElementById('glPillX2');
       const glPillPrimeEl = document.getElementById('glPillPrime');
+      const glPrimeTagEl = document.getElementById('glPrimeTag');
       const glPrimeTextEl = document.getElementById('glPrimeText');
 
       const stageOverlayEl = document.getElementById('stageOverlay');
@@ -2112,7 +2224,7 @@
         }
       }
 
-      // Authentic calm satin-matte billiard ball styles (Solids 2-8, Stripes 9-15, ★ Cue Ball)
+      // Authentic calm satin-matte billiard ball styles (Solids 2-8, Stripes 9-15, Diag High Primes 17/19/23, ★ Cue Ball)
       const BALL_COLORS = {
         blue:     { main: '#3B77B6', top: '#5B96D0', bot: '#28588E', border: '#224C7A', glow: '#EBF4FC' },
         red:      { main: '#C4535A', top: '#DB7379', bot: '#99373E', border: '#822C33', glow: '#FCEEEF' },
@@ -2122,6 +2234,9 @@
         maroon:   { main: '#944352', top: '#B1606E', bot: '#6E2C39', border: '#5A212C', glow: '#F9EEF0' },
         charcoal: { main: '#353E48', top: '#525E6C', bot: '#20262D', border: '#181C22', glow: '#EDF1F5' },
         gold:     { main: '#CFA032', top: '#E3BA54', bot: '#A57C1C', border: '#8A6614', glow: '#FCF8EB' },
+        indigo:   { main: '#52639B', top: '#7182B8', bot: '#39487A', border: '#2B3762', glow: '#EFF1F9' },
+        teal:     { main: '#2F828E', top: '#4EA0AC', bot: '#1E626C', border: '#184F57', glow: '#EBF7F9' },
+        coral:    { main: '#C76554', top: '#DD8474', bot: '#9E4738', border: '#82392C', glow: '#FBF0EE' },
       };
 
       const NUMBER_STYLE_MAP = {
@@ -2141,6 +2256,10 @@
         13: { pattern: 'stripe', ...BALL_COLORS.orange },
         14: { pattern: 'stripe', ...BALL_COLORS.green },
         15: { pattern: 'stripe', ...BALL_COLORS.maroon },
+        // Diagonal Mode High Primes (17, 19, 23) — double-band high-tension prime balls
+        17: { pattern: 'double', ...BALL_COLORS.indigo },
+        19: { pattern: 'double', ...BALL_COLORS.teal },
+        23: { pattern: 'double', ...BALL_COLORS.coral },
       };
 
       const FALLBACK_COLOR_LIST = [
@@ -2161,7 +2280,7 @@
         }
         if (NUMBER_STYLE_MAP[val]) return NUMBER_STYLE_MAP[val];
         const col = FALLBACK_COLOR_LIST[Math.abs(val || 0) % FALLBACK_COLOR_LIST.length];
-        return { pattern: val >= 9 ? 'stripe' : 'solid', ...col };
+        return { pattern: val >= 17 ? 'double' : val >= 9 ? 'stripe' : 'solid', ...col };
       }
 
       function getPalette() {
@@ -2206,6 +2325,9 @@
         menuBestScoreEl.textContent = (saveData.highScore || 0).toLocaleString('ja-JP');
         menuBestChainEl.textContent = String(saveData.bestScoreChain || 0);
         menuBestTargetsEl.textContent = String(saveData.bestPrimeClears || 0);
+        if (menuDiagBestScoreEl) menuDiagBestScoreEl.textContent = (saveData.diagHighScore || 0).toLocaleString('ja-JP');
+        if (menuDiagBestChainEl) menuDiagBestChainEl.textContent = String(saveData.diagBestChain || 0);
+        if (menuDiagBestTargetsEl) menuDiagBestTargetsEl.textContent = String(saveData.diagBestPrimeClears || 0);
       }
 
       function pulseTargetBadge() {
@@ -2236,6 +2358,12 @@
       }
 
       function syncGimmickLegend() {
+        if (glWaveTextEl) {
+          glWaveTextEl.textContent = gameMode === 'diag' ? '8方向 隣倍数÷' : '同数消しで隣倍数÷';
+        }
+        if (glWildTextEl) {
+          glWildTextEl.textContent = gameMode === 'diag' ? '4連鎖/4球で同番全消' : '3連鎖/3球で同番全消';
+        }
         if (glPillX2El) {
           const u2 = scoreLevel >= 2;
           glPillX2El.classList.toggle('is-active', u2);
@@ -2249,8 +2377,15 @@
           glPillPrimeEl.classList.toggle('is-locked', !uP);
           const lvSpan = glPillPrimeEl.querySelector('.gl-lv');
           if (lvSpan) lvSpan.classList.toggle('hidden', uP);
+          if (glPrimeTagEl) {
+            glPrimeTagEl.textContent = gameMode === 'diag' ? '11〜23' : '11・13';
+          }
           if (glPrimeTextEl) {
-            glPrimeTextEl.textContent = scoreLevel >= 4 ? '増量中' : scoreLevel === 3 ? '11・13登場' : scoreLevel === 2 ? '11登場' : '孤立素数';
+            if (gameMode === 'diag') {
+              glPrimeTextEl.textContent = scoreLevel >= 4 ? '23まで登場' : scoreLevel === 3 ? '19登場' : scoreLevel === 2 ? '11・13・17' : '孤立素数';
+            } else {
+              glPrimeTextEl.textContent = scoreLevel >= 4 ? '増量中' : scoreLevel === 3 ? '11・13登場' : scoreLevel === 2 ? '11登場' : '孤立素数';
+            }
           }
         }
       }
@@ -2272,6 +2407,13 @@
       }
 
       function nextScoreLevelTarget(lv) {
+        if (gameMode === 'diag') {
+          if (lv === 1) return 30000;
+          if (lv === 2) return 120000;
+          if (lv === 3) return 400000;
+          if (lv === 4) return 1000000;
+          return null;
+        }
         if (lv === 1) return 5000;
         if (lv === 2) return 18000;
         if (lv === 3) return 50000;
@@ -2279,7 +2421,13 @@
         return null;
       }
 
-      function startScoreGame() {
+      function startScoreGame(modeName) {
+        if (modeName === 'diag' || modeName === 'normal') {
+          gameMode = modeName;
+        }
+        GRID_W = gameMode === 'diag' ? 5 : 6;
+        GRID_H = gameMode === 'diag' ? 5 : 6;
+
         openGameScreen();
         const initState = generateDivideStartState();
         board = initState.grid;
@@ -2287,7 +2435,7 @@
         visualGrid = cloneNumGrid(board);
         visualSpecGrid = cloneSpecGrid(specBoard);
         score = 0;
-        runStartHighScore = saveData.highScore || 0;
+        runStartHighScore = getModeBestScore();
         scoreLevel = 1;
         lastAnnouncedLv = 1;
         scoreTurnsPlayed = 0;
@@ -2301,17 +2449,20 @@
         resetJuice();
 
         stageOverlayEl.classList.add('hidden');
-        ritzSpeechEl.textContent = '同数消しで隣の倍数まで一斉カット！ 3連鎖か3球消しで「★全消し手球」が降るよ。';
+        ritzSpeechEl.textContent = gameMode === 'diag'
+          ? '斜めあり8方向（5×5）スタート！ 斜めにもぶつけられて波及も8方向に広がるよ。'
+          : '同数消しで隣の倍数まで一斉カット！ 3連鎖か3球消しで「★全消し手球」が降るよ。';
         updateHud();
         resizeCanvas();
       }
 
       function updateHud() {
         scoreValEl.textContent = score.toLocaleString('ja-JP');
-        bestScoreValEl.textContent = Math.max(saveData.highScore || 0, score).toLocaleString('ja-JP');
+        bestScoreValEl.textContent = Math.max(getModeBestScore(), score).toLocaleString('ja-JP');
         const nextT = nextScoreLevelTarget(scoreLevel);
         const lvSub = nextT ? `次Lvまで ${Math.max(0, nextT - score).toLocaleString('ja-JP')}` : scoreLevelDesc(scoreLevel);
-        stageTitleEl.textContent = `サバイバル Lv.${scoreLevel}（${lvSub}）`;
+        const modeTitle = gameMode === 'diag' ? '斜め8方向' : 'サバイバル';
+        stageTitleEl.textContent = `${modeTitle} Lv.${scoreLevel}（${lvSub}）`;
         targetHitsValEl.textContent = String(primesClearedThisRun);
         chainReadoutEl.textContent = String(Math.max(liveChain, maxChainThisRun));
 
@@ -2634,21 +2785,7 @@
           visualSpecGrid = cloneSpecGrid(specBoard);
           score = pendingResult.finalScore;
           scoreLevel = calcScoreLevel(score);
-
-          let dirtySave = false;
-          if (score > (saveData.highScore || 0)) {
-            saveData.highScore = score;
-            dirtySave = true;
-          }
-          if (maxChainThisRun > (saveData.bestScoreChain || 0)) {
-            saveData.bestScoreChain = maxChainThisRun;
-            dirtySave = true;
-          }
-          if (primesClearedThisRun > (saveData.bestPrimeClears || 0)) {
-            saveData.bestPrimeClears = primesClearedThisRun;
-            dirtySave = true;
-          }
-          if (dirtySave) persistSave();
+          recordModeStats();
         }
 
         const validPairs = countDividePairs(board);
@@ -2656,10 +2793,7 @@
         // Survival Game Over when zero valid pairs remain
         if (validPairs === 0) {
           const isNewRecord = score > runStartHighScore;
-          if (score > (saveData.highScore || 0)) saveData.highScore = score;
-          if (maxChainThisRun > (saveData.bestScoreChain || 0)) saveData.bestScoreChain = maxChainThisRun;
-          if (primesClearedThisRun > (saveData.bestPrimeClears || 0)) saveData.bestPrimeClears = primesClearedThisRun;
-          persistSave();
+          recordModeStats();
 
           mode = 'celebrating';
           celebrateTimer = 0.6;
@@ -2678,11 +2812,12 @@
           return;
         }
 
+        const bigLabel = gameMode === 'diag' ? '4球同時消去' : '3球同時消去';
         if (scoreLevel > lastAnnouncedLv) {
           lastAnnouncedLv = scoreLevel;
           ritzSpeechEl.textContent = levelUnlockSpeech(scoreLevel);
         } else if (pendingResult && pendingResult.wildRewarded) {
-          const why = pendingResult.bigClearsThisTurn > 0 ? '3球同時消去' : `${pendingResult.chains}連鎖`;
+          const why = pendingResult.bigClearsThisTurn > 0 ? bigLabel : `${pendingResult.chains}連鎖`;
           ritzSpeechEl.textContent = `${why}のご褒美で「★全消し手球」が降ってきたよ！ 狙った数字を盤面から一掃しよう。`;
         } else if (validPairs <= 2) {
           ritzSpeechEl.textContent = `ピンチ！ 動かせるペアが残り ${validPairs} 組だよ。同数波及や★手球で盤面を広げよう！`;
@@ -2703,7 +2838,8 @@
         stageOverlayEl.classList.remove('hidden');
         overlayEmojiEl.textContent = opts.isNewRecord ? '🏆' : '🎱';
         overlayTitleEl.textContent = opts.isNewRecord ? 'NEW HIGH SCORE!' : 'NO MORE MOVES!';
-        overlayDescEl.textContent = `到達 Lv.${scoreLevel}・${scoreTurnsPlayed} 手生存・素数ペア ${primesClearedThisRun} 回`;
+        const modeLabel = gameMode === 'diag' ? '斜め8方向' : '4方向';
+        overlayDescEl.textContent = `${modeLabel} Lv.${scoreLevel}・${scoreTurnsPlayed} 手生存・素数ペア ${primesClearedThisRun} 回`;
         overlayStat1Label.textContent = 'SCORE';
         overlayStat2Label.textContent = 'MAX CHAIN';
         overlayChainEl.textContent = `${score.toLocaleString('ja-JP')}`;
@@ -2711,7 +2847,7 @@
         if (opts.isNewRecord) {
           overlayNextUnlockEl.textContent = '自己ベストを更新しました！';
         } else {
-          overlayNextUnlockEl.textContent = `BEST SCORE：${(saveData.highScore || 0).toLocaleString('ja-JP')}`;
+          overlayNextUnlockEl.textContent = `BEST SCORE：${getModeBestScore().toLocaleString('ja-JP')}`;
         }
         overlayNextUnlockEl.classList.remove('hidden');
         overlayLeftBtn.textContent = 'メニューへ';
@@ -3369,17 +3505,13 @@
           ctx.lineWidth = 3;
           ctx.stroke();
 
-          const neighbors = [
-            { nx: x - 1, ny: y },
-            { nx: x + 1, ny: y },
-            { nx: x, ny: y - 1 },
-            { nx: x, ny: y + 1 },
-          ];
-          for (const nb of neighbors) {
-            const pv = previewDivideMove(board, x, y, nb.nx, nb.ny);
+          const dirs = activeDirs();
+          for (const [dx, dy] of dirs) {
+            const nx = x + dx, ny = y + dy;
+            const pv = previewDivideMove(board, x, y, nx, ny);
             if (!pv) continue;
-            const ncx = boardOffX + (nb.nx + 0.5) * tileSize;
-            const ncy = boardOffY + (nb.ny + 0.5) * tileSize;
+            const ncx = boardOffX + (nx + 0.5) * tileSize;
+            const ncy = boardOffY + (ny + 0.5) * tileSize;
             const isSpecial = pv.willChain || pv.kind === 'wild' || pv.label.includes('素数');
 
             // Dashed circular target ring
@@ -3392,7 +3524,7 @@
             ctx.setLineDash([]);
 
             // Crisp live division / wave / chain preview pill near bottom of neighbor ball
-            const fontSize = Math.max(10, Math.round(tileSize * 0.172));
+            const fontSize = Math.max(10, Math.round(tileSize * (gameMode === 'diag' ? 0.155 : 0.172)));
             ctx.font = `800 ${fontSize}px ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif`;
             const tw = ctx.measureText(pv.label).width;
             const pw = Math.min(tileSize + 14, tw + 11);
@@ -3532,8 +3664,18 @@
         if (Math.hypot(dx, dy) >= thresh) {
           dragState.fired = true;
           let nx = dragState.x, ny = dragState.y;
-          if (Math.abs(dx) >= Math.abs(dy)) nx += dx > 0 ? 1 : -1;
-          else ny += dy > 0 ? 1 : -1;
+          if (gameMode === 'diag') {
+            const ang = Math.atan2(dy, dx);
+            const sector = Math.round(ang / (Math.PI / 4));
+            const sdx = Math.round(Math.cos(sector * (Math.PI / 4)));
+            const sdy = Math.round(Math.sin(sector * (Math.PI / 4)));
+            nx += sdx;
+            ny += sdy;
+          } else if (Math.abs(dx) >= Math.abs(dy)) {
+            nx += dx > 0 ? 1 : -1;
+          } else {
+            ny += dy > 0 ? 1 : -1;
+          }
           if (nx >= 0 && nx < GRID_W && ny >= 0 && ny < GRID_H) {
             executeSwap(dragState.x, dragState.y, nx, ny);
           }
@@ -3548,13 +3690,13 @@
         dragState = null;
         if (wasFired || mode !== 'idle') return;
 
-        // Tap / Click 4-direction collision interaction
+        // Tap / Click 4-dir or 8-dir collision interaction
         if (selectedCell) {
           if (selectedCell.x === x && selectedCell.y === y) {
             selectedCell = null;
             return;
           }
-          if (Math.abs(selectedCell.x - x) + Math.abs(selectedCell.y - y) === 1 && canSwapPair(selectedCell.x, selectedCell.y, x, y)) {
+          if (isAdjacentCell(selectedCell.x, selectedCell.y, x, y) && canSwapPair(selectedCell.x, selectedCell.y, x, y)) {
             executeSwap(selectedCell.x, selectedCell.y, x, y);
             return;
           }
@@ -3568,7 +3710,7 @@
           let validCount = 0;
           let chainCount = 0;
           let waveCount = 0;
-          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          for (const [dx, dy] of activeDirs()) {
             const pv = previewDivideMove(board, x, y, x + dx, y + dy);
             if (pv) {
               validCount++;
@@ -3581,15 +3723,17 @@
           } else if (sp === 'x2') {
             ritzSpeechEl.textContent = `×2付き ${val}番球：割り算した商にも×2が引き継がれて得点が2倍になるよ。`;
           } else if (waveCount > 0) {
-            ritzSpeechEl.textContent = `${val}番球：金色の「波及!」にぶつけると、隣の倍数まで一気に割れて大連鎖を狙えるよ！`;
+            ritzSpeechEl.textContent = `${val}番球：金色の「波及!」にぶつけると、周囲の倍数まで一気に割れて大連鎖を狙えるよ！`;
           } else if (chainCount > 0) {
             ritzSpeechEl.textContent = `${val}番球：金色の「連鎖!」プレビューにぶつけると割り算から自動連鎖するよ！`;
           } else if (validCount === 0) {
-            ritzSpeechEl.textContent = `${val}番球：今は隣に割れる球がないよ。周りの球を割って同じ数や約数を作ろう。`;
+            ritzSpeechEl.textContent = `${val}番球：今は周囲に割れる球がないよ。周りの球を割って同じ数や約数を作ろう。`;
           } else if (isPrimeNum(val)) {
-            ritzSpeechEl.textContent = `素数 ${val}番球：同じ ${val} どうしで消すと素数ボーナス＆波及！（隣に倍数があれば割れるよ）`;
+            ritzSpeechEl.textContent = `素数 ${val}番球：同じ ${val} どうしで消すと素数ボーナス＆波及！`;
           } else {
-            ritzSpeechEl.textContent = `${val}番球：プレビューが出ている隣球をタップ（またはドラッグ）すると割れるよ。`;
+            ritzSpeechEl.textContent = gameMode === 'diag'
+              ? `${val}番球：斜めを含むプレビューが出ている球をタップ（またはドラッグ）すると割れるよ。`
+              : `${val}番球：プレビューが出ている隣球をタップ（またはドラッグ）すると割れるよ。`;
           }
         } else {
           selectedCell = null;
@@ -3600,7 +3744,10 @@
       canvas.addEventListener('pointerleave', () => { hoverCell = null; });
 
       // Menu & Game Button Events
-      btnStartScore.addEventListener('click', () => { sound.playSelect(); startScoreGame(); });
+      btnStartScore.addEventListener('click', () => { sound.playSelect(); startScoreGame('normal'); });
+      if (btnStartDiag) {
+        btnStartDiag.addEventListener('click', () => { sound.playSelect(); startScoreGame('diag'); });
+      }
       btnMenu.addEventListener('click', () => {
         if (mode === 'animating' || mode === 'celebrating') return;
         sound.playSelect();
