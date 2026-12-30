@@ -816,7 +816,7 @@
           <span class="menu-card-title">▶ スコアアタックをはじめる</span>
           <span class="menu-badge">6×6・2〜15サバイバル</span>
         </div>
-        <p class="menu-card-desc">手数制限なし・動かせるペアがなくなるまで続く6×6サバイバル。隣り合う割り切れる2球をぶつけると割り算（12÷4→3）、同じ数どうしは消滅！ Lv上昇で孤立素数「11」「13」が登場します。</p>
+        <p class="menu-card-desc">手数制限なし・動かせるペアがなくなるまで続く6×6サバイバル。割り切れる2球をぶつけて割り算！ 同じ数を消すと隣の倍数まで衝撃波で一斉カットされ、爽快なドミノ大連鎖が起きます。</p>
         <div class="menu-card-stats">
           <span>BEST <span id="menuBestScore">0</span></span>
           <span>MAX <span id="menuBestChain">0</span> 連鎖</span>
@@ -827,8 +827,8 @@
       <div class="menu-gimmicks" aria-label="登場するギミック早見">
         <div class="menu-gm-item">
           <span class="gl-tag gl-wild">★</span>
-          <span class="menu-gm-name">万能手球</span>
-          <span class="menu-gm-sub">3連鎖・3球消しで出現</span>
+          <span class="menu-gm-name">全消し手球</span>
+          <span class="menu-gm-sub">3連鎖・3球で出現</span>
         </div>
         <div class="menu-gm-item">
           <span class="gl-tag gl-x2">×2</span>
@@ -876,13 +876,13 @@
       <canvas id="ritzPortrait" width="52" height="52" class="portrait" aria-label="リッツ"></canvas>
       <div class="ritz-info">
         <div class="ritz-title-row">
-          <h1 id="stageTitle" class="stage-name">サバイバル Lv.1（次Lvまで 3,000）</h1>
+          <h1 id="stageTitle" class="stage-name">サバイバル Lv.1（次Lvまで 5,000）</h1>
           <div class="mini-stats">
             <span id="targetSumBadge" class="target-sum-badge" title="素数ペア（2・3・5・7・11・13）を消した回数">素数 <b id="targetHitsVal">0</b></span>
             <span title="最大連鎖"><span class="dim">CHAIN</span> <span id="chainReadout">0</span></span>
           </div>
         </div>
-        <p id="ritzSpeech" class="speech">動かせるペアがなくなるまで挑戦！ 球をタップすると割れる先が見えるよ。</p>
+        <p id="ritzSpeech" class="speech">同数消しで隣の倍数まで一斉カット！ 大連鎖で「★全消し手球」を呼ぼう。</p>
       </div>
     </div>
 
@@ -932,8 +932,8 @@
 
     <!-- Always-Visible Interactive Gimmick Legend Bar -->
     <div id="gimmickLegend" class="gimmick-legend" aria-label="ルール早見（タップで詳細ルールを開く）">
-      <button type="button" class="gl-pill is-active" data-guide="div"><span class="gl-tag gl-goal">÷</span><span>2〜15 割れる2球</span></button>
-      <button type="button" id="glPillWild" class="gl-pill is-active" data-guide="wild"><span class="gl-tag gl-wild">★</span><span>3連鎖/3球で万能手球</span></button>
+      <button type="button" class="gl-pill is-active" data-guide="wave"><span class="gl-tag gl-goal">波及</span><span>同数消しで隣倍数÷</span></button>
+      <button type="button" id="glPillWild" class="gl-pill is-active" data-guide="wild"><span class="gl-tag gl-wild">★</span><span>3連鎖/3球で同番全消</span></button>
       <button type="button" id="glPillX2" class="gl-pill is-locked" data-guide="x2"><span class="gl-tag gl-x2">×2</span><span>得点2倍</span><span class="gl-lv">Lv.2</span></button>
       <button type="button" id="glPillPrime" class="gl-pill is-locked" data-guide="prime"><span class="gl-tag gl-neg">11・13</span><span id="glPrimeText">孤立素数</span><span class="gl-lv">Lv.2</span></button>
     </div>
@@ -948,8 +948,8 @@
       </div>
       <ol class="help-steps">
         <li><b>1.</b><span>上下左右に隣り合う<b>割り切れる2球</b>をドラッグ（またはタップ）でぶつけます（例：<b>12</b> と <b>4</b> → <b>3</b>）。登場する数字は本物のビリヤードと同じ <b>2〜15番球</b> です。</span></li>
-        <li><b>2.</b><span><b>同じ数字どうし</b>をぶつけると消滅し、割り算の商や落下で同じ数がくっつくと<b>自動連鎖</b>！ <b>3連鎖以上</b>または<b>3球同時消去</b>で、どの球も消せる<b>白い★手球</b>が降ってきます。</span></li>
-        <li><b>3.</b><span>手数制限はなく、<b>動かせるペアが0組になると終了</b>です。Lv.2で「11」、Lv.3で「13」など倍数のない孤立素数が増えていくため、同数ペアや★手球でさばくのが高得点のカギです。</span></li>
+        <li><b>2.</b><span><b>同じ数字どうし</b>（例：3 と 3）を消すと<b>割り算ショックウェーブ</b>が発生！ 隣にいる倍数（6・9・12・15）も一斉に ÷3 カットされ、そのままドミノ大連鎖につながります。</span></li>
+        <li><b>3.</b><span><b>3連鎖以上</b>または<b>3球同時消去</b>で、ぶつけた数字を<b>盤面からすべて一斉消去</b>できる<b>白い★手球</b>が出現！ 動かせるペアが0組になるまでハイスコアを目指そう。</span></li>
       </ol>
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding-top:4px;border-top:1px solid var(--line);">
         <span>ビリヤード球の種類とレベル進行</span>
@@ -969,14 +969,14 @@
       const GRID_W = 6, GRID_H = 6;
 
       const GIMMICK_GUIDE = [
-        { lv: 1, icon: '🎱', name: 'ソリッド球（2〜8）＆ストライプ球（9〜15）', desc: '本物のビリヤードと同じ2〜15番球。隣り合う割り切れる2球をぶつけると割り算（12÷4→3）、同じ数どうしは消滅＆自動連鎖！' },
-        { lv: 1, icon: '★', name: '白い★万能手球（3連鎖・3球消し報酬）', desc: '3連鎖以上または3球同時消去で上から降ってくる救出球（盤面最大2球）。どの数字にぶつけても即消去できます！' },
+        { lv: 1, icon: '🌊', name: '割り算ショックウェーブ（同数消しで波及）', desc: '同じ数字（例：3 と 3）を消すと、上下左右に隣接する倍数（6・9・12・15）も一斉に ÷3 カット！ そこからドミノ大連鎖が起きます。' },
+        { lv: 1, icon: '★', name: '白い★全消し手球（3連鎖・3球消し報酬）', desc: 'ぶつけた数字を盤面じゅうから一斉ポケットする必殺球（盤面最大1球）。孤立した11や13をまとめて一掃できます！' },
         { lv: 2, icon: '✖️', name: '×2 ボーナス球（Lv.2〜）', desc: '右上に「×2」が付いた球。割り算しても商に×2が引き継がれ、消去まで得点が2倍（2球合体なら4倍）！' },
-        { lv: 2, icon: '🔴', name: '11番球・13番球（孤立素数 / Lv.2・3〜）', desc: '2〜15の中に倍数を持たない素数球。Lv.2で「11」、Lv.3で「13」が登場し、Lv.4以降は出現率が上昇。同数ペアか★手球でさばこう！' },
+        { lv: 2, icon: '🔴', name: '11番球・13番球（孤立素数 / Lv.2・3〜）', desc: '2〜15の中に倍数を持たない素数球。ショックウェーブでも割れないため、同数ペアか★全消し手球でさばこう！' },
       ];
 
       // =========================================================
-      // 2. DIVIDE BILLIARDS ENGINE (6x6, 2-15 SURVIVAL & CHAIN)
+      // 2. DIVIDE BILLIARDS ENGINE (6x6, 2-15 SHOCKWAVE SURVIVAL)
       // =========================================================
       const PRIME_SET = new Set([2, 3, 5, 7, 11, 13]);
 
@@ -984,9 +984,9 @@
       const LEVEL_POOLS = {
         1: [2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 12, 12, 14, 14, 15, 15],
         2: [2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 11, 12, 12, 14, 15],
-        3: [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 11, 12, 13, 13, 14, 15],
-        4: [2, 2, 3, 3, 4, 5, 5, 6, 7, 7, 8, 9, 10, 11, 11, 11, 12, 13, 13, 13, 14, 15],
-        5: [2, 3, 4, 5, 5, 6, 7, 7, 8, 9, 10, 11, 11, 11, 11, 12, 13, 13, 13, 13, 14, 15],
+        3: [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 11, 11, 12, 13, 13, 13, 14, 15],
+        4: [2, 3, 4, 5, 6, 7, 7, 8, 9, 10, 11, 11, 11, 11, 12, 13, 13, 13, 13, 14, 15],
+        5: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 11, 11, 11, 12, 13, 13, 13, 13, 13, 14, 15],
       };
 
       function isPrimeNum(n) { return PRIME_SET.has(n); }
@@ -1021,10 +1021,43 @@
         if (!canDivideCells(g, x1, y1, x2, y2)) return null;
         const a = g[y1][x1], b = g[y2][x2];
         if (a === -1 || b === -1) {
-          return { kind: 'wild', willChain: false, label: '★消去!' };
+          const target = a === -1 ? b : a;
+          let cnt = 0;
+          if (target > 0) {
+            for (let yy = 0; yy < GRID_H; yy++) {
+              for (let xx = 0; xx < GRID_W; xx++) {
+                if (g[yy][xx] === target) cnt++;
+              }
+            }
+          }
+          return {
+            kind: 'wild',
+            willChain: true,
+            clearCount: cnt,
+            label: cnt >= 2 ? `★全${cnt}球!` : '★消去!',
+          };
         }
         if (a === b) {
-          return { kind: 'clear', willChain: false, label: isPrimeNum(a) ? '素数消去!' : '消去!' };
+          // Count adjacent multiples that will be split by the Division Shockwave!
+          const seen = new Set([`${x1},${y1}`, `${x2},${y2}`]);
+          let waveCount = 0;
+          for (const [cx, cy] of [[x1, y1], [x2, y2]]) {
+            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              const nx = cx + dx, ny = cy + dy, k = `${nx},${ny}`;
+              if (nx < 0 || nx >= GRID_W || ny < 0 || ny >= GRID_H || seen.has(k)) continue;
+              const nv = g[ny][nx];
+              if (nv > a && nv % a === 0) {
+                seen.add(k);
+                waveCount++;
+              }
+            }
+          }
+          return {
+            kind: 'clear',
+            willChain: waveCount > 0,
+            waveCount,
+            label: waveCount > 0 ? `÷${a}波及×${waveCount}!` : (isPrimeNum(a) ? '素数消去!' : '消去!'),
+          };
         }
         const hi = Math.max(a, b), lo = Math.min(a, b);
         const q = hi / lo;
@@ -1140,7 +1173,7 @@
             }
             let spec = '';
 
-            if (rewardWild && !wildSpawned && counts.wild < 2) {
+            if (rewardWild && !wildSpawned && counts.wild < 1) {
               val = -1;
               counts.wild++;
               wildSpawned = true;
@@ -1188,10 +1221,10 @@
       }
 
       function calcScoreLevel(sc) {
-        if (sc >= 55000) return 5;
-        if (sc >= 25000) return 4;
-        if (sc >= 10000) return 3;
-        if (sc >= 3000) return 2;
+        if (sc >= 120000) return 5;
+        if (sc >= 50000) return 4;
+        if (sc >= 18000) return 3;
+        if (sc >= 5000) return 2;
         return 1;
       }
 
@@ -1204,10 +1237,10 @@
       }
 
       function levelUnlockSpeech(lv) {
-        if (lv === 2) return 'Lv.2！ 「11番球（孤立素数）」と「×2球」が登場したよ。3連鎖で★手球を呼べるよ！';
-        if (lv === 3) return 'Lv.3！ 「13番球（孤立素数）」が解禁。11と13を同数ペアか★手球でさばこう！';
-        if (lv === 4) return 'Lv.4！ 11・13の出現率がアップ。連鎖で★手球を補充しながら粘ろう！';
-        if (lv === 5) return 'Lv.5 極限サバイバル！ 11・13がさらに増えるよ、どこまで伸ばせるかな！';
+        if (lv === 2) return 'Lv.2！ 孤立素数「11」と「×2球」が登場したよ。3連鎖で★全消し手球を呼べるよ！';
+        if (lv === 3) return 'Lv.3！ 孤立素数「13」が解禁。波及大連鎖で★手球をためてまとめて一掃しよう！';
+        if (lv === 4) return 'Lv.4！ 11・13の出現率がアップ。波及と★全消しで盤面を切り開こう！';
+        if (lv === 5) return 'Lv.5 極限サバイバル！ 11・13がさらに増えるよ、大連鎖で粘り抜こう！';
         return '';
       }
 
@@ -1225,10 +1258,155 @@
         let pendingUnlockLv = 0;
         let totalGained = 0;
         let primesCleared = 0;
-        let triplesThisTurn = 0;
+        let bigClearsThisTurn = 0;
+        let totalWaveSplits = 0;
         let rewardWildQueued = false;
         let wildRewarded = false;
-        const multTable = [0, 1, 2, 4, 7, 11, 16];
+        const multTable = [0, 1, 2, 4, 7, 11, 16, 22, 29];
+
+        function checkLvUp() {
+          const lv = calcScoreLevel(runningScore);
+          if (lv > prevLevel) { pendingUnlockLv = lv; prevLevel = lv; }
+        }
+
+        // Division Shockwave: clearing identical N balls divides adjacent multiples of N!
+        function runDivisionWave(waveSources) {
+          const hits = [];
+          const seen = new Set();
+          const beforeWave = cloneNumGrid(g);
+          const beforeWaveSpecs = cloneSpecGrid(sg);
+          let wavePts = 0;
+          const cMult = chains < multTable.length ? multTable[chains] : chains * 4;
+
+          for (const src of waveSources) {
+            const div = src.val;
+            if (!div || div <= 1) continue;
+            for (const c of src.cells) {
+              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                const nx = c.x + dx, ny = c.y + dy, k = `${nx},${ny}`;
+                if (nx < 0 || nx >= GRID_W || ny < 0 || ny >= GRID_H || seen.has(k)) continue;
+                const nv = g[ny][nx];
+                if (nv > div && nv % div === 0) {
+                  seen.add(k);
+                  const q = nv / div;
+                  const mult2 = sg[ny][nx] === 'x2' ? 2 : 1;
+                  g[ny][nx] = q;
+                  // ×2 stays on the quotient ball!
+                  const pts = (160 + nv * 14) * cMult * mult2;
+                  wavePts += pts;
+                  hits.push({
+                    fromX: c.x, fromY: c.y,
+                    x: nx, y: ny,
+                    oldVal: nv, div, newVal: q, mult2,
+                  });
+                }
+              }
+            }
+          }
+
+          if (hits.length === 0) return [];
+          totalWaveSplits += hits.length;
+          runningScore += wavePts;
+          totalGained += wavePts;
+          checkLvUp();
+
+          timeline.push({
+            kind: 'wave',
+            chain: chains,
+            hits,
+            points: wavePts,
+            scoreAfter: runningScore,
+            beforeGrid: beforeWave,
+            afterGrid: cloneNumGrid(g),
+            beforeSpecs: beforeWaveSpecs,
+            afterSpecs: cloneSpecGrid(sg),
+          });
+          return hits.map((h) => ({ x: h.x, y: h.y }));
+        }
+
+        // Resolve cascading identical-number clusters + their Division Shockwaves
+        function resolveCascades(seedCells) {
+          let check = seedCells.slice();
+          let anyPopped = false;
+          for (let sub = 0; sub < 10 && check.length > 0; sub++) {
+            const visited = new Set();
+            const foundClusters = [];
+            for (const pt of check) {
+              const key = `${pt.x},${pt.y}`;
+              if (visited.has(key)) continue;
+              if (!g[pt.y] || g[pt.y][pt.x] <= 0) continue;
+              const cl = floodSameNumber(g, pt.x, pt.y);
+              if (cl.length >= 2) {
+                for (const c of cl) visited.add(`${c.x},${c.y}`);
+                foundClusters.push(cl);
+              }
+            }
+            if (foundClusters.length === 0) break;
+
+            anyPopped = true;
+            chains++;
+            if (chains >= 3 && !wildRewarded) rewardWildQueued = true;
+
+            const beforePop = cloneNumGrid(g);
+            const beforePopSpecs = cloneSpecGrid(sg);
+            const popCells = [];
+            const clusterMeta = [];
+            const waveSources = [];
+            let stepPts = 0;
+            const cMult = chains < multTable.length ? multTable[chains] : chains * 4;
+
+            for (const cl of foundClusters) {
+              let mult2 = 1;
+              const val = cl[0].val;
+              for (const c of cl) {
+                if (sg[c.y][c.x] === 'x2') mult2 = Math.min(8, mult2 * 2);
+                popCells.push(c);
+                g[c.y][c.x] = 0;
+                sg[c.y][c.x] = '';
+              }
+              waveSources.push({ val, cells: cl });
+              const isPrime = isPrimeNum(val);
+              const isBig = cl.length >= 3;
+              if (isPrime) primesCleared++;
+              if (isBig) {
+                bigClearsThisTurn++;
+                if (!wildRewarded) rewardWildQueued = true;
+              }
+              const base = (cl.length * 190 + (isPrime ? 300 : 0) + (cl.length >= 3 ? 340 : 0) + val * 12) * cMult;
+              const pts = base * mult2;
+              stepPts += pts;
+              const avgX = cl.reduce((s, c) => s + c.x, 0) / cl.length;
+              const avgY = cl.reduce((s, c) => s + c.y, 0) / cl.length;
+              const tag = cl.length >= 3 ? ` ${cl.length}球!` : isPrime ? ' 素数!' : '';
+              clusterMeta.push({
+                avgX, avgY,
+                expr: `${val}÷${val}${tag}${mult2 > 1 ? ` ×${mult2}` : ''}`,
+                isPrime, isTriple: cl.length >= 3, mult2,
+              });
+            }
+
+            runningScore += stepPts;
+            totalGained += stepPts;
+            checkLvUp();
+
+            timeline.push({
+              kind: 'pop',
+              chain: chains,
+              isCueBreak: false,
+              cells: popCells,
+              clusters: clusterMeta,
+              points: stepPts,
+              scoreAfter: runningScore,
+              beforeGrid: beforePop,
+              afterGrid: cloneNumGrid(g),
+              beforeSpecs: beforePopSpecs,
+              afterSpecs: cloneSpecGrid(sg),
+            });
+
+            check = runDivisionWave(waveSources);
+          }
+          return anyPopped;
+        }
 
         // Phase 1: Slide ball A into adjacent ball B
         timeline.push({
@@ -1242,32 +1420,88 @@
         });
 
         const pairMult2 = (specA === 'x2' ? 2 : 1) * (specB === 'x2' ? 2 : 1);
+        let initialSeedCells = [];
 
-        if (valA === -1 || valB === -1 || valA === valB) {
-          // Instant pair vanish (Equal or ★ Cue Ball)
+        if (valA === -1 || valB === -1) {
+          // ★ CUE BALL TABLE BREAK: pocket ALL matching target numbers across the entire 6x6 table!
+          const targetVal = valA === -1 ? valB : valA;
+          const beforePop = cloneNumGrid(g);
+          const beforePopSpecs = cloneSpecGrid(sg);
+          const popCells = [];
+          let totalMult2 = pairMult2;
+          let targetCount = 0;
+
+          popCells.push({ x: x1, y: y1, val: valA });
+          popCells.push({ x: x2, y: y2, val: valB });
+          if (targetVal > 0) targetCount = 1;
+          g[y1][x1] = 0; g[y2][x2] = 0;
+          sg[y1][x1] = ''; sg[y2][x2] = '';
+
+          if (targetVal > 0) {
+            for (let yy = 0; yy < GRID_H; yy++) {
+              for (let xx = 0; xx < GRID_W; xx++) {
+                if (g[yy][xx] === targetVal) {
+                  if (sg[yy][xx] === 'x2') totalMult2 = Math.min(8, totalMult2 * 2);
+                  popCells.push({ x: xx, y: yy, val: targetVal });
+                  g[yy][xx] = 0;
+                  sg[yy][xx] = '';
+                  targetCount++;
+                }
+              }
+            }
+          }
+
+          chains = 1;
+          const isPrime = targetVal > 0 && isPrimeNum(targetVal);
+          if (isPrime) primesCleared++;
+          const base = (360 + targetCount * 280 + (isPrime ? 320 : 0) + Math.max(0, targetVal) * 18);
+          const pts = base * totalMult2;
+          runningScore += pts;
+          totalGained += pts;
+          checkLvUp();
+
+          const expr = targetVal > 0
+            ? `★ ${targetVal}番 全${targetCount}球!${totalMult2 > 1 ? ` ×${totalMult2}` : ''}`
+            : `★ DOUBLE BREAK!`;
+
+          timeline.push({
+            kind: 'pop',
+            chain: chains,
+            isCueBreak: true,
+            cueOrigin: { x: x2, y: y2 },
+            targetVal,
+            cells: popCells,
+            clusters: [{ avgX: x2, avgY: y2, expr, isPrime, isTriple: targetCount >= 2, mult2: totalMult2 }],
+            points: pts,
+            scoreAfter: runningScore,
+            beforeGrid: beforePop,
+            afterGrid: cloneNumGrid(g),
+            beforeSpecs: beforePopSpecs,
+            afterSpecs: cloneSpecGrid(sg),
+          });
+        } else if (valA === valB) {
+          // Instant Equal Pair Vanish + Immediate Division Shockwave!
           const beforePop = cloneNumGrid(g);
           const beforePopSpecs = cloneSpecGrid(sg);
           g[y1][x1] = 0; g[y2][x2] = 0;
           sg[y1][x1] = ''; sg[y2][x2] = '';
           chains = 1;
-          const isWild = valA === -1 || valB === -1;
-          const isPrime = !isWild && isPrimeNum(valA);
+          const isPrime = isPrimeNum(valA);
           if (isPrime) primesCleared++;
-          const base = isWild ? 420 : (isPrime ? 550 : 320) + Math.max(valA, valB) * 12;
+          const base = (isPrime ? 550 : 340) + valA * 14;
           const pts = base * pairMult2;
           runningScore += pts;
           totalGained += pts;
-          const newLv = calcScoreLevel(runningScore);
-          if (newLv > prevLevel) { pendingUnlockLv = newLv; prevLevel = newLv; }
+          checkLvUp();
 
-          const expr = isWild
-            ? `★ CLEAR!${pairMult2 > 1 ? ` ×${pairMult2}` : ''}`
-            : `${valA}÷${valA}=1${isPrime ? ' 素数!' : ''}${pairMult2 > 1 ? ` ×${pairMult2}` : ''}`;
+          const expr = `${valA}÷${valA}=1${isPrime ? ' 素数!' : ''}${pairMult2 > 1 ? ` ×${pairMult2}` : ''}`;
+          const pairCells = [{ x: x1, y: y1, val: valA }, { x: x2, y: y2, val: valB }];
 
           timeline.push({
             kind: 'pop',
             chain: chains,
-            cells: [{ x: x1, y: y1, val: valA }, { x: x2, y: y2, val: valB }],
+            isCueBreak: false,
+            cells: pairCells,
             clusters: [{ avgX: (x1 + x2) / 2, avgY: (y1 + y2) / 2, expr, isPrime, isTriple: false, mult2: pairMult2 }],
             points: pts,
             scoreAfter: runningScore,
@@ -1276,6 +1510,8 @@
             beforeSpecs: beforePopSpecs,
             afterSpecs: cloneSpecGrid(sg),
           });
+
+          initialSeedCells = runDivisionWave([{ val: valA, cells: pairCells }]);
         } else {
           // Clean Division: merge into quotient q at (x2, y2)!
           const hi = Math.max(valA, valB), lo = Math.min(valA, valB);
@@ -1286,11 +1522,10 @@
           g[y2][x2] = q;
           sg[y2][x2] = (specA === 'x2' || specB === 'x2') ? 'x2' : '';
           chains = 1;
-          const divPts = (150 + hi * 18) * pairMult2;
+          const divPts = (160 + hi * 18) * pairMult2;
           runningScore += divPts;
           totalGained += divPts;
-          const newLv = calcScoreLevel(runningScore);
-          if (newLv > prevLevel) { pendingUnlockLv = newLv; prevLevel = newLv; }
+          checkLvUp();
 
           timeline.push({
             kind: 'divide',
@@ -1306,54 +1541,15 @@
             afterSpecs: cloneSpecGrid(sg),
           });
 
-          // Immediate Quotient Auto-Chain if q touches identical q neighbors!
-          const qCluster = floodSameNumber(g, x2, y2);
-          if (qCluster.length >= 2) {
-            chains++;
-            const beforePop = cloneNumGrid(g);
-            const beforePopSpecs = cloneSpecGrid(sg);
-            let mult2 = 1;
-            for (const c of qCluster) {
-              if (sg[c.y][c.x] === 'x2') mult2 = Math.min(8, mult2 * 2);
-              g[c.y][c.x] = 0;
-              sg[c.y][c.x] = '';
-            }
-            const isPrime = isPrimeNum(q);
-            const isTriple = qCluster.length >= 3;
-            if (isPrime) primesCleared++;
-            if (isTriple) {
-              triplesThisTurn++;
-              rewardWildQueued = true;
-            }
-            const cMult = chains < multTable.length ? multTable[chains] : chains * 3;
-            const base = (qCluster.length * 180 + (isPrime ? 280 : 0) + (isTriple ? 350 : 0) + q * 10) * cMult;
-            const pts = base * mult2;
-            runningScore += pts;
-            totalGained += pts;
-            const lvAfter = calcScoreLevel(runningScore);
-            if (lvAfter > prevLevel) { pendingUnlockLv = lvAfter; prevLevel = lvAfter; }
-
-            const avgX = qCluster.reduce((s, c) => s + c.x, 0) / qCluster.length;
-            const avgY = qCluster.reduce((s, c) => s + c.y, 0) / qCluster.length;
-            const tag = isTriple ? ` ${qCluster.length}球!` : isPrime ? ' 素数!' : '';
-            const expr = `${q}÷${q} 連鎖!${tag}${mult2 > 1 ? ` ×${mult2}` : ''}`;
-
-            timeline.push({
-              kind: 'pop',
-              chain: chains,
-              cells: qCluster,
-              clusters: [{ avgX, avgY, expr, isPrime, isTriple, mult2 }],
-              points: pts,
-              scoreAfter: runningScore,
-              beforeGrid: beforePop,
-              afterGrid: cloneNumGrid(g),
-              beforeSpecs: beforePopSpecs,
-              afterSpecs: cloneSpecGrid(sg),
-            });
-          }
+          initialSeedCells = [{ x: x2, y: y2 }];
         }
 
-        // Gravity + Refill + Gravity-Drop Identical-Number Chain Loop
+        // Resolve any pre-gravity quotient/shockwave cascades!
+        if (initialSeedCells.length > 0) {
+          resolveCascades(initialSeedCells);
+        }
+
+        // Gravity + Refill + Gravity-Drop Cascade Loop
         let safety = 0;
         while (safety < 18) {
           safety++;
@@ -1381,75 +1577,8 @@
           }
 
           if (gravDrops.length === 0) break;
-          const visitedKeys = new Set();
-          const foundClusters = [];
-          for (const d of gravDrops) {
-            const key = `${d.x},${d.toY}`;
-            if (visitedKeys.has(key)) continue;
-            if (g[d.toY][d.x] <= 0) continue;
-            const cl = floodSameNumber(g, d.x, d.toY);
-            if (cl.length >= 2) {
-              for (const c of cl) visitedKeys.add(`${c.x},${c.y}`);
-              foundClusters.push(cl);
-            }
-          }
-          if (foundClusters.length === 0) break;
-
-          chains++;
-          if (chains >= 3 && !wildRewarded) rewardWildQueued = true;
-          const beforePop = cloneNumGrid(g);
-          const beforePopSpecs = cloneSpecGrid(sg);
-          const popCells = [];
-          const clusterMeta = [];
-          let stepPts = 0;
-          const cMult = chains < multTable.length ? multTable[chains] : chains * 3;
-
-          for (const cl of foundClusters) {
-            let mult2 = 1;
-            const val = cl[0].val;
-            for (const c of cl) {
-              if (sg[c.y][c.x] === 'x2') mult2 = Math.min(8, mult2 * 2);
-              popCells.push(c);
-              g[c.y][c.x] = 0;
-              sg[c.y][c.x] = '';
-            }
-            const isPrime = isPrimeNum(val);
-            const isTriple = cl.length >= 3;
-            if (isPrime) primesCleared++;
-            if (isTriple) {
-              triplesThisTurn++;
-              if (!wildRewarded) rewardWildQueued = true;
-            }
-            const base = (cl.length * 180 + (isPrime ? 280 : 0) + (isTriple ? 350 : 0) + val * 10) * cMult;
-            const pts = base * mult2;
-            stepPts += pts;
-            const avgX = cl.reduce((s, c) => s + c.x, 0) / cl.length;
-            const avgY = cl.reduce((s, c) => s + c.y, 0) / cl.length;
-            const tag = isTriple ? ` ${cl.length}球!` : isPrime ? ' 素数!' : '';
-            clusterMeta.push({
-              avgX, avgY,
-              expr: `${val}÷${val}${tag}${mult2 > 1 ? ` ×${mult2}` : ''}`,
-              isPrime, isTriple, mult2,
-            });
-          }
-
-          runningScore += stepPts;
-          totalGained += stepPts;
-          const lvAfter = calcScoreLevel(runningScore);
-          if (lvAfter > prevLevel) { pendingUnlockLv = lvAfter; prevLevel = lvAfter; }
-
-          timeline.push({
-            kind: 'pop',
-            chain: chains,
-            cells: popCells,
-            clusters: clusterMeta,
-            points: stepPts,
-            scoreAfter: runningScore,
-            beforeGrid: beforePop,
-            afterGrid: cloneNumGrid(g),
-            beforeSpecs: beforePopSpecs,
-            afterSpecs: cloneSpecGrid(sg),
-          });
+          const popped = resolveCascades(gravDrops.map((d) => ({ x: d.x, y: d.toY })));
+          if (!popped) break;
         }
 
         return {
@@ -1460,7 +1589,8 @@
           finalScore: runningScore,
           wildRewarded,
           primesCleared,
-          triplesThisTurn,
+          bigClearsThisTurn,
+          totalWaveSplits,
           timeline,
         };
       }
@@ -1477,7 +1607,8 @@
           this.unlocked = false;
           this.htmlAudioUnlocked = false;
           this.scale = [
-            523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98, 2093.0, 2637.02
+            523.25, 587.33, 659.25, 783.99, 880.0, 1046.5,
+            1174.66, 1318.51, 1567.98, 1760.0, 2093.0, 2349.32,
           ];
         }
 
@@ -1512,7 +1643,7 @@
             comp.release.value = 0.15;
 
             const master = this.ctx.createGain();
-            master.gain.value = 0.92;
+            master.gain.value = 0.94;
             master.connect(comp);
             comp.connect(this.ctx.destination);
             this.out = master;
@@ -1559,11 +1690,11 @@
             const osc = ctx.createOscillator(), g = ctx.createGain();
             osc.type = 'sine';
             osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(680, now + 0.045);
+            osc.frequency.exponentialRampToValueAtTime(700, now + 0.042);
             g.gain.setValueAtTime(0.24, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.062);
             osc.connect(g); g.connect(out);
-            osc.start(now); osc.stop(now + 0.07);
+            osc.start(now); osc.stop(now + 0.068);
           });
         }
 
@@ -1572,40 +1703,85 @@
             const now = ctx.currentTime;
             const osc = ctx.createOscillator(), g = ctx.createGain();
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(340, now);
-            osc.frequency.exponentialRampToValueAtTime(620, now + 0.07);
-            g.gain.setValueAtTime(0.32, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(600, now + 0.062);
+            g.gain.setValueAtTime(0.28, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.078);
             osc.connect(g); g.connect(out);
-            osc.start(now); osc.stop(now + 0.095);
+            osc.start(now); osc.stop(now + 0.082);
           });
         }
 
-        playClack(pitchMult = 1) {
+        playClack(pitchMult = 1, delaySec = 0) {
           this.withCtx((ctx, out) => {
-            const now = ctx.currentTime;
-            // Crisp phenolic resin billiard ball clack (short high ping + woody bandpass click)
+            const now = ctx.currentTime + delaySec;
+            // Warm wooden-table impact body
+            const body = ctx.createOscillator(), bg = ctx.createGain();
+            body.type = 'sine';
+            body.frequency.setValueAtTime(170 * pitchMult, now);
+            body.frequency.exponentialRampToValueAtTime(66, now + 0.055);
+            bg.gain.setValueAtTime(0.38, now);
+            bg.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+            body.connect(bg); bg.connect(out);
+            body.start(now); body.stop(now + 0.07);
+
+            // Crisp phenolic resin billiard ball crack
             const osc = ctx.createOscillator(), g = ctx.createGain();
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(1650 * pitchMult, now);
-            osc.frequency.exponentialRampToValueAtTime(480 * pitchMult, now + 0.036);
-            g.gain.setValueAtTime(0.42, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+            osc.frequency.setValueAtTime(2150 * pitchMult, now);
+            osc.frequency.exponentialRampToValueAtTime(560 * pitchMult, now + 0.032);
+            g.gain.setValueAtTime(0.46, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.044);
             osc.connect(g); g.connect(out);
-            osc.start(now); osc.stop(now + 0.052);
+            osc.start(now); osc.stop(now + 0.048);
 
             if (this.noiseBuf) {
               const ns = ctx.createBufferSource(); ns.buffer = this.noiseBuf;
               const flt = ctx.createBiquadFilter();
               flt.type = 'bandpass';
-              flt.frequency.setValueAtTime(2400 * pitchMult, now);
-              flt.Q.value = 2.6;
+              flt.frequency.setValueAtTime(2700 * pitchMult, now);
+              flt.Q.value = 2.8;
               const ng = ctx.createGain();
-              ng.gain.setValueAtTime(0.36, now);
-              ng.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+              ng.gain.setValueAtTime(0.42, now);
+              ng.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
               ns.connect(flt); flt.connect(ng); ng.connect(out);
-              ns.start(now); ns.stop(now + 0.038);
+              ns.start(now); ns.stop(now + 0.034);
             }
+          });
+        }
+
+        playWaveSplit(hitCount = 1) {
+          const n = Math.max(1, Math.min(5, hitCount));
+          for (let i = 0; i < n; i++) {
+            this.playClack(1.12 + i * 0.13, i * 0.034);
+          }
+          this.withCtx((ctx, out) => {
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, now);
+            osc.frequency.exponentialRampToValueAtTime(1480, now + 0.12);
+            g.gain.setValueAtTime(0.22, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            osc.connect(g); g.connect(out);
+            osc.start(now); osc.stop(now + 0.16);
+          });
+        }
+
+        playCueBreak() {
+          this.playClack(0.92, 0);
+          this.playClack(1.24, 0.028);
+          this.withCtx((ctx, out) => {
+            const now = ctx.currentTime;
+            [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => {
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+              osc.frequency.setValueAtTime(f, now + i * 0.032);
+              g.gain.setValueAtTime(0.32, now + i * 0.032);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.032 + 0.42);
+              osc.connect(g); g.connect(out);
+              osc.start(now + i * 0.032); osc.stop(now + i * 0.032 + 0.44);
+            });
           });
         }
 
@@ -1614,12 +1790,12 @@
             const now = ctx.currentTime;
             const osc = ctx.createOscillator(), g = ctx.createGain();
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(210, now);
-            osc.frequency.exponentialRampToValueAtTime(95, now + 0.065);
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(92, now + 0.062);
             g.gain.setValueAtTime(0.32, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.078);
             osc.connect(g); g.connect(out);
-            osc.start(now); osc.stop(now + 0.085);
+            osc.start(now); osc.stop(now + 0.082);
           });
         }
 
@@ -1642,15 +1818,29 @@
             const now = ctx.currentTime;
             const idx = Math.max(0, Math.min(chainNum - 1, this.scale.length - 1));
             const base = this.scale[idx];
-            const notes = chainNum >= 3 ? [base, base * 1.25, base * 1.5] : chainNum === 2 ? [base, base * 1.5] : [base, base * 2];
+            // Pocket thump + sparkling harmonic chord that climbs richer every chain
+            const sub = ctx.createOscillator(), sg = ctx.createGain();
+            sub.type = 'sine';
+            sub.frequency.setValueAtTime(190 + Math.min(chainNum, 8) * 18, now);
+            sub.frequency.exponentialRampToValueAtTime(84, now + 0.075);
+            sg.gain.setValueAtTime(0.34, now);
+            sg.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            sub.connect(sg); sg.connect(out);
+            sub.start(now); sub.stop(now + 0.095);
+
+            const notes = chainNum >= 4
+              ? [base, base * 1.25, base * 1.5, base * 2]
+              : chainNum >= 2
+                ? [base, base * 1.25, base * 1.5]
+                : [base, base * 1.5];
             notes.forEach((f, i) => {
               const osc = ctx.createOscillator(), g = ctx.createGain();
               osc.type = i === 0 ? 'triangle' : 'sine';
-              osc.frequency.setValueAtTime(f, now + i * 0.032);
-              g.gain.setValueAtTime(i === 0 ? 0.42 : 0.25, now + i * 0.032);
-              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.032 + 0.34);
+              osc.frequency.setValueAtTime(f, now + i * 0.028);
+              g.gain.setValueAtTime(i === 0 ? 0.42 : 0.24, now + i * 0.028);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.028 + 0.34);
               osc.connect(g); g.connect(out);
-              osc.start(now + i * 0.032); osc.stop(now + i * 0.032 + 0.35);
+              osc.start(now + i * 0.028); osc.stop(now + i * 0.028 + 0.36);
             });
           });
         }
@@ -2082,10 +2272,10 @@
       }
 
       function nextScoreLevelTarget(lv) {
-        if (lv === 1) return 3000;
-        if (lv === 2) return 10000;
-        if (lv === 3) return 25000;
-        if (lv === 4) return 55000;
+        if (lv === 1) return 5000;
+        if (lv === 2) return 18000;
+        if (lv === 3) return 50000;
+        if (lv === 4) return 120000;
         return null;
       }
 
@@ -2111,7 +2301,7 @@
         resetJuice();
 
         stageOverlayEl.classList.add('hidden');
-        ritzSpeechEl.textContent = '動かせるペアがなくなるまで挑戦！ 3連鎖か3球消しで「白い★手球」が降ってくるよ。';
+        ritzSpeechEl.textContent = '同数消しで隣の倍数まで一斉カット！ 3連鎖か3球消しで「★全消し手球」が降るよ。';
         updateHud();
         resizeCanvas();
       }
@@ -2187,37 +2377,39 @@
       // =========================================================
       // 8. JUICY BILLIARD ANIMATION ENGINE
       // =========================================================
-      const COLLIDE_DUR = 0.105;
-      const DIVIDE_DUR = 0.165;
-      const POP_DUR = 0.21;
+      const COLLIDE_DUR = 0.115;
+      const DIVIDE_DUR = 0.15;
+      const WAVE_DUR = 0.19;
+      const POP_DUR = 0.20;
 
       function phaseDuration(ph) {
         if (ph.kind === 'collide') return COLLIDE_DUR;
         if (ph.kind === 'divide') return DIVIDE_DUR;
-        if (ph.kind === 'pop') return POP_DUR;
+        if (ph.kind === 'wave') return WAVE_DUR;
+        if (ph.kind === 'pop') return ph.isCueBreak ? 0.26 : POP_DUR;
         if (ph.kind === 'fall') {
           let maxDist = 1;
           for (const d of ph.drops) maxDist = Math.max(maxDist, d.toY - d.fromY);
-          return Math.min(0.22, 0.085 + maxDist * 0.032);
+          return Math.min(0.20, 0.08 + maxDist * 0.028);
         }
         return 0.1;
       }
 
-      function spawnParticles(gx, gy, color, count, speed = 3.2, shape = 'dot', gravity = 5.4) {
+      function spawnParticles(gx, gy, color, count, speed = 3.6, shape = 'dot', gravity = 5.4) {
         for (let i = 0; i < count; i++) {
           const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.55;
           const spd = speed * (0.45 + Math.random() * 0.85);
           particles.push({
             x: gx + 0.5, y: gy + 0.5,
-            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - (gravity > 0 ? 1.1 : 0),
-            g: gravity, size: 0.075 + Math.random() * 0.1, color,
-            life: 0.32 + Math.random() * 0.26, maxLife: 0.58,
+            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - (gravity > 0 ? 1.15 : 0),
+            g: gravity, size: 0.08 + Math.random() * 0.105, color,
+            life: 0.34 + Math.random() * 0.28, maxLife: 0.62,
             rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 12, shape,
           });
         }
       }
 
-      function spawnRing(gx, gy, color, maxR = 1.4, dur = 0.3) {
+      function spawnRing(gx, gy, color, maxR = 1.45, dur = 0.32) {
         rings.push({ x: gx + 0.5, y: gy + 0.5, color, maxR, life: dur, maxLife: dur });
       }
 
@@ -2257,8 +2449,8 @@
         liveChain = Math.max(liveChain, newChain);
         maxChainThisRun = Math.max(maxChainThisRun, liveChain);
         if (newChain >= 2) {
-          comboPopScale = Math.min(1.48, 1.24 + newChain * 0.05);
-          comboBannerLife = 1.2;
+          comboPopScale = Math.min(1.52, 1.24 + newChain * 0.045);
+          comboBannerLife = 1.25;
         }
       }
 
@@ -2276,12 +2468,15 @@
         } else if (ph.kind === 'divide') {
           visualGrid = cloneNumGrid(ph.afterGrid);
           visualSpecGrid = cloneSpecGrid(ph.afterSpecs);
-          sound.playClack(1.04);
+          sound.playClack(1.06);
+          hitstopTimer = 0.022;
+          shakeTime = 0.06; shakeMag = 1.2;
           bumpCombo(1);
           const bs = getBilliardStyle(ph.q);
-          spawnTileFlash(ph.x, ph.y, bs.glow, 0.22);
-          spawnParticles(ph.x, ph.y, bs.main, 7, 2.7, 'dot', 4.8);
-          spawnRing(ph.x, ph.y, bs.main, 1.05, 0.24);
+          spawnTileFlash(ph.x, ph.y, bs.glow, 0.24);
+          spawnParticles(ph.x, ph.y, bs.main, 10, 3.4, 'dot', 4.6);
+          spawnParticles(ph.x, ph.y, '#FAF8F2', 5, 2.8, 'star', 3.0);
+          spawnRing(ph.x, ph.y, bs.main, 1.25, 0.26);
           score = ph.scoreAfter;
           const newLv = calcScoreLevel(score);
           if (newLv > scoreLevel) {
@@ -2292,10 +2487,42 @@
           spawnFloatText(ph.x, Math.min(GRID_H - 0.45, ph.y + 0.25), `+${ph.points.toLocaleString('ja-JP')}`, '#E2F2EA', false);
           ritzSpeechEl.textContent = `${ph.hi} ÷ ${ph.lo} = ${ph.q}！`;
           updateHud();
+        } else if (ph.kind === 'wave') {
+          // Division Shockwave hits adjacent multiples all at once!
+          visualGrid = cloneNumGrid(ph.afterGrid);
+          visualSpecGrid = cloneSpecGrid(ph.afterSpecs);
+          sound.playWaveSplit(ph.hits.length);
+          ritzMood = 'excited';
+          hitstopTimer = 0.026;
+          shakeTime = 0.08; shakeMag = Math.min(2.3, 1.1 + ph.hits.length * 0.32);
+          score = ph.scoreAfter;
+          const newLv = calcScoreLevel(score);
+          if (newLv > scoreLevel) {
+            scoreLevel = newLv;
+            spawnFloatText(2.5, 1.0, `LEVEL ${scoreLevel}!`, '#FDE68A', true);
+          }
+          for (const h of ph.hits) {
+            const bs = getBilliardStyle(h.newVal);
+            spawnTileFlash(h.x, h.y, '#FDE68A', 0.25);
+            spawnParticles(h.x, h.y, bs.main, 8, 3.2, 'dot', 4.4);
+            spawnParticles(h.x, h.y, '#FDE68A', 4, 2.8, 'star', 2.4);
+            spawnRing(h.x, h.y, '#CFA032', 1.25, 0.26);
+            spawnFloatText(h.x, Math.max(0.45, h.y - 0.32), `÷${h.div}→${h.newVal}`, '#FDE68A', true);
+          }
+          ritzSpeechEl.textContent = `割り算波及！ 隣の倍数 ${ph.hits.length} 球を一斉カット！`;
+          updateHud();
         } else if (ph.kind === 'pop') {
           visualGrid = cloneNumGrid(ph.beforeGrid);
           visualSpecGrid = cloneSpecGrid(ph.beforeSpecs);
-          if (ph.chain >= 2) ritzMood = 'excited';
+          if (ph.isCueBreak) {
+            sound.playCueBreak();
+            ritzMood = 'excited';
+            hitstopTimer = 0.036;
+            shakeTime = 0.12; shakeMag = 2.6;
+            triggerFlash('#FEF3C7', 0.09);
+          } else if (ph.chain >= 2) {
+            ritzMood = 'excited';
+          }
         } else {
           visualGrid = cloneNumGrid(ph.beforeGrid);
           visualSpecGrid = cloneSpecGrid(ph.beforeSpecs);
@@ -2307,7 +2534,7 @@
 
         if (ph.kind === 'collide') {
           const nextPh = activeTimeline[timelineIdx + 1];
-          if (nextPh && nextPh.kind === 'pop') {
+          if (nextPh && nextPh.kind === 'pop' && !nextPh.isCueBreak) {
             sound.playClack(1.18);
           }
         } else if (ph.kind === 'fall') {
@@ -2318,23 +2545,29 @@
           if (ph.wildSpawned) {
             sound.playBonusMove();
             const wd = ph.drops.find((d) => d.val === -1 && d.isRefill);
-            spawnFloatText(wd ? wd.x : 2.5, wd ? Math.max(0.6, wd.toY) : 1.0, '★手球 出現!', '#FDE68A', true);
-            if (wd) spawnRing(wd.x, wd.toY, '#CFA032', 1.3, 0.3);
+            spawnFloatText(wd ? wd.x : 2.5, wd ? Math.max(0.6, wd.toY) : 1.0, '★全消し手球 出現!', '#FDE68A', true);
+            if (wd) {
+              spawnRing(wd.x, wd.toY, '#CFA032', 1.45, 0.34);
+              spawnParticles(wd.x, wd.toY, '#FDE68A', 10, 3.0, 'star', 2.5);
+            }
           }
         } else if (ph.kind === 'pop') {
           bumpCombo(ph.chain);
-          sound.playChain(ph.chain);
-          hitstopTimer = ph.chain >= 2 ? 0.032 : 0.02;
-          if (ph.chain >= 2) {
-            shakeTime = 0.085; shakeMag = Math.min(2.4, 0.9 + ph.chain * 0.4);
+          if (!ph.isCueBreak) sound.playChain(ph.chain);
+          hitstopTimer = ph.isCueBreak ? 0.035 : ph.chain >= 3 ? 0.034 : ph.chain === 2 ? 0.026 : 0.018;
+          if (ph.chain >= 2 || ph.isCueBreak) {
+            shakeTime = 0.095; shakeMag = Math.min(2.8, 1.0 + ph.chain * 0.38);
           }
           let sumX = 0, sumY = 0;
           for (const c of ph.cells) {
             sumX += c.x; sumY += c.y;
             const bs = getBilliardStyle(c.val);
-            spawnTileFlash(c.x, c.y, bs.glow, 0.22);
-            spawnParticles(c.x, c.y, bs.main, 7, 2.9, 'dot', 5.0);
-            spawnRing(c.x, c.y, bs.main, 1.05, 0.24);
+            spawnTileFlash(c.x, c.y, bs.glow, 0.24);
+            spawnParticles(c.x, c.y, bs.main, ph.isCueBreak ? 12 : 9, 3.6, 'dot', 4.8);
+            if (ph.chain >= 2 || ph.isCueBreak) {
+              spawnParticles(c.x, c.y, '#FAF8F2', 4, 3.0, 'star', 2.6);
+            }
+            spawnRing(c.x, c.y, ph.isCueBreak ? '#CFA032' : bs.main, ph.isCueBreak ? 1.4 : 1.15, 0.26);
           }
 
           if (ph.cells.length > 0) {
@@ -2355,23 +2588,28 @@
                   specialHit = true;
                 }
                 if (cl.isTriple) specialHit = true;
-                const col = (cl.isPrime || cl.isTriple || cl.mult2 > 1) ? '#FDE68A' : '#FFFFFF';
-                spawnFloatText(cl.avgX, Math.max(0.45, cl.avgY - 0.4), cl.expr, col, cl.isPrime || cl.isTriple || ph.chain >= 2);
-                if (cl.isPrime || cl.isTriple) {
-                  spawnRing(cl.avgX, cl.avgY, '#CFA032', 1.45, 0.3);
+                const col = (ph.isCueBreak || cl.isPrime || cl.isTriple || cl.mult2 > 1) ? '#FDE68A' : '#FFFFFF';
+                spawnFloatText(cl.avgX, Math.max(0.45, cl.avgY - 0.4), cl.expr, col, ph.isCueBreak || cl.isPrime || cl.isTriple || ph.chain >= 2);
+                if (cl.isPrime || cl.isTriple || ph.isCueBreak) {
+                  spawnRing(cl.avgX, cl.avgY, '#CFA032', 1.55, 0.32);
                 }
               }
             }
-            if (specialHit) {
+            if (specialHit && !ph.isCueBreak) {
               sound.playTargetHit();
-              triggerFlash('#FEF3C7', 0.08);
+              triggerFlash('#FEF3C7', 0.07);
             }
-            spawnFloatText(avgX, Math.min(GRID_H - 0.45, avgY + 0.24), `+${ph.points.toLocaleString('ja-JP')}`, ph.chain >= 2 ? '#FEF08A' : '#FFFFFF', ph.chain >= 2);
+            if (ph.isCueBreak || ph.chain >= 4) {
+              spawnConfettiBurst(ph.isCueBreak ? 18 : 14);
+            }
+            spawnFloatText(avgX, Math.min(GRID_H - 0.45, avgY + 0.24), `+${ph.points.toLocaleString('ja-JP')}`, (ph.chain >= 2 || ph.isCueBreak) ? '#FEF08A' : '#FFFFFF', ph.chain >= 2 || ph.isCueBreak);
 
-            if (ph.chain >= 3) {
-              ritzSpeechEl.textContent = `${ph.chain}連鎖！ 割り算からきれいに連鎖したね。`;
-            } else if (ph.chain === 2) {
-              ritzSpeechEl.textContent = `2連鎖！ 同じ数が自動で消えたよ。`;
+            if (ph.isCueBreak) {
+              ritzSpeechEl.textContent = ph.targetVal > 0 ? `★ブレイク！ 盤面の ${ph.targetVal}番球を一斉ポケット！` : `★ダブルブレイク！`;
+            } else if (ph.chain >= 4) {
+              ritzSpeechEl.textContent = `${ph.chain}連鎖！！ ドミノ波及が止まらない！`;
+            } else if (ph.chain >= 2) {
+              ritzSpeechEl.textContent = `${ph.chain}連鎖！ いいリズムでつながったね。`;
             } else if (specialHit) {
               ritzSpeechEl.textContent = `素数ペア消去ボーナス！`;
             }
@@ -2428,7 +2666,7 @@
           ritzMood = isNewRecord ? 'clear' : 'oops';
           if (isNewRecord) {
             sound.playClear();
-            triggerFlash('#FEF3C7', 0.11);
+            triggerFlash('#FEF3C7', 0.10);
             spawnConfettiBurst(30);
             ritzSpeechEl.textContent = `動かせるペアが0組！ ハイスコア更新の ${score.toLocaleString('ja-JP')} 点（${scoreTurnsPlayed}手）だったよ。`;
           } else {
@@ -2444,14 +2682,16 @@
           lastAnnouncedLv = scoreLevel;
           ritzSpeechEl.textContent = levelUnlockSpeech(scoreLevel);
         } else if (pendingResult && pendingResult.wildRewarded) {
-          const why = pendingResult.triplesThisTurn > 0 ? '3球同時消去' : `${pendingResult.chains}連鎖`;
-          ritzSpeechEl.textContent = `${why}のご褒美で「白い★手球」が降ってきたよ！ 孤立した球の救出に使おう。`;
+          const why = pendingResult.bigClearsThisTurn > 0 ? '3球同時消去' : `${pendingResult.chains}連鎖`;
+          ritzSpeechEl.textContent = `${why}のご褒美で「★全消し手球」が降ってきたよ！ 狙った数字を盤面から一掃しよう。`;
         } else if (validPairs <= 2) {
-          ritzSpeechEl.textContent = `ピンチ！ 動かせるペアが残り ${validPairs} 組だよ。同数ペアや★手球で盤面を広げよう！`;
-        } else if (pendingResult && pendingResult.chains >= 2) {
-          ritzSpeechEl.textContent = `${pendingResult.chains}連鎖で +${pendingResult.totalGained.toLocaleString('ja-JP')} 点。3連鎖か3球消しで★手球が降るよ。`;
+          ritzSpeechEl.textContent = `ピンチ！ 動かせるペアが残り ${validPairs} 組だよ。同数波及や★手球で盤面を広げよう！`;
+        } else if (pendingResult && pendingResult.chains >= 3) {
+          ritzSpeechEl.textContent = `${pendingResult.chains}連鎖（+${pendingResult.totalGained.toLocaleString('ja-JP')}点）！ 爽快なドミノ連鎖！`;
+        } else if (pendingResult && pendingResult.totalWaveSplits > 0) {
+          ritzSpeechEl.textContent = `割り算波及で ${pendingResult.totalWaveSplits} 球カット（+${pendingResult.totalGained.toLocaleString('ja-JP')}点）！`;
         } else if (pendingResult && pendingResult.totalGained > 0) {
-          ritzSpeechEl.textContent = `+${pendingResult.totalGained.toLocaleString('ja-JP')} 点。商が隣と同じ数になる割り算を探すと連鎖するよ。`;
+          ritzSpeechEl.textContent = `+${pendingResult.totalGained.toLocaleString('ja-JP')} 点。同数ペアを消すと隣の倍数も一気に割れるよ。`;
         }
 
         mode = 'idle';
@@ -2818,8 +3058,8 @@
       function drawLiveComboBanner(c, cssW) {
         if (liveChain < 2 || comboBannerLife <= 0) return;
         const alpha = Math.min(1, comboBannerLife * 2.2);
-        const label = liveChain >= 4 ? 'AMAZING!' : liveChain === 3 ? 'GREAT!' : 'NICE!';
-        const pillColor = liveChain >= 4 ? '#C4535A' : liveChain === 3 ? '#B97B14' : '#0F6B7A';
+        const label = liveChain >= 9 ? 'UNSTOPPABLE!' : liveChain >= 6 ? 'FEVER!' : liveChain >= 4 ? 'AMAZING!' : liveChain === 3 ? 'GREAT!' : 'NICE!';
+        const pillColor = liveChain >= 6 ? '#7B5CA6' : liveChain >= 4 ? '#C4535A' : liveChain === 3 ? '#B97B14' : '#0F6B7A';
         c.save();
         c.globalAlpha = alpha;
         c.translate(cssW / 2, boardOffY + 24);
@@ -2961,6 +3201,7 @@
         // Build lookup sets for currently animated cells
         const skipCells = new Set();
         const popSet = new Set();
+        const waveSet = new Set();
         if (ph && ph.kind === 'collide') {
           skipCells.add(`${ph.x1},${ph.y1}`);
         } else if (ph && ph.kind === 'fall') {
@@ -2969,9 +3210,32 @@
           }
         } else if (ph && ph.kind === 'pop') {
           for (const c of ph.cells) popSet.add(`${c.x},${c.y}`);
+        } else if (ph && ph.kind === 'wave') {
+          for (const h of ph.hits) waveSet.add(`${h.x},${h.y}`);
         }
 
-        // Draw static / glowing / newly divided billiard balls
+        // Draw ★ Cue Break gold shot trajectories behind popping balls
+        if (ph && ph.kind === 'pop' && ph.isCueBreak && ph.cueOrigin) {
+          const ox = boardOffX + (ph.cueOrigin.x + 0.5) * tileSize;
+          const oy = boardOffY + (ph.cueOrigin.y + 0.5) * tileSize;
+          ctx.save();
+          ctx.strokeStyle = '#E5B84B';
+          ctx.lineWidth = Math.max(2.5, (1 - prog) * 5);
+          ctx.globalAlpha = Math.max(0, (1 - prog) * 0.9);
+          ctx.lineCap = 'round';
+          for (const c of ph.cells) {
+            const tx = boardOffX + (c.x + 0.5) * tileSize;
+            const ty = boardOffY + (c.y + 0.5) * tileSize;
+            if (tx === ox && ty === oy) continue;
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(tx, ty);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Draw static / glowing / waving / pocketing billiard balls
         for (let y = 0; y < GRID_H; y++) {
           for (let x = 0; x < GRID_W; x++) {
             const key = `${x},${y}`;
@@ -3004,15 +3268,29 @@
               sy = 1 - p * 0.12;
               py += (1 - sy) * tileSize * 0.28;
             }
-            // Quotient creation elastic pop on 'divide'
-            let mg = popSet.has(key) ? prog : 0;
+
+            let mg = 0;
             if (ph && ph.kind === 'divide' && ph.x === x && ph.y === y) {
-              const pop = 1 + Math.sin(prog * Math.PI) * 0.15;
+              // Crisp quotient creation recoil pop
+              const pop = 1 + Math.sin(prog * Math.PI) * 0.20;
               sx *= pop; sy *= pop;
-              mg = Math.max(mg, prog);
-            } else if (mg > 0) {
-              const pop = 1 + Math.sin(mg * Math.PI) * 0.08;
+              mg = prog;
+            } else if (waveSet.has(key)) {
+              // Crisp shockwave-split bounce
+              const pop = 1 + Math.sin(prog * Math.PI) * 0.22;
               sx *= pop; sy *= pop;
+              mg = prog;
+            } else if (popSet.has(key)) {
+              // Swell quickly then zip-shrink cleanly like snapping into a billiard pocket!
+              mg = prog;
+              if (prog < 0.34) {
+                const k = 1 + Math.sin((prog / 0.34) * Math.PI) * 0.16;
+                sx *= k; sy *= k;
+              } else {
+                const shrink = (prog - 0.34) / 0.66;
+                const k = Math.max(0.18, 1 - shrink * shrink * 0.82);
+                sx *= k; sy *= k;
+              }
             }
 
             const cellSpec = (visualSpecGrid && visualSpecGrid[y]) ? visualSpecGrid[y][x] : '';
@@ -3020,19 +3298,46 @@
           }
         }
 
-        // Draw animated colliding ball sliding smoothly into target ball
+        // Draw Division Shockwave beams racing from cleared cluster into split multiple balls
+        if (ph && ph.kind === 'wave' && ph.hits) {
+          ctx.save();
+          ctx.strokeStyle = '#E8B84A';
+          ctx.lineWidth = Math.max(2.5, (1 - prog) * 5.5);
+          ctx.globalAlpha = Math.max(0, (1 - prog) * 0.92);
+          ctx.lineCap = 'round';
+          for (const h of ph.hits) {
+            const x0 = boardOffX + (h.fromX + 0.5) * tileSize;
+            const y0 = boardOffY + (h.fromY + 0.5) * tileSize;
+            const x1 = boardOffX + (h.x + 0.5) * tileSize;
+            const y1 = boardOffY + (h.y + 0.5) * tileSize;
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x1, y1);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Draw animated colliding ball with brief anticipation pullback + snappy break strike
         if (ph && ph.kind === 'collide') {
-          const ease = 1 - Math.pow(1 - prog, 2.4);
+          let tMove;
+          if (prog < 0.24) {
+            tMove = -0.11 * Math.sin((prog / 0.24) * Math.PI);
+          } else {
+            const u = (prog - 0.24) / 0.76;
+            tMove = 1 - Math.pow(1 - u, 2.8);
+          }
           const x0 = boardOffX + ph.x1 * tileSize, y0 = boardOffY + ph.y1 * tileSize;
           const x1 = boardOffX + ph.x2 * tileSize, y1 = boardOffY + ph.y2 * tileSize;
+          const stretch = prog >= 0.24 ? 1.07 : 0.96;
           drawBilliardBall(
             ctx,
             ph.valA,
-            x0 + (x1 - x0) * ease * 0.86,
-            y0 + (y1 - y0) * ease * 0.86,
+            x0 + (x1 - x0) * tMove * 0.88,
+            y0 + (y1 - y0) * tMove * 0.88,
             tileSize,
             pal,
-            { scaleX: 1.04, scaleY: 1.04, spec: ph.specA || '' }
+            { scaleX: stretch, scaleY: stretch, spec: ph.specA || '' }
           );
         }
 
@@ -3050,7 +3355,7 @@
           ctx.restore();
         }
 
-        // Selected ball ring + Live Division / Chain Preview Pills on valid neighbors
+        // Selected ball ring + Live Division / Shockwave / ★ Break Preview Pills
         if (mode === 'idle' && selectedCell) {
           const { x, y } = selectedCell;
           const scx = boardOffX + (x + 0.5) * tileSize;
@@ -3086,11 +3391,11 @@
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // Crisp live division / chain preview pill near bottom of neighbor ball
-            const fontSize = Math.max(10, Math.round(tileSize * 0.175));
+            // Crisp live division / wave / chain preview pill near bottom of neighbor ball
+            const fontSize = Math.max(10, Math.round(tileSize * 0.172));
             ctx.font = `800 ${fontSize}px ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif`;
             const tw = ctx.measureText(pv.label).width;
-            const pw = Math.min(tileSize + 10, tw + 11);
+            const pw = Math.min(tileSize + 14, tw + 11);
             const phPill = Math.max(17, Math.round(fontSize + 7));
             const pillX = Math.max(feltX + 2, Math.min(feltX + feltW - pw - 2, ncx - pw / 2));
             const pillY = Math.min(feltY + feltH - phPill - 2, ncy + ringR - phPill * 0.62);
@@ -3127,8 +3432,8 @@
         // Shockwave rings
         for (const rg of rings) {
           const p = 1 - rg.life / rg.maxLife;
-          ctx.save(); ctx.globalAlpha = Math.max(0, (1 - p) * 0.8);
-          ctx.strokeStyle = rg.color; ctx.lineWidth = Math.max(1.5, (1 - p) * 4);
+          ctx.save(); ctx.globalAlpha = Math.max(0, (1 - p) * 0.85);
+          ctx.strokeStyle = rg.color; ctx.lineWidth = Math.max(1.5, (1 - p) * 4.5);
           ctx.beginPath(); ctx.arc(boardOffX + rg.x * tileSize, boardOffY + rg.y * tileSize, (0.2 + p * rg.maxR) * tileSize, 0, Math.PI * 2);
           ctx.stroke(); ctx.restore();
         }
@@ -3158,7 +3463,8 @@
           ctx.save(); ctx.globalAlpha = a;
           ctx.font = `800 ${Math.max(13, Math.round(tileSize * (ft.big ? 0.30 : 0.22)))}px ui-monospace, SFMono-Regular, Menlo, sans-serif`;
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          const tx = Math.max(48, Math.min(cssW - 48, boardOffX + ft.x * tileSize));
+          const halfW = ctx.measureText(ft.text).width / 2 + 10;
+          const tx = Math.max(halfW, Math.min(cssW - halfW, boardOffX + ft.x * tileSize));
           const ty = Math.max(24, Math.min(cssH - 20, boardOffY + ft.y * tileSize));
           ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(15, 24, 22, 0.82)'; ctx.strokeText(ft.text, tx, ty);
           ctx.fillStyle = ft.color; ctx.fillText(ft.text, tx, ty); ctx.restore();
@@ -3261,23 +3567,27 @@
           const sp = specBoard[y] ? specBoard[y][x] : '';
           let validCount = 0;
           let chainCount = 0;
+          let waveCount = 0;
           for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
             const pv = previewDivideMove(board, x, y, x + dx, y + dy);
             if (pv) {
               validCount++;
               if (pv.willChain) chainCount++;
+              if (pv.waveCount > 0) waveCount += pv.waveCount;
             }
           }
           if (val === -1) {
-            ritzSpeechEl.textContent = '★万能手球：上下左右どの数字の球にぶつけても即消去できるよ。';
+            ritzSpeechEl.textContent = '★全消し手球：ぶつけた数字を盤面じゅうから一斉ポケットできるよ！';
           } else if (sp === 'x2') {
             ritzSpeechEl.textContent = `×2付き ${val}番球：割り算した商にも×2が引き継がれて得点が2倍になるよ。`;
+          } else if (waveCount > 0) {
+            ritzSpeechEl.textContent = `${val}番球：金色の「波及!」にぶつけると、隣の倍数まで一気に割れて大連鎖を狙えるよ！`;
           } else if (chainCount > 0) {
             ritzSpeechEl.textContent = `${val}番球：金色の「連鎖!」プレビューにぶつけると割り算から自動連鎖するよ！`;
           } else if (validCount === 0) {
             ritzSpeechEl.textContent = `${val}番球：今は隣に割れる球がないよ。周りの球を割って同じ数や約数を作ろう。`;
           } else if (isPrimeNum(val)) {
-            ritzSpeechEl.textContent = `素数 ${val}番球：同じ ${val} どうしで消すと素数ボーナス！（隣に倍数があれば割れるよ）`;
+            ritzSpeechEl.textContent = `素数 ${val}番球：同じ ${val} どうしで消すと素数ボーナス＆波及！（隣に倍数があれば割れるよ）`;
           } else {
             ritzSpeechEl.textContent = `${val}番球：プレビューが出ている隣球をタップ（またはドラッグ）すると割れるよ。`;
           }
