@@ -825,9 +825,9 @@
         <button id="btnCloseHelp" type="button" class="press modal-close" aria-label="閉じる">✕</button>
       </div>
       <ol class="help-steps">
-        <li><b>1.</b><span><b>上下左右に隣り合う2マス</b>を入れ替え、同じ色の宝石をタテかヨコに<b>3つ以上</b>そろえて消します（同じ色でも数字が違う宝石どうしは入れ替えできます）。</span></li>
+        <li><b>1.</b><span><b>上下左右に隣り合う2マス</b>を入れ替え、同じ色の宝石をタテかヨコに<b>3つ以上</b>そろえて消します（同じ色でも数字やマークが違う宝石どうしは入れ替えできます）。</span></li>
         <li><b>2.</b><span>宝石には<b>1〜9の数字</b>が入っています。消した1まとまりの合計が<b>「目標」ピッタリ</b>（初回15・以降14〜22）になると大ボーナス（+800×連鎖）＆<b>残り手数 +1</b>！</span></li>
-        <li><b>3.</b><span>消すと上から新しい宝石がランダムに降って追加連鎖が発生します。<b>3連鎖以上</b>でも残り手数が回復し、スコアでレベルが上がるとギミックも登場します。</span></li>
+        <li><b>3.</b><span>スコアでレベルが上がると、計算がさらに面白くなる<b>「×2」「★ワイルド」「マイナス（-1〜-4）」</b>の3種類の宝石が順に登場します（タップすると説明が出ます）。</span></li>
       </ol>
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding-top:4px;border-top:1px solid var(--line);">
         <span>登場する宝石とギミック</span>
@@ -847,70 +847,70 @@
 
       const GIMMICK_GUIDE = [
         { lv: 1, icon: '💎', name: '数字つき宝石（1〜9 / 4色）', desc: '同じ色を3つ以上そろえて消去。消した1まとまりの数字合計を「目標」（14〜22）ピッタリにすると大ボーナス（+800×連鎖）＆残り手数+1！' },
-        { lv: 2, icon: '❄️', name: '氷の宝石（Lv.2〜）', desc: '動かせず凍ったままでは揃わない。隣で3つそろえると解凍して通常宝石になる（中の数字はそのまま）。' },
-        { lv: 3, icon: '🪨', name: 'おじゃま石（Lv.3〜）', desc: '動かせる無色ブロック（数字なし）。隣で3つそろえると一緒にくだけてボーナス点が入る。' },
-        { lv: 4, icon: '⛓️', name: '鎖の宝石（Lv.4〜）', desc: '直接動かせないが重力で落下する。同じ色の宝石とそろえて消せ、数字もそのまま計算に使える。' },
+        { lv: 2, icon: '✖️', name: '×2 ボーナス宝石（Lv.2〜）', desc: '右上に「×2」が付いた宝石。混ぜて消すと、その組の得点（ピッタリボーナス込み）が2倍！ 2個混ぜれば4倍。' },
+        { lv: 3, icon: '★', name: '★ワイルド数字（Lv.3〜）', desc: '足りない数字（1〜9）に自動で変わって目標ピッタリを達成しやすくする万能宝石（例：5+7+★(6)=18）。' },
+        { lv: 4, icon: '➖', name: 'マイナス宝石（-1〜-4 / Lv.4〜）', desc: '合計からその数だけ引き算される宝石（例：8+9-2=15）。大きい数字や4個消しの合計調整に大活躍！' },
       ];
 
       // =========================================================
-      // 2. SCORE ATTACK ENGINE (NUMBERED JEWELS + TARGET SUM)
+      // 2. SCORE ATTACK ENGINE (NUMBERED JEWELS + MATH GIMMICKS)
       // =========================================================
-      const COLOR_OF = { R: 'R', '1': 'R', B: 'B', '2': 'B', Y: 'Y', '3': 'Y', G: 'G', '4': 'G' };
-      const THAW_MAP = { r: 'R', b: 'B', y: 'Y', g: 'G' };
-      const CHAINED_SET = new Set(['1', '2', '3', '4']);
+      const COLOR_OF = { R: 'R', B: 'B', Y: 'Y', G: 'G' };
       const SCORE_START_MOVES = 20;
       const SCORE_MAX_MOVES = 30;
       const COLORS_4 = ['R', 'B', 'Y', 'G'];
-      const ICE_4 = ['r', 'b', 'y', 'g'];
-      const CHAINED_4 = ['1', '2', '3', '4'];
       const SCORE_NUM_POOL = [1, 2, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9];
+      const NEG_NUM_POOL = [-1, -2, -2, -3, -3, -4];
       const TARGET_CANDIDATES = [14, 15, 16, 17, 18, 20, 21, 22];
 
       function randJewelNum() {
         return SCORE_NUM_POOL[Math.floor(Math.random() * SCORE_NUM_POOL.length)];
       }
-      function hasJewelNumber(ch) {
-        return !!(COLOR_OF[ch] || THAW_MAP[ch]);
+      function randNegNum() {
+        return NEG_NUM_POOL[Math.floor(Math.random() * NEG_NUM_POOL.length)];
       }
       function isMovable(ch) {
-        return ch === '.' || ch === 'R' || ch === 'B' || ch === 'Y' || ch === 'G' || ch === 'O';
+        return ch === '.' || !!COLOR_OF[ch];
       }
       function isMovableBlock(ch) {
-        return ch === 'R' || ch === 'B' || ch === 'Y' || ch === 'G' || ch === 'O';
+        return !!COLOR_OF[ch];
       }
       function cloneGrid(g) { return g.map((r) => r.slice()); }
       function cloneNumGrid(ng) { return ng ? ng.map((r) => r.slice()) : null; }
+      function cloneSpecGrid(sg) { return sg ? sg.map((r) => r.slice()) : null; }
+      function createEmptySpecGrid() {
+        return Array.from({ length: GRID_H }, () => Array(GRID_W).fill(''));
+      }
 
-      function canSwapCells(g, x1, y1, x2, y2, ng = null) {
+      function canSwapCells(g, x1, y1, x2, y2, ng = null, sg = null) {
         const h = g.length, w = g[0].length;
         if (x1 < 0 || x1 >= w || y1 < 0 || y1 >= h) return false;
         if (x2 < 0 || x2 >= w || y2 < 0 || y2 >= h) return false;
         if (Math.abs(x1 - x2) + Math.abs(y1 - y2) !== 1) return false;
         const a = g[y1][x1], b = g[y2][x2];
-        if (a === b && (!ng || ng[y1][x1] === ng[y2][x2])) return false;
+        const sameNum = !ng || ng[y1][x1] === ng[y2][x2];
+        const sameSpec = !sg || sg[y1][x1] === sg[y2][x2];
+        if (a === b && sameNum && sameSpec) return false;
         if (y1 === y2) return isMovable(a) && isMovable(b);
         return isMovableBlock(a) && isMovableBlock(b);
       }
 
-      function applyGravityWithNums(g, ng) {
+      function applyGravityWithMeta(g, ng, sg) {
         const h = g.length, w = g[0].length;
         const drops = [];
         for (let x = 0; x < w; x++) {
           let writeY = h - 1;
           for (let y = h - 1; y >= 0; y--) {
             const ch = g[y][x];
-            if (ch === '#') {
-              writeY = y - 1;
-            } else if (ch !== '.') {
+            if (ch !== '.') {
               const num = ng ? ng[y][x] : 0;
+              const spec = sg ? sg[y][x] : '';
               if (y !== writeY) {
-                drops.push({ x, fromY: y, toY: writeY, ch, num });
+                drops.push({ x, fromY: y, toY: writeY, ch, num, spec });
                 g[writeY][x] = ch;
                 g[y][x] = '.';
-                if (ng) {
-                  ng[writeY][x] = num;
-                  ng[y][x] = 0;
-                }
+                if (ng) { ng[writeY][x] = num; ng[y][x] = 0; }
+                if (sg) { sg[writeY][x] = spec; sg[y][x] = ''; }
               }
               writeY--;
             }
@@ -948,7 +948,7 @@
         return any ? matched : null;
       }
 
-      function extractMatchGroups(g, ng, matched) {
+      function extractMatchGroups(g, ng, sg, matched) {
         const h = g.length, w = g[0].length;
         const seen = Array.from({ length: h }, () => Array(w).fill(false));
         const groups = [];
@@ -961,7 +961,11 @@
             const cells = [];
             while (q.length > 0) {
               const [cx, cy] = q.shift();
-              cells.push({ x: cx, y: cy, ch: g[cy][cx], col, num: ng ? ng[cy][cx] : 0 });
+              cells.push({
+                x: cx, y: cy, ch: g[cy][cx], col,
+                num: ng ? ng[cy][cx] : 0,
+                spec: sg ? sg[cy][cx] : '',
+              });
               for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
                 const nx = cx + dx, ny = cy + dy;
                 if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
@@ -973,14 +977,60 @@
               }
             }
             cells.sort((a, b) => (a.y - b.y) || (a.x - b.x));
-            const nums = cells.map((c) => c.num).filter((n) => n > 0);
-            const sum = nums.reduce((acc, n) => acc + n, 0);
+            let fixedSum = 0;
+            let wildCount = 0;
+            let mult2Count = 0;
+            for (const c of cells) {
+              if (c.spec === 'wild') wildCount++;
+              else fixedSum += c.num;
+              if (c.spec === 'x2') mult2Count++;
+            }
             const avgX = cells.reduce((acc, c) => acc + c.x, 0) / cells.length;
             const avgY = cells.reduce((acc, c) => acc + c.y, 0) / cells.length;
-            groups.push({ col, cells, nums, sum, avgX, avgY });
+            groups.push({ col, cells, fixedSum, wildCount, mult2Count, avgX, avgY });
           }
         }
         return groups;
+      }
+
+      function distributeWildSum(needed, count) {
+        const vals = [];
+        let rem = needed;
+        for (let i = 0; i < count; i++) {
+          const left = count - 1 - i;
+          const v = Math.max(1, Math.min(9, rem - left));
+          vals.push(v);
+          rem -= v;
+        }
+        return vals;
+      }
+
+      function formatGroupFormula(grp, wildVals, isTargetHit, targetVal, scoreMult) {
+        let wi = 0;
+        let out = '';
+        for (const c of grp.cells) {
+          let token = '';
+          let isNeg = false;
+          if (c.spec === 'wild') {
+            token = (isTargetHit && wildVals && wi < wildVals.length) ? `★(${wildVals[wi++]})` : '★';
+          } else if (c.num < 0) {
+            isNeg = true;
+            token = String(c.num); // already starts with '-'
+          } else {
+            token = String(c.num);
+          }
+          if (!out) out = token;
+          else out += isNeg ? token : `+${token}`;
+        }
+        if (isTargetHit) {
+          out += `=${targetVal}`;
+        } else if (grp.wildCount > 0) {
+          out += `=${grp.fixedSum}+★`;
+        } else {
+          out += `=${grp.fixedSum}`;
+        }
+        if (scoreMult > 1) out += ` ×${scoreMult}`;
+        return out;
       }
 
       function calcScoreLevel(sc) {
@@ -991,51 +1041,67 @@
       }
 
       function scoreLevelDesc(lv) {
-        if (lv === 1) return '4色宝石';
-        if (lv === 2) return '氷の宝石登場';
-        if (lv === 3) return 'おじゃま石登場';
-        return '全ギミック登場';
+        if (lv === 1) return '4色宝石（1〜9）';
+        if (lv === 2) return '×2宝石登場';
+        if (lv === 3) return '★ワイルド登場';
+        return 'マイナス宝石登場';
       }
 
-      function countSpecials(g) {
-        let ice = 0, ojama = 0, chained = 0;
+      function levelUnlockSpeech(lv) {
+        if (lv === 2) return 'Lv.2！ 右上に「×2」の付いた得点2倍宝石が出るようになったよ。';
+        if (lv === 3) return 'Lv.3！ 足りない数字に自動で変わる「★ワイルド宝石」が登場したよ。';
+        if (lv === 4) return 'Lv.4！ 合計から引き算できる「マイナス宝石（-1〜-4）」が登場したよ。';
+        return '';
+      }
+
+      function countMathSpecials(g, ng, sg) {
+        let x2 = 0, wild = 0, neg = 0;
         for (let y = 0; y < g.length; y++) {
           for (let x = 0; x < g[0].length; x++) {
-            const c = g[y][x];
-            if (THAW_MAP[c]) ice++;
-            else if (c === 'O') ojama++;
-            else if (CHAINED_SET.has(c)) chained++;
+            if (g[y][x] === '.') continue;
+            if (sg[y][x] === 'x2') x2++;
+            else if (sg[y][x] === 'wild') wild++;
+            if (ng[y][x] < 0) neg++;
           }
         }
-        return { ice, ojama, chained };
+        return { x2, wild, neg };
       }
 
-      function hasAnyValidSwap(g, ng = null) {
+      function hasAnyValidSwap(g, ng = null, sg = null) {
         const h = g.length, w = g[0].length;
         for (let y = 0; y < h; y++) {
           for (let x = 0; x < w; x++) {
-            if (x + 1 < w && canSwapCells(g, x, y, x + 1, y, ng)) return true;
-            if (y + 1 < h && canSwapCells(g, x, y, x, y + 1, ng)) return true;
+            if (x + 1 < w && canSwapCells(g, x, y, x + 1, y, ng, sg)) return true;
+            if (y + 1 < h && canSwapCells(g, x, y, x, y + 1, ng, sg)) return true;
           }
         }
         return false;
       }
 
-      function findImmediateMatchSums(g, ng) {
+      function findImmediateMatchSums(g, ng, sg) {
         const h = g.length, w = g[0].length;
         const sums = new Set();
         for (let y = 0; y < h; y++) {
           for (let x = 0; x < w; x++) {
             for (const [nx, ny] of [[x + 1, y], [x, y + 1]]) {
-              if (nx >= w || ny >= h || !canSwapCells(g, x, y, nx, ny, ng)) continue;
+              if (nx >= w || ny >= h || !canSwapCells(g, x, y, nx, ny, ng, sg)) continue;
               const cg = cloneGrid(g);
               const cn = cloneNumGrid(ng);
+              const cs = cloneSpecGrid(sg);
               const t = cg[y][x]; cg[y][x] = cg[ny][nx]; cg[ny][nx] = t;
               const tn = cn[y][x]; cn[y][x] = cn[ny][nx]; cn[ny][nx] = tn;
+              const ts = cs[y][x]; cs[y][x] = cs[ny][nx]; cs[ny][nx] = ts;
               const m = findMatches(cg);
               if (!m) continue;
-              for (const grp of extractMatchGroups(cg, cn, m)) {
-                if (grp.sum > 0) sums.add(grp.sum);
+              for (const grp of extractMatchGroups(cg, cn, cs, m)) {
+                if (grp.wildCount === 0) {
+                  if (grp.fixedSum > 0) sums.add(grp.fixedSum);
+                } else {
+                  for (const cand of TARGET_CANDIDATES) {
+                    const need = cand - grp.fixedSum;
+                    if (need >= grp.wildCount && need <= grp.wildCount * 9) sums.add(cand);
+                  }
+                }
               }
             }
           }
@@ -1043,9 +1109,9 @@
         return sums;
       }
 
-      function pickNextTargetSum(g, ng, prevTarget) {
+      function pickNextTargetSum(g, ng, sg, prevTarget) {
         const pool = TARGET_CANDIDATES.filter((v) => v !== prevTarget);
-        const reachable = findImmediateMatchSums(g, ng);
+        const reachable = findImmediateMatchSums(g, ng, sg);
         const good = pool.filter((v) => reachable.has(v));
         if (good.length > 0) {
           return good[Math.floor(Math.random() * good.length)];
@@ -1054,7 +1120,7 @@
       }
 
       function generateNumGridForBoard(g) {
-        return g.map((row) => row.map((ch) => (hasJewelNumber(ch) ? randJewelNum() : 0)));
+        return g.map((row) => row.map((ch) => (COLOR_OF[ch] ? randJewelNum() : 0)));
       }
 
       function generateRandomScoreState() {
@@ -1071,22 +1137,24 @@
             }
           }
           const ng = generateNumGridForBoard(g);
-          const sums = findImmediateMatchSums(g, ng);
+          const sg = createEmptySpecGrid();
+          const sums = findImmediateMatchSums(g, ng, sg);
           if (sums.size > 0) {
-            if (!fallback) fallback = { grid: g, nums: ng };
-            if (sums.has(15)) return { grid: g, nums: ng };
+            if (!fallback) fallback = { grid: g, nums: ng, specs: sg };
+            if (sums.has(15)) return { grid: g, nums: ng, specs: sg };
           }
         }
         if (fallback) return fallback;
         const g = Array.from({ length: GRID_H }, (_, y) =>
           Array.from({ length: GRID_W }, (_, x) => COLORS_4[(x + y * 2) % 4])
         );
-        return { grid: g, nums: generateNumGridForBoard(g) };
+        return { grid: g, nums: generateNumGridForBoard(g), specs: createEmptySpecGrid() };
       }
 
-      function refillScoreGridWithNums(g, ng, level) {
+      function refillScoreGridWithMeta(g, ng, sg, level, forcedUnlockLv = 0) {
         const drops = [];
-        const counts = countSpecials(g);
+        const counts = countMathSpecials(g, ng, sg);
+        let forcedUsed = false;
         for (let x = 0; x < GRID_W; x++) {
           let emptyCount = 0;
           for (let y = 0; y < GRID_H; y++) {
@@ -1095,47 +1163,74 @@
           }
           if (emptyCount === 0) continue;
           for (let y = emptyCount - 1; y >= 0; y--) {
-            let ch = COLORS_4[Math.floor(Math.random() * 4)];
-            const roll = Math.random();
-            if (level >= 4 && roll < 0.05 && counts.chained < 3) {
-              ch = CHAINED_4[Math.floor(Math.random() * 4)];
-              counts.chained++;
-            } else if (level >= 3 && roll < 0.11 && counts.ojama < 4) {
-              ch = 'O';
-              counts.ojama++;
-            } else if (level >= 2 && roll < 0.17 && counts.ice < 4) {
-              ch = ICE_4[Math.floor(Math.random() * 4)];
-              counts.ice++;
+            const ch = COLORS_4[Math.floor(Math.random() * 4)];
+            let num = randJewelNum();
+            let spec = '';
+
+            if (!forcedUsed && forcedUnlockLv === 2 && counts.x2 < 4) {
+              spec = 'x2';
+              counts.x2++;
+              forcedUsed = true;
+            } else if (!forcedUsed && forcedUnlockLv === 3 && counts.wild < 3) {
+              spec = 'wild';
+              num = 0;
+              counts.wild++;
+              forcedUsed = true;
+            } else if (!forcedUsed && forcedUnlockLv === 4 && counts.neg < 4) {
+              num = randNegNum();
+              counts.neg++;
+              forcedUsed = true;
+            } else {
+              const roll = Math.random();
+              if (level >= 4 && roll < 0.08 && counts.neg < 4) {
+                num = randNegNum();
+                counts.neg++;
+              } else if (level >= 3 && roll < 0.15 && counts.wild < 3) {
+                spec = 'wild';
+                num = 0;
+                counts.wild++;
+              } else if (level >= 2 && roll < 0.24 && counts.x2 < 4) {
+                spec = 'x2';
+                counts.x2++;
+              }
             }
-            const num = hasJewelNumber(ch) ? randJewelNum() : 0;
+
             g[y][x] = ch;
             ng[y][x] = num;
-            drops.push({ x, fromY: y - emptyCount, toY: y, ch, num });
+            sg[y][x] = spec;
+            drops.push({ x, fromY: y - emptyCount, toY: y, ch, num, spec });
           }
         }
         return drops;
       }
 
-      function simulateScoreSwapTimeline(origGrid, origNums, x1, y1, x2, y2, startScore, startTargetSum) {
-        if (!canSwapCells(origGrid, x1, y1, x2, y2, origNums)) return null;
+      function simulateScoreSwapTimeline(origGrid, origNums, origSpecs, x1, y1, x2, y2, startScore, startTargetSum) {
+        if (!canSwapCells(origGrid, x1, y1, x2, y2, origNums, origSpecs)) return null;
         const h = origGrid.length, w = origGrid[0].length;
         const a = origGrid[y1][x1], b = origGrid[y2][x2];
         const numA = origNums[y1][x1], numB = origNums[y2][x2];
+        const specA = origSpecs[y1][x1], specB = origSpecs[y2][x2];
         const g = cloneGrid(origGrid);
         const ng = cloneNumGrid(origNums);
+        const sg = cloneSpecGrid(origSpecs);
         const timeline = [];
         const beforeSwap = cloneGrid(g);
         const beforeSwapNums = cloneNumGrid(ng);
+        const beforeSwapSpecs = cloneSpecGrid(sg);
         g[y1][x1] = b; g[y2][x2] = a;
         ng[y1][x1] = numB; ng[y2][x2] = numA;
+        sg[y1][x1] = specB; sg[y2][x2] = specA;
         timeline.push({
-          kind: 'swap', x1, y1, x2, y2, a, b, numA, numB,
+          kind: 'swap', x1, y1, x2, y2, a, b, numA, numB, specA, specB,
           beforeGrid: beforeSwap, afterGrid: cloneGrid(g),
           beforeNums: beforeSwapNums, afterNums: cloneNumGrid(ng),
+          beforeSpecs: beforeSwapSpecs, afterSpecs: cloneSpecGrid(sg),
         });
 
         let chains = 0;
         let runningScore = startScore;
+        let prevLevel = calcScoreLevel(startScore);
+        let pendingUnlockLv = 0;
         let totalGained = 0;
         let curTarget = startTargetSum;
         let targetHitsThisTurn = 0;
@@ -1146,14 +1241,18 @@
           safety++;
           const beforeFall = cloneGrid(g);
           const beforeFallNums = cloneNumGrid(ng);
-          const gravDrops = applyGravityWithNums(g, ng);
-          const refillDrops = refillScoreGridWithNums(g, ng, calcScoreLevel(runningScore));
+          const beforeFallSpecs = cloneSpecGrid(sg);
+          const curLv = calcScoreLevel(runningScore);
+          const gravDrops = applyGravityWithMeta(g, ng, sg);
+          const refillDrops = refillScoreGridWithMeta(g, ng, sg, curLv, pendingUnlockLv);
+          if (refillDrops.length > 0) pendingUnlockLv = 0;
           const allDrops = gravDrops.concat(refillDrops);
           if (allDrops.length > 0) {
             timeline.push({
               kind: 'fall', drops: allDrops,
               beforeGrid: beforeFall, afterGrid: cloneGrid(g),
               beforeNums: beforeFallNums, afterNums: cloneNumGrid(ng),
+              beforeSpecs: beforeFallSpecs, afterSpecs: cloneSpecGrid(sg),
             });
           }
 
@@ -1163,81 +1262,74 @@
 
           const beforeMatch = cloneGrid(g);
           const beforeMatchNums = cloneNumGrid(ng);
-          const rawGroups = extractMatchGroups(g, ng, matched);
+          const beforeMatchSpecs = cloneSpecGrid(sg);
+          const rawGroups = extractMatchGroups(g, ng, sg, matched);
 
           const cells = [];
-          const ojamaSet = new Set();
-          const thawedSet = new Set();
-          let chainedCleared = 0;
           for (let cy = 0; cy < h; cy++) {
             for (let cx = 0; cx < w; cx++) {
               if (!matched[cy][cx]) continue;
-              const ch = g[cy][cx];
-              const num = ng[cy][cx];
-              if (CHAINED_SET.has(ch)) chainedCleared++;
-              cells.push({ x: cx, y: cy, ch, col: COLOR_OF[ch], num });
+              cells.push({ x: cx, y: cy, ch: g[cy][cx], col: COLOR_OF[g[cy][cx]], num: ng[cy][cx], spec: sg[cy][cx] });
               g[cy][cx] = '.';
               ng[cy][cx] = 0;
-              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-                const nx = cx + dx, ny = cy + dy;
-                if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
-                const nc = g[ny][nx];
-                if (THAW_MAP[nc]) thawedSet.add(`${nx},${ny}`);
-                else if (nc === 'O') ojamaSet.add(`${nx},${ny}`);
-              }
-            }
-          }
-          const thaws = [];
-          for (const k of thawedSet) {
-            const [tx, ty] = k.split(',').map(Number);
-            if (THAW_MAP[g[ty][tx]]) {
-              const newCh = THAW_MAP[g[ty][tx]];
-              thaws.push({ x: tx, y: ty, oldCh: g[ty][tx], newCh });
-              g[ty][tx] = newCh;
-            }
-          }
-          const brokenOjama = [];
-          for (const k of ojamaSet) {
-            const [ox, oy] = k.split(',').map(Number);
-            if (g[oy][ox] === 'O') {
-              brokenOjama.push({ x: ox, y: oy });
-              g[oy][ox] = '.';
-              ng[oy][ox] = 0;
+              sg[cy][cx] = '';
             }
           }
 
+          const chainMult = chains < multTable.length ? multTable[chains] : chains * 3;
           let stepTargetHits = 0;
-          let targetBonusPts = 0;
+          let stepPoints = 0;
           const groups = rawGroups.map((grp) => {
-            const isTargetHit = grp.nums.length >= 3 && grp.sum === curTarget;
-            let bonusPts = 0;
+            let isTargetHit = false;
+            let wildVals = null;
+            if (grp.cells.length >= 3) {
+              if (grp.wildCount === 0) {
+                isTargetHit = grp.fixedSum === curTarget;
+              } else {
+                const need = curTarget - grp.fixedSum;
+                if (need >= grp.wildCount && need <= grp.wildCount * 9) {
+                  isTargetHit = true;
+                  wildVals = distributeWildSum(need, grp.wildCount);
+                }
+              }
+            }
+            const scoreMult = Math.pow(2, Math.min(3, grp.mult2Count));
+            const basePts = (grp.cells.length * 100 + Math.max(0, grp.cells.length - 3) * 50) * chainMult;
+            const bonusPts = isTargetHit ? 800 * chains : 0;
+            const totalPts = (basePts + bonusPts) * scoreMult;
+            stepPoints += totalPts;
             if (isTargetHit) {
               stepTargetHits++;
               targetHitsThisTurn++;
-              bonusPts = 800 * chains;
-              targetBonusPts += bonusPts;
             }
+            const expr = formatGroupFormula(grp, wildVals, isTargetHit, curTarget, scoreMult);
             return {
               ...grp,
               isTargetHit,
+              wildVals,
+              scoreMult,
               targetVal: curTarget,
-              bonusPts,
+              bonusPts: bonusPts * scoreMult,
+              totalPts,
+              expr,
             };
           });
 
-          const mult = chains < multTable.length ? multTable[chains] : chains * 3;
-          const basePts = cells.length * 100 + Math.max(0, cells.length - 3) * 50;
-          const bonusPts = thaws.length * 200 + brokenOjama.length * 250 + chainedCleared * 150 + targetBonusPts;
-          const stepPoints = basePts * mult + bonusPts;
           runningScore += stepPoints;
           totalGained += stepPoints;
+          const newLv = calcScoreLevel(runningScore);
+          if (newLv > prevLevel) {
+            pendingUnlockLv = newLv;
+            prevLevel = newLv;
+          }
 
           if (stepTargetHits > 0) {
             const previewG = cloneGrid(g);
             const previewN = cloneNumGrid(ng);
-            applyGravityWithNums(previewG, previewN);
-            refillScoreGridWithNums(previewG, previewN, calcScoreLevel(runningScore));
-            curTarget = pickNextTargetSum(previewG, previewN, curTarget);
+            const previewS = cloneSpecGrid(sg);
+            applyGravityWithMeta(previewG, previewN, previewS);
+            refillScoreGridWithMeta(previewG, previewN, previewS, newLv, 0);
+            curTarget = pickNextTargetSum(previewG, previewN, previewS, curTarget);
           }
 
           timeline.push({
@@ -1247,14 +1339,14 @@
             groups,
             stepTargetHits,
             targetAfter: curTarget,
-            thaws,
-            brokenOjama,
             points: stepPoints,
             scoreAfter: runningScore,
             beforeGrid: beforeMatch,
             afterGrid: cloneGrid(g),
             beforeNums: beforeMatchNums,
             afterNums: cloneNumGrid(ng),
+            beforeSpecs: beforeMatchSpecs,
+            afterSpecs: cloneSpecGrid(sg),
           });
         }
 
@@ -1264,6 +1356,7 @@
         return {
           finalGrid: g,
           finalNums: ng,
+          finalSpecs: sg,
           chains,
           totalGained,
           finalScore: runningScore,
@@ -1575,12 +1668,15 @@
       let screen = 'menu'; // 'menu' | 'game'
       let board = [];
       let numBoard = [];
+      let specBoard = [];
       let visualGrid = [];
       let visualNumGrid = [];
+      let visualSpecGrid = [];
       let score = 0;
       let runStartHighScore = 0;
       let scoreMovesLeft = SCORE_START_MOVES;
       let scoreLevel = 1;
+      let lastAnnouncedLv = 1;
       let scoreTurnsPlayed = 0;
       let targetSum = 15;
       let targetHitsThisRun = 0;
@@ -1834,12 +1930,15 @@
         const initState = generateRandomScoreState();
         board = initState.grid;
         numBoard = initState.nums;
+        specBoard = initState.specs;
         visualGrid = cloneGrid(board);
         visualNumGrid = cloneNumGrid(numBoard);
+        visualSpecGrid = cloneSpecGrid(specBoard);
         score = 0;
         runStartHighScore = saveData.highScore || 0;
         scoreMovesLeft = SCORE_START_MOVES;
         scoreLevel = 1;
+        lastAnnouncedLv = 1;
         scoreTurnsPlayed = 0;
         targetSum = 15;
         targetHitsThisRun = 0;
@@ -1889,7 +1988,7 @@
       // 7. PLAYER ACTIONS (SWAP, RESET)
       // =========================================================
       function canSwapPair(x1, y1, x2, y2) {
-        return canSwapCells(board, x1, y1, x2, y2, numBoard);
+        return canSwapCells(board, x1, y1, x2, y2, numBoard, specBoard);
       }
 
       function executeSwap(x1, y1, x2, y2) {
@@ -1903,7 +2002,7 @@
           return;
         }
 
-        const res = simulateScoreSwapTimeline(board, numBoard, x1, y1, x2, y2, score, targetSum);
+        const res = simulateScoreSwapTimeline(board, numBoard, specBoard, x1, y1, x2, y2, score, targetSum);
         if (!res) return;
 
         scoreMovesLeft = Math.max(0, scoreMovesLeft - 1);
@@ -2007,6 +2106,7 @@
         const ph = activeTimeline[timelineIdx];
         visualGrid = cloneGrid(ph.beforeGrid);
         visualNumGrid = cloneNumGrid(ph.beforeNums);
+        visualSpecGrid = cloneSpecGrid(ph.beforeSpecs);
 
         if (ph.kind === 'swap') {
           sound.playSwap();
@@ -2017,7 +2117,6 @@
 
       function completeCurrentPhase() {
         const ph = activeTimeline[timelineIdx];
-        const pal = getPalette();
 
         if (ph.kind === 'fall') {
           sound.playDrop();
@@ -2049,22 +2148,22 @@
               spawnFloatText(3.5, 1.2, `LEVEL ${scoreLevel}!`, '#FDE68A', true);
             }
 
-            // Per-group arithmetic formula & Target Sum bonus feedback
+            // Per-group arithmetic formula & Target Sum / ×2 / ★Wild bonus feedback
             let hitMsg = null;
             if (ph.groups && ph.groups.length > 0) {
               for (const grp of ph.groups) {
-                if (!grp.nums || grp.nums.length === 0) continue;
-                const expr = `${grp.nums.join('+')}=${grp.sum}`;
+                if (!grp.expr) continue;
                 if (grp.isTargetHit) {
                   targetHitsThisRun++;
                   sound.playTargetHit();
                   triggerFlash('#FEF3C7', 0.09);
                   spawnConfettiBurst(12);
                   spawnRing(grp.avgX, grp.avgY, '#D4AC4C', 1.5, 0.32);
-                  spawnFloatText(grp.avgX, Math.max(0.5, grp.avgY - 0.55), `${expr} ★ PERFECT!`, '#FDE68A', true);
-                  hitMsg = `ピッタリ ${grp.targetVal}！（${expr}） ボーナス +${grp.bonusPts.toLocaleString('ja-JP')}！`;
+                  spawnFloatText(grp.avgX, Math.max(0.5, grp.avgY - 0.55), `${grp.expr} ★ PERFECT!`, '#FDE68A', true);
+                  hitMsg = `ピッタリ ${grp.targetVal}！（${grp.expr}） ボーナス +${grp.bonusPts.toLocaleString('ja-JP')}！`;
                 } else {
-                  spawnFloatText(grp.avgX, Math.max(0.45, grp.avgY - 0.45), expr, '#E2E8F0', false);
+                  const clr = grp.scoreMult > 1 ? '#FDE68A' : '#E2E8F0';
+                  spawnFloatText(grp.avgX, Math.max(0.45, grp.avgY - 0.45), grp.expr, clr, grp.scoreMult > 1);
                 }
               }
             }
@@ -2079,31 +2178,11 @@
               ritzSpeechEl.textContent = ph.chain >= 3 ? `${ph.chain}連鎖、きれいにつながったね。` : `${ph.chain}連鎖。いい感じ。`;
             }
           }
-
-          if (ph.thaws.length > 0) {
-            sound.playThaw();
-            for (const th of ph.thaws) {
-              spawnTileFlash(th.x, th.y, '#E0F2FE', 0.24);
-              spawnParticles(th.x, th.y, pal.iceStroke, 8, 3.0, 'shard', 5.2);
-              spawnRing(th.x, th.y, pal.iceStroke, 1.0, 0.24);
-              spawnFloatText(th.x, th.y, '解凍', pal.iceStroke, false);
-            }
-          }
-          if (ph.brokenOjama && ph.brokenOjama.length > 0) {
-            sound.playRockBreak();
-            shakeTime = Math.max(shakeTime, 0.08);
-            shakeMag = Math.max(shakeMag, 2.2);
-            for (const oj of ph.brokenOjama) {
-              spawnTileFlash(oj.x, oj.y, pal.ojamaTop, 0.22);
-              spawnParticles(oj.x, oj.y, pal.ojamaTop, 8, 3.2, 'shard', 6.0);
-              spawnRing(oj.x, oj.y, pal.ojamaTop, 1.0, 0.22);
-              spawnFloatText(oj.x, oj.y, 'BREAK', pal.ojamaTop, false);
-            }
-          }
         }
 
         visualGrid = cloneGrid(ph.afterGrid);
         visualNumGrid = cloneNumGrid(ph.afterNums);
+        visualSpecGrid = cloneSpecGrid(ph.afterSpecs);
         updateHud();
 
         timelineIdx++;
@@ -2116,8 +2195,10 @@
         if (pendingResult) {
           board = cloneGrid(pendingResult.finalGrid);
           numBoard = cloneNumGrid(pendingResult.finalNums);
+          specBoard = cloneSpecGrid(pendingResult.finalSpecs);
           visualGrid = cloneGrid(board);
           visualNumGrid = cloneNumGrid(numBoard);
+          visualSpecGrid = cloneSpecGrid(specBoard);
           score = pendingResult.finalScore;
           targetSum = pendingResult.finalTargetSum;
           scoreLevel = calcScoreLevel(score);
@@ -2169,13 +2250,18 @@
         }
 
         // Defensive deadlock guard
-        if (!hasAnyValidSwap(board, numBoard)) {
+        if (!hasAnyValidSwap(board, numBoard, specBoard)) {
           const fresh = generateRandomScoreState();
           board = fresh.grid;
           numBoard = fresh.nums;
+          specBoard = fresh.specs;
           visualGrid = cloneGrid(board);
           visualNumGrid = cloneNumGrid(numBoard);
+          visualSpecGrid = cloneSpecGrid(specBoard);
           ritzSpeechEl.textContent = '動かせる場所がなくなったから、盤面をシャッフルしたよ。';
+        } else if (scoreLevel > lastAnnouncedLv) {
+          lastAnnouncedLv = scoreLevel;
+          ritzSpeechEl.textContent = levelUnlockSpeech(scoreLevel);
         } else if (pendingResult && pendingResult.targetHits > 0) {
           ritzSpeechEl.textContent = `ピッタリ達成で残り手数 +${pendingResult.bonusMoves}！ 次の目標は合計「${targetSum}」だよ。`;
         } else if (pendingResult && pendingResult.bonusMoves > 0) {
@@ -2428,99 +2514,82 @@
 
       function drawBlockAt(c, ch, px, py, s, pal, t, opts = {}) {
         if (ch === '.') return;
-        const { matchGlow = 0, ojamaCrackGlow = 0, scaleX = 1, scaleY = 1, num = 0 } = opts;
+        const { matchGlow = 0, scaleX = 1, scaleY = 1, num = 0, spec = '' } = opts;
         const cx = px + s / 2, cy = py + s / 2;
         const m = Math.max(3.5, s * 0.102);
-        const bw = s - m * 2, bh = s - m * 2;
-        const rad = Math.max(7, s * 0.19);
+        const bw = s - m * 2;
+        const col = COLOR_OF[ch];
+        if (!col) return;
+        const jp = (pal.jewels && pal.jewels[col]) || JEWEL_LIGHT.B;
+        const jewelR = bw / 2;
 
         c.save();
         c.translate(cx, cy);
         c.scale(scaleX, scaleY);
 
-        // Movable Ojama Cracked Stone 'O'
-        if (ch === 'O') {
-          if (ojamaCrackGlow > 0) {
-            c.translate(Math.sin(ojamaCrackGlow * 28) * 1.6, 0);
-          }
-          drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh, rad);
-          c.fillStyle = pal.ojamaSide; c.fill();
-          drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh - Math.max(2.5, s * 0.065), rad * 0.92);
-          c.fillStyle = pal.ojamaTop; c.fill();
-          c.strokeStyle = pal.ojamaCrack;
-          c.lineWidth = Math.max(1.8, s * 0.044);
-          c.lineCap = 'round';
-          c.lineJoin = 'round';
-          c.beginPath();
-          c.moveTo(-bw * 0.22, -bh * 0.3);
-          c.lineTo(-bw * 0.04, -bh * 0.08);
-          c.lineTo(-bw * 0.13, bh * 0.08);
-          c.lineTo(bw * 0.1, bh * 0.28);
-          c.moveTo(-bw * 0.04, -bh * 0.08);
-          c.lineTo(bw * 0.2, -bh * 0.15);
-          c.stroke();
-
-          if (ojamaCrackGlow > 0) {
-            drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh, rad);
-            c.fillStyle = `rgba(255, 255, 255, ${0.28 * Math.sin(ojamaCrackGlow * Math.PI)})`;
-            c.fill();
-          }
-          c.restore();
-          return;
-        }
-
-        // Color jewel (normal R/B/Y/G, iced r/b/y/g, chained 1/2/3/4)
-        const isIce = !!THAW_MAP[ch];
-        const isChained = CHAINED_SET.has(ch);
-        const col = isIce ? THAW_MAP[ch] : COLOR_OF[ch];
-        const jp = (pal.jewels && pal.jewels[col]) || JEWEL_LIGHT.B;
-
-        const jewelR = (isIce ? bw * 0.78 : bw) / 2;
         drawJewelFacetBlock(c, col, jewelR, jp);
 
-        // Clean unstroked high-contrast numeral (1-9) — zero double-edge halo
-        if (num > 0) {
+        // ★ Wild jewel: warm matte gold inner ring + bold centered ★
+        if (spec === 'wild') {
+          c.save();
+          traceJewelSilhouette(c, col, jewelR * 0.8);
+          c.strokeStyle = pal.dark ? '#E2C068' : '#B8891E';
+          c.lineWidth = Math.max(1.5, jewelR * 0.065);
+          c.stroke();
+          c.restore();
+
+          const starFont = Math.max(15, Math.round(jewelR * 1.08));
+          c.font = `800 ${starFont}px ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif`;
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillStyle = pal.dark ? '#FDF2C5' : '#8A5E06';
+          c.fillText('★', 0, 1);
+        } else if (num < 0) {
+          // Negative jewel (-1..-4): calm dashed inner ring + crisp minus numeral
+          c.save();
+          traceJewelSilhouette(c, col, jewelR * 0.78);
+          c.strokeStyle = jp.border;
+          c.lineWidth = Math.max(1.2, jewelR * 0.055);
+          c.setLineDash([4, 3]);
+          c.stroke();
+          c.setLineDash([]);
+          c.restore();
+
+          const fontSize = Math.max(13, Math.round(jewelR * 0.88));
+          c.font = `800 ${fontSize}px ui-rounded, "Hiragino Maru Gothic ProN", "Segoe UI", system-ui, sans-serif`;
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillStyle = jp.ink;
+          c.fillText(String(num), -1, 1);
+        } else if (num > 0) {
+          // Normal positive numeral (1-9)
           const fontSize = Math.max(14, Math.round(jewelR * 1.04));
           c.font = `800 ${fontSize}px ui-rounded, "Hiragino Maru Gothic ProN", "Segoe UI", system-ui, sans-serif`;
           c.textAlign = 'center';
           c.textBaseline = 'middle';
-          const dy = isChained ? -jewelR * 0.12 : 1;
           c.fillStyle = jp.ink;
-          c.fillText(String(num), 0, dy);
+          c.fillText(String(num), 0, 1);
         }
 
-        // Chained lock bar ('1','2','3','4') — along lower rim so numeral stays unobstructed
-        if (isChained) {
-          const barY = num > 0 ? bh * 0.32 : 0;
-          c.strokeStyle = '#334155';
-          c.lineWidth = Math.max(3, s * 0.072);
-          c.beginPath(); c.moveTo(-bw / 2 + 3, barY); c.lineTo(bw / 2 - 3, barY); c.stroke();
-          c.strokeStyle = '#CBD5E1';
-          c.lineWidth = Math.max(1.6, s * 0.038);
-          c.setLineDash([s * 0.1, s * 0.06]);
-          c.beginPath(); c.moveTo(-bw / 2 + 4, barY); c.lineTo(bw / 2 - 4, barY); c.stroke();
-          c.setLineDash([]);
-          c.fillStyle = '#475569';
-          c.strokeStyle = '#E2E8F0';
-          c.lineWidth = 1.1;
-          for (const sx of [-bw / 2 + 4, bw / 2 - 4]) {
-            drawRoundedRect(c, sx - 3, barY - s * 0.09, 6, s * 0.18, 2.5);
-            c.fill(); c.stroke();
-          }
-        }
-
-        // Ice shell ('r','b','y','g')
-        if (isIce) {
-          drawRoundedRect(c, -bw / 2, -bh / 2, bw, bh, rad * 0.9);
-          c.fillStyle = pal.iceFill; c.fill();
-          c.strokeStyle = pal.iceStroke; c.lineWidth = Math.max(2, s * 0.05); c.stroke();
-          c.strokeStyle = 'rgba(255,255,255,0.72)';
-          c.lineWidth = Math.max(1.3, s * 0.028);
-          c.lineCap = 'round';
-          c.beginPath();
-          c.moveTo(-bw * 0.34, -bh * 0.16); c.lineTo(-bw * 0.16, -bh * 0.34);
-          c.moveTo(bw * 0.16, bh * 0.34); c.lineTo(bw * 0.34, bh * 0.16);
+        // ×2 Score Bonus corner pill badge (top-right, calm matte gold, unmistakable)
+        if (spec === 'x2') {
+          const badgeW = Math.max(20, Math.round(s * 0.38));
+          const badgeH = Math.max(13, Math.round(s * 0.24));
+          const bx = bw / 2 - badgeW * 0.78;
+          const by = -bw / 2 - badgeH * 0.14;
+          c.save();
+          drawRoundedRect(c, bx, by, badgeW, badgeH, badgeH / 2);
+          c.fillStyle = pal.dark ? '#A67F24' : '#B8891E';
+          c.fill();
+          c.strokeStyle = pal.dark ? '#16212B' : '#FAF6EF';
+          c.lineWidth = 1.5;
           c.stroke();
+          c.font = `800 ${Math.max(9, Math.round(badgeH * 0.72))}px ui-monospace, SFMono-Regular, Menlo, sans-serif`;
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillStyle = '#FFFDF7';
+          c.fillText('×2', bx + badgeW / 2, by + badgeH / 2 + 0.5);
+          c.restore();
         }
 
         // Smooth gentle match glow (no rapid 3-cycle strobe)
@@ -2708,13 +2777,13 @@
             }
 
             const mg = matchSet.has(key) ? prog : 0;
-            const og = ojamaBreakSet.has(key) ? prog : 0;
             if (mg > 0) {
               const pop = 1 + Math.sin(mg * Math.PI) * 0.08;
               sx *= pop; sy *= pop;
             }
             const cellNum = (visualNumGrid && visualNumGrid[y]) ? visualNumGrid[y][x] : 0;
-            drawBlockAt(ctx, ch, px, py, tileSize, pal, timeSec, { matchGlow: mg, ojamaCrackGlow: og, scaleX: sx, scaleY: sy, num: cellNum });
+            const cellSpec = (visualSpecGrid && visualSpecGrid[y]) ? visualSpecGrid[y][x] : '';
+            drawBlockAt(ctx, ch, px, py, tileSize, pal, timeSec, { matchGlow: mg, scaleX: sx, scaleY: sy, num: cellNum, spec: cellSpec });
           }
         }
 
@@ -2723,8 +2792,8 @@
           const ease = 1 - Math.pow(1 - prog, 3);
           const x0 = boardOffX + ph.x1 * tileSize, y0 = boardOffY + ph.y1 * tileSize;
           const x1 = boardOffX + ph.x2 * tileSize, y1 = boardOffY + ph.y2 * tileSize;
-          if (ph.a !== '.') drawBlockAt(ctx, ph.a, x0 + (x1 - x0) * ease, y0 + (y1 - y0) * ease, tileSize, pal, timeSec, { num: ph.numA || 0 });
-          if (ph.b !== '.') drawBlockAt(ctx, ph.b, x1 + (x0 - x1) * ease, y1 + (y0 - y1) * ease, tileSize, pal, timeSec, { num: ph.numB || 0 });
+          if (ph.a !== '.') drawBlockAt(ctx, ph.a, x0 + (x1 - x0) * ease, y0 + (y1 - y0) * ease, tileSize, pal, timeSec, { num: ph.numA || 0, spec: ph.specA || '' });
+          if (ph.b !== '.') drawBlockAt(ctx, ph.b, x1 + (x0 - x1) * ease, y1 + (y0 - y1) * ease, tileSize, pal, timeSec, { num: ph.numB || 0, spec: ph.specB || '' });
         }
 
         // Draw animated falling blocks (clipped cleanly to board top edge for random refills)
@@ -2736,7 +2805,7 @@
           for (const d of ph.drops) {
             const px = boardOffX + d.x * tileSize;
             const py = boardOffY + (d.fromY + (d.toY - d.fromY) * ease) * tileSize;
-            drawBlockAt(ctx, d.ch, px, py, tileSize, pal, timeSec, { scaleX: 0.95, scaleY: 1.05, num: d.num || 0 });
+            drawBlockAt(ctx, d.ch, px, py, tileSize, pal, timeSec, { scaleX: 0.95, scaleY: 1.05, num: d.num || 0, spec: d.spec || '' });
           }
           ctx.restore();
         }
@@ -2956,10 +3025,15 @@
         if (ch !== '.' && isMovable(ch)) {
           selectedCell = { x, y };
           sound.playSelect();
-        } else if (ch !== '.') {
-          sound.playLocked();
-          lockedBounce = { x, y, life: 0.24 };
-          selectedCell = null;
+          const sp = specBoard[y] ? specBoard[y][x] : '';
+          const nm = numBoard[y] ? numBoard[y][x] : 0;
+          if (sp === 'wild') {
+            ritzSpeechEl.textContent = '★ワイルド：足りない数字（1〜9）に自動で変わって目標ピッタリを助けてくれるよ。';
+          } else if (sp === 'x2') {
+            ritzSpeechEl.textContent = '×2宝石：この宝石を混ぜて消すと、その組の得点（ピッタリボーナス込み）が2倍になるよ。';
+          } else if (nm < 0) {
+            ritzSpeechEl.textContent = `マイナス宝石（${nm}）：合計から ${Math.abs(nm)} を引き算するよ。大きい数字の調整に使えるよ。`;
+          }
         } else {
           selectedCell = null;
         }
